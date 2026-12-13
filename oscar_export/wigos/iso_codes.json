@@ -1,0 +1,2515 @@
+{
+ "generated": "2026-12-13T15:43:30.530Z",
+ "sources": {
+  "datahub": "https://raw.githubusercontent.com/datasets/country-codes/master/data/country-codes.csv",
+  "lukes": "https://raw.githubusercontent.com/lukes/ISO-3166-Countries-with-Regional-Codes/master/all/all.json"
+ },
+ "countries": [
+  {
+   "numeric": 4,
+   "alpha2": "AF",
+   "alpha3": "AFG",
+   "name": "Afghanistan",
+   "names": [
+    "Afghanistan",
+    "the Islamic Republic of Afghanistan"
+   ]
+  },
+  {
+   "numeric": 8,
+   "alpha2": "AL",
+   "alpha3": "ALB",
+   "name": "Albania",
+   "names": [
+    "Albania",
+    "the Republic of Albania"
+   ]
+  },
+  {
+   "numeric": 10,
+   "alpha2": "AQ",
+   "alpha3": "ATA",
+   "name": "Antarctica",
+   "names": [
+    "Antarctica"
+   ]
+  },
+  {
+   "numeric": 12,
+   "alpha2": "DZ",
+   "alpha3": "DZA",
+   "name": "Algeria",
+   "names": [
+    "Algeria",
+    "the People's Democratic Republic of Algeria"
+   ]
+  },
+  {
+   "numeric": 16,
+   "alpha2": "AS",
+   "alpha3": "ASM",
+   "name": "American Samoa",
+   "names": [
+    "American Samoa"
+   ]
+  },
+  {
+   "numeric": 20,
+   "alpha2": "AD",
+   "alpha3": "AND",
+   "name": "Andorra",
+   "names": [
+    "Andorra",
+    "the Principality of Andorra"
+   ]
+  },
+  {
+   "numeric": 24,
+   "alpha2": "AO",
+   "alpha3": "AGO",
+   "name": "Angola",
+   "names": [
+    "Angola",
+    "the Republic of Angola"
+   ]
+  },
+  {
+   "numeric": 28,
+   "alpha2": "AG",
+   "alpha3": "ATG",
+   "name": "Antigua and Barbuda",
+   "names": [
+    "Antigua and Barbuda",
+    "Antigua & Barbuda"
+   ]
+  },
+  {
+   "numeric": 31,
+   "alpha2": "AZ",
+   "alpha3": "AZE",
+   "name": "Azerbaijan",
+   "names": [
+    "Azerbaijan",
+    "the Republic of Azerbaijan"
+   ]
+  },
+  {
+   "numeric": 32,
+   "alpha2": "AR",
+   "alpha3": "ARG",
+   "name": "Argentina",
+   "names": [
+    "Argentina",
+    "the Argentine Republic"
+   ]
+  },
+  {
+   "numeric": 36,
+   "alpha2": "AU",
+   "alpha3": "AUS",
+   "name": "Australia",
+   "names": [
+    "Australia"
+   ]
+  },
+  {
+   "numeric": 40,
+   "alpha2": "AT",
+   "alpha3": "AUT",
+   "name": "Austria",
+   "names": [
+    "Austria",
+    "the Republic of Austria"
+   ]
+  },
+  {
+   "numeric": 44,
+   "alpha2": "BS",
+   "alpha3": "BHS",
+   "name": "Bahamas",
+   "names": [
+    "Bahamas",
+    "Bahamas (the)",
+    "the Commonwealth of the Bahamas"
+   ]
+  },
+  {
+   "numeric": 48,
+   "alpha2": "BH",
+   "alpha3": "BHR",
+   "name": "Bahrain",
+   "names": [
+    "Bahrain",
+    "the Kingdom of Bahrain"
+   ]
+  },
+  {
+   "numeric": 50,
+   "alpha2": "BD",
+   "alpha3": "BGD",
+   "name": "Bangladesh",
+   "names": [
+    "Bangladesh",
+    "the People's Republic of Bangladesh"
+   ]
+  },
+  {
+   "numeric": 51,
+   "alpha2": "AM",
+   "alpha3": "ARM",
+   "name": "Armenia",
+   "names": [
+    "Armenia",
+    "the Republic of Armenia"
+   ]
+  },
+  {
+   "numeric": 52,
+   "alpha2": "BB",
+   "alpha3": "BRB",
+   "name": "Barbados",
+   "names": [
+    "Barbados"
+   ]
+  },
+  {
+   "numeric": 56,
+   "alpha2": "BE",
+   "alpha3": "BEL",
+   "name": "Belgium",
+   "names": [
+    "Belgium",
+    "the Kingdom of Belgium"
+   ]
+  },
+  {
+   "numeric": 60,
+   "alpha2": "BM",
+   "alpha3": "BMU",
+   "name": "Bermuda",
+   "names": [
+    "Bermuda"
+   ]
+  },
+  {
+   "numeric": 64,
+   "alpha2": "BT",
+   "alpha3": "BTN",
+   "name": "Bhutan",
+   "names": [
+    "Bhutan",
+    "the Kingdom of Bhutan"
+   ]
+  },
+  {
+   "numeric": 68,
+   "alpha2": "BO",
+   "alpha3": "BOL",
+   "name": "Bolivia, Plurinational State of",
+   "names": [
+    "Bolivia, Plurinational State of",
+    "Bolivia (Plurinational State of)",
+    "Bolivia",
+    "the Plurinational State of Bolivia"
+   ]
+  },
+  {
+   "numeric": 70,
+   "alpha2": "BA",
+   "alpha3": "BIH",
+   "name": "Bosnia and Herzegovina",
+   "names": [
+    "Bosnia and Herzegovina",
+    "Bosnia"
+   ]
+  },
+  {
+   "numeric": 72,
+   "alpha2": "BW",
+   "alpha3": "BWA",
+   "name": "Botswana",
+   "names": [
+    "Botswana",
+    "the Republic of Botswana"
+   ]
+  },
+  {
+   "numeric": 74,
+   "alpha2": "BV",
+   "alpha3": "BVT",
+   "name": "Bouvet Island",
+   "names": [
+    "Bouvet Island"
+   ]
+  },
+  {
+   "numeric": 76,
+   "alpha2": "BR",
+   "alpha3": "BRA",
+   "name": "Brazil",
+   "names": [
+    "Brazil",
+    "the Federative Republic of Brazil"
+   ]
+  },
+  {
+   "numeric": 84,
+   "alpha2": "BZ",
+   "alpha3": "BLZ",
+   "name": "Belize",
+   "names": [
+    "Belize"
+   ]
+  },
+  {
+   "numeric": 86,
+   "alpha2": "IO",
+   "alpha3": "IOT",
+   "name": "British Indian Ocean Territory",
+   "names": [
+    "British Indian Ocean Territory"
+   ]
+  },
+  {
+   "numeric": 90,
+   "alpha2": "SB",
+   "alpha3": "SLB",
+   "name": "Solomon Islands",
+   "names": [
+    "Solomon Islands"
+   ]
+  },
+  {
+   "numeric": 92,
+   "alpha2": "VG",
+   "alpha3": "VGB",
+   "name": "Virgin Islands (British)",
+   "names": [
+    "Virgin Islands (British)",
+    "British Virgin Islands"
+   ]
+  },
+  {
+   "numeric": 96,
+   "alpha2": "BN",
+   "alpha3": "BRN",
+   "name": "Brunei Darussalam",
+   "names": [
+    "Brunei Darussalam",
+    "Brunei"
+   ]
+  },
+  {
+   "numeric": 100,
+   "alpha2": "BG",
+   "alpha3": "BGR",
+   "name": "Bulgaria",
+   "names": [
+    "Bulgaria",
+    "the Republic of Bulgaria"
+   ]
+  },
+  {
+   "numeric": 104,
+   "alpha2": "MM",
+   "alpha3": "MMR",
+   "name": "Myanmar",
+   "names": [
+    "Myanmar",
+    "the Republic of the Union of Myanmar"
+   ]
+  },
+  {
+   "numeric": 108,
+   "alpha2": "BI",
+   "alpha3": "BDI",
+   "name": "Burundi",
+   "names": [
+    "Burundi",
+    "the Republic of Burundi"
+   ]
+  },
+  {
+   "numeric": 112,
+   "alpha2": "BY",
+   "alpha3": "BLR",
+   "name": "Belarus",
+   "names": [
+    "Belarus",
+    "the Republic of Belarus"
+   ]
+  },
+  {
+   "numeric": 116,
+   "alpha2": "KH",
+   "alpha3": "KHM",
+   "name": "Cambodia",
+   "names": [
+    "Cambodia",
+    "the Kingdom of Cambodia"
+   ]
+  },
+  {
+   "numeric": 120,
+   "alpha2": "CM",
+   "alpha3": "CMR",
+   "name": "Cameroon",
+   "names": [
+    "Cameroon",
+    "the Republic of Cameroon"
+   ]
+  },
+  {
+   "numeric": 124,
+   "alpha2": "CA",
+   "alpha3": "CAN",
+   "name": "Canada",
+   "names": [
+    "Canada"
+   ]
+  },
+  {
+   "numeric": 132,
+   "alpha2": "CV",
+   "alpha3": "CPV",
+   "name": "Cabo Verde",
+   "names": [
+    "Cabo Verde",
+    "Cape Verde",
+    "the Republic of Cabo Verde"
+   ]
+  },
+  {
+   "numeric": 136,
+   "alpha2": "KY",
+   "alpha3": "CYM",
+   "name": "Cayman Islands",
+   "names": [
+    "Cayman Islands"
+   ]
+  },
+  {
+   "numeric": 140,
+   "alpha2": "CF",
+   "alpha3": "CAF",
+   "name": "Central African Republic",
+   "names": [
+    "Central African Republic",
+    "Central African Republic (the)",
+    "the Central African Republic"
+   ]
+  },
+  {
+   "numeric": 144,
+   "alpha2": "LK",
+   "alpha3": "LKA",
+   "name": "Sri Lanka",
+   "names": [
+    "Sri Lanka",
+    "the Democratic Socialist Republic of Sri Lanka"
+   ]
+  },
+  {
+   "numeric": 148,
+   "alpha2": "TD",
+   "alpha3": "TCD",
+   "name": "Chad",
+   "names": [
+    "Chad",
+    "the Republic of Chad"
+   ]
+  },
+  {
+   "numeric": 152,
+   "alpha2": "CL",
+   "alpha3": "CHL",
+   "name": "Chile",
+   "names": [
+    "Chile",
+    "the Republic of Chile"
+   ]
+  },
+  {
+   "numeric": 156,
+   "alpha2": "CN",
+   "alpha3": "CHN",
+   "name": "China",
+   "names": [
+    "China",
+    "the People's Republic of China"
+   ]
+  },
+  {
+   "numeric": 158,
+   "alpha2": "TW",
+   "alpha3": "TWN",
+   "name": "Taiwan, Province of China",
+   "names": [
+    "Taiwan, Province of China",
+    "Taiwan"
+   ]
+  },
+  {
+   "numeric": 162,
+   "alpha2": "CX",
+   "alpha3": "CXR",
+   "name": "Christmas Island",
+   "names": [
+    "Christmas Island"
+   ]
+  },
+  {
+   "numeric": 166,
+   "alpha2": "CC",
+   "alpha3": "CCK",
+   "name": "Cocos (Keeling) Islands",
+   "names": [
+    "Cocos (Keeling) Islands",
+    "Cocos Islands"
+   ]
+  },
+  {
+   "numeric": 170,
+   "alpha2": "CO",
+   "alpha3": "COL",
+   "name": "Colombia",
+   "names": [
+    "Colombia",
+    "the Republic of Colombia"
+   ]
+  },
+  {
+   "numeric": 174,
+   "alpha2": "KM",
+   "alpha3": "COM",
+   "name": "Comoros",
+   "names": [
+    "Comoros",
+    "Comoros (the)",
+    "the Union of the Comoros"
+   ]
+  },
+  {
+   "numeric": 175,
+   "alpha2": "YT",
+   "alpha3": "MYT",
+   "name": "Mayotte",
+   "names": [
+    "Mayotte"
+   ]
+  },
+  {
+   "numeric": 178,
+   "alpha2": "CG",
+   "alpha3": "COG",
+   "name": "Congo",
+   "names": [
+    "Congo",
+    "Congo (the)",
+    "Congo - Brazzaville",
+    "the Republic of the Congo"
+   ]
+  },
+  {
+   "numeric": 180,
+   "alpha2": "CD",
+   "alpha3": "COD",
+   "name": "Congo, Democratic Republic of the",
+   "names": [
+    "Congo, Democratic Republic of the",
+    "Democratic Republic of the Congo (the)",
+    "Democratic Republic of the Congo",
+    "Congo - Kinshasa",
+    "the Democratic Republic of the Congo"
+   ]
+  },
+  {
+   "numeric": 184,
+   "alpha2": "CK",
+   "alpha3": "COK",
+   "name": "Cook Islands",
+   "names": [
+    "Cook Islands",
+    "Cook Islands (the) **",
+    "the Cook Islands **"
+   ]
+  },
+  {
+   "numeric": 188,
+   "alpha2": "CR",
+   "alpha3": "CRI",
+   "name": "Costa Rica",
+   "names": [
+    "Costa Rica",
+    "the Republic of Costa Rica"
+   ]
+  },
+  {
+   "numeric": 191,
+   "alpha2": "HR",
+   "alpha3": "HRV",
+   "name": "Croatia",
+   "names": [
+    "Croatia",
+    "the Republic of Croatia"
+   ]
+  },
+  {
+   "numeric": 192,
+   "alpha2": "CU",
+   "alpha3": "CUB",
+   "name": "Cuba",
+   "names": [
+    "Cuba",
+    "the Republic of Cuba"
+   ]
+  },
+  {
+   "numeric": 196,
+   "alpha2": "CY",
+   "alpha3": "CYP",
+   "name": "Cyprus",
+   "names": [
+    "Cyprus",
+    "the Republic of Cyprus"
+   ]
+  },
+  {
+   "numeric": 203,
+   "alpha2": "CZ",
+   "alpha3": "CZE",
+   "name": "Czechia",
+   "names": [
+    "Czechia",
+    "the Czech Republic"
+   ]
+  },
+  {
+   "numeric": 204,
+   "alpha2": "BJ",
+   "alpha3": "BEN",
+   "name": "Benin",
+   "names": [
+    "Benin",
+    "the Republic of Benin"
+   ]
+  },
+  {
+   "numeric": 208,
+   "alpha2": "DK",
+   "alpha3": "DNK",
+   "name": "Denmark",
+   "names": [
+    "Denmark",
+    "the Kingdom of Denmark"
+   ]
+  },
+  {
+   "numeric": 212,
+   "alpha2": "DM",
+   "alpha3": "DMA",
+   "name": "Dominica",
+   "names": [
+    "Dominica",
+    "the Commonwealth of Dominica"
+   ]
+  },
+  {
+   "numeric": 214,
+   "alpha2": "DO",
+   "alpha3": "DOM",
+   "name": "Dominican Republic",
+   "names": [
+    "Dominican Republic",
+    "Dominican Republic (the)",
+    "the Dominican Republic"
+   ]
+  },
+  {
+   "numeric": 218,
+   "alpha2": "EC",
+   "alpha3": "ECU",
+   "name": "Ecuador",
+   "names": [
+    "Ecuador",
+    "the Republic of Ecuador"
+   ]
+  },
+  {
+   "numeric": 222,
+   "alpha2": "SV",
+   "alpha3": "SLV",
+   "name": "El Salvador",
+   "names": [
+    "El Salvador",
+    "the Republic of El Salvador"
+   ]
+  },
+  {
+   "numeric": 226,
+   "alpha2": "GQ",
+   "alpha3": "GNQ",
+   "name": "Equatorial Guinea",
+   "names": [
+    "Equatorial Guinea",
+    "the Republic of Equatorial Guinea"
+   ]
+  },
+  {
+   "numeric": 231,
+   "alpha2": "ET",
+   "alpha3": "ETH",
+   "name": "Ethiopia",
+   "names": [
+    "Ethiopia",
+    "the Federal Democratic Republic of Ethiopia"
+   ]
+  },
+  {
+   "numeric": 232,
+   "alpha2": "ER",
+   "alpha3": "ERI",
+   "name": "Eritrea",
+   "names": [
+    "Eritrea",
+    "the State of Eritrea"
+   ]
+  },
+  {
+   "numeric": 233,
+   "alpha2": "EE",
+   "alpha3": "EST",
+   "name": "Estonia",
+   "names": [
+    "Estonia",
+    "the Republic of Estonia"
+   ]
+  },
+  {
+   "numeric": 234,
+   "alpha2": "FO",
+   "alpha3": "FRO",
+   "name": "Faroe Islands",
+   "names": [
+    "Faroe Islands"
+   ]
+  },
+  {
+   "numeric": 238,
+   "alpha2": "FK",
+   "alpha3": "FLK",
+   "name": "Falkland Islands (Malvinas)",
+   "names": [
+    "Falkland Islands (Malvinas)",
+    "Falkland Islands"
+   ]
+  },
+  {
+   "numeric": 239,
+   "alpha2": "GS",
+   "alpha3": "SGS",
+   "name": "South Georgia and the South Sandwich Islands",
+   "names": [
+    "South Georgia and the South Sandwich Islands",
+    "South Georgia & South Sandwich Islands"
+   ]
+  },
+  {
+   "numeric": 242,
+   "alpha2": "FJ",
+   "alpha3": "FJI",
+   "name": "Fiji",
+   "names": [
+    "Fiji",
+    "the Republic of Fiji"
+   ]
+  },
+  {
+   "numeric": 246,
+   "alpha2": "FI",
+   "alpha3": "FIN",
+   "name": "Finland",
+   "names": [
+    "Finland",
+    "the Republic of Finland"
+   ]
+  },
+  {
+   "numeric": 248,
+   "alpha2": "AX",
+   "alpha3": "ALA",
+   "name": "Åland Islands",
+   "names": [
+    "Åland Islands"
+   ]
+  },
+  {
+   "numeric": 250,
+   "alpha2": "FR",
+   "alpha3": "FRA",
+   "name": "France",
+   "names": [
+    "France",
+    "the French Republic"
+   ]
+  },
+  {
+   "numeric": 254,
+   "alpha2": "GF",
+   "alpha3": "GUF",
+   "name": "French Guiana",
+   "names": [
+    "French Guiana"
+   ]
+  },
+  {
+   "numeric": 258,
+   "alpha2": "PF",
+   "alpha3": "PYF",
+   "name": "French Polynesia",
+   "names": [
+    "French Polynesia"
+   ]
+  },
+  {
+   "numeric": 260,
+   "alpha2": "TF",
+   "alpha3": "ATF",
+   "name": "French Southern Territories",
+   "names": [
+    "French Southern Territories"
+   ]
+  },
+  {
+   "numeric": 262,
+   "alpha2": "DJ",
+   "alpha3": "DJI",
+   "name": "Djibouti",
+   "names": [
+    "Djibouti",
+    "the Republic of Djibouti"
+   ]
+  },
+  {
+   "numeric": 266,
+   "alpha2": "GA",
+   "alpha3": "GAB",
+   "name": "Gabon",
+   "names": [
+    "Gabon",
+    "the Gabonese Republic"
+   ]
+  },
+  {
+   "numeric": 268,
+   "alpha2": "GE",
+   "alpha3": "GEO",
+   "name": "Georgia",
+   "names": [
+    "Georgia"
+   ]
+  },
+  {
+   "numeric": 270,
+   "alpha2": "GM",
+   "alpha3": "GMB",
+   "name": "Gambia",
+   "names": [
+    "Gambia",
+    "Gambia (the)",
+    "the Republic of the Gambia"
+   ]
+  },
+  {
+   "numeric": 275,
+   "alpha2": "PS",
+   "alpha3": "PSE",
+   "name": "Palestine, State of",
+   "names": [
+    "Palestine, State of",
+    "State of Palestine (the) *",
+    "State of Palestine",
+    "Palestine",
+    "the State of Palestine *"
+   ]
+  },
+  {
+   "numeric": 276,
+   "alpha2": "DE",
+   "alpha3": "DEU",
+   "name": "Germany",
+   "names": [
+    "Germany",
+    "the Federal Republic of Germany"
+   ]
+  },
+  {
+   "numeric": 288,
+   "alpha2": "GH",
+   "alpha3": "GHA",
+   "name": "Ghana",
+   "names": [
+    "Ghana",
+    "the Republic of Ghana"
+   ]
+  },
+  {
+   "numeric": 292,
+   "alpha2": "GI",
+   "alpha3": "GIB",
+   "name": "Gibraltar",
+   "names": [
+    "Gibraltar"
+   ]
+  },
+  {
+   "numeric": 296,
+   "alpha2": "KI",
+   "alpha3": "KIR",
+   "name": "Kiribati",
+   "names": [
+    "Kiribati",
+    "the Republic of Kiribati"
+   ]
+  },
+  {
+   "numeric": 300,
+   "alpha2": "GR",
+   "alpha3": "GRC",
+   "name": "Greece",
+   "names": [
+    "Greece",
+    "the Hellenic Republic"
+   ]
+  },
+  {
+   "numeric": 304,
+   "alpha2": "GL",
+   "alpha3": "GRL",
+   "name": "Greenland",
+   "names": [
+    "Greenland"
+   ]
+  },
+  {
+   "numeric": 308,
+   "alpha2": "GD",
+   "alpha3": "GRD",
+   "name": "Grenada",
+   "names": [
+    "Grenada"
+   ]
+  },
+  {
+   "numeric": 312,
+   "alpha2": "GP",
+   "alpha3": "GLP",
+   "name": "Guadeloupe",
+   "names": [
+    "Guadeloupe"
+   ]
+  },
+  {
+   "numeric": 316,
+   "alpha2": "GU",
+   "alpha3": "GUM",
+   "name": "Guam",
+   "names": [
+    "Guam"
+   ]
+  },
+  {
+   "numeric": 320,
+   "alpha2": "GT",
+   "alpha3": "GTM",
+   "name": "Guatemala",
+   "names": [
+    "Guatemala",
+    "the Republic of Guatemala"
+   ]
+  },
+  {
+   "numeric": 324,
+   "alpha2": "GN",
+   "alpha3": "GIN",
+   "name": "Guinea",
+   "names": [
+    "Guinea",
+    "the Republic of Guinea"
+   ]
+  },
+  {
+   "numeric": 328,
+   "alpha2": "GY",
+   "alpha3": "GUY",
+   "name": "Guyana",
+   "names": [
+    "Guyana",
+    "the Co-operative Republic of Guyana"
+   ]
+  },
+  {
+   "numeric": 332,
+   "alpha2": "HT",
+   "alpha3": "HTI",
+   "name": "Haiti",
+   "names": [
+    "Haiti",
+    "the Republic of Haiti"
+   ]
+  },
+  {
+   "numeric": 334,
+   "alpha2": "HM",
+   "alpha3": "HMD",
+   "name": "Heard Island and McDonald Islands",
+   "names": [
+    "Heard Island and McDonald Islands",
+    "Heard & McDonald Islands"
+   ]
+  },
+  {
+   "numeric": 336,
+   "alpha2": "VA",
+   "alpha3": "VAT",
+   "name": "Holy See",
+   "names": [
+    "Holy See",
+    "Holy See (the) *",
+    "Vatican City",
+    "the Holy See *"
+   ]
+  },
+  {
+   "numeric": 340,
+   "alpha2": "HN",
+   "alpha3": "HND",
+   "name": "Honduras",
+   "names": [
+    "Honduras",
+    "the Republic of Honduras"
+   ]
+  },
+  {
+   "numeric": 344,
+   "alpha2": "HK",
+   "alpha3": "HKG",
+   "name": "Hong Kong",
+   "names": [
+    "Hong Kong",
+    "China, Hong Kong Special Administrative Region",
+    "Hong Kong, China"
+   ]
+  },
+  {
+   "numeric": 348,
+   "alpha2": "HU",
+   "alpha3": "HUN",
+   "name": "Hungary",
+   "names": [
+    "Hungary"
+   ]
+  },
+  {
+   "numeric": 352,
+   "alpha2": "IS",
+   "alpha3": "ISL",
+   "name": "Iceland",
+   "names": [
+    "Iceland",
+    "the Republic of Iceland"
+   ]
+  },
+  {
+   "numeric": 356,
+   "alpha2": "IN",
+   "alpha3": "IND",
+   "name": "India",
+   "names": [
+    "India",
+    "the Republic of India"
+   ]
+  },
+  {
+   "numeric": 360,
+   "alpha2": "ID",
+   "alpha3": "IDN",
+   "name": "Indonesia",
+   "names": [
+    "Indonesia",
+    "the Republic of Indonesia"
+   ]
+  },
+  {
+   "numeric": 364,
+   "alpha2": "IR",
+   "alpha3": "IRN",
+   "name": "Iran, Islamic Republic of",
+   "names": [
+    "Iran, Islamic Republic of",
+    "Iran (Islamic Republic of)",
+    "Iran",
+    "the Islamic Republic of Iran"
+   ]
+  },
+  {
+   "numeric": 368,
+   "alpha2": "IQ",
+   "alpha3": "IRQ",
+   "name": "Iraq",
+   "names": [
+    "Iraq",
+    "the Republic of Iraq"
+   ]
+  },
+  {
+   "numeric": 372,
+   "alpha2": "IE",
+   "alpha3": "IRL",
+   "name": "Ireland",
+   "names": [
+    "Ireland"
+   ]
+  },
+  {
+   "numeric": 376,
+   "alpha2": "IL",
+   "alpha3": "ISR",
+   "name": "Israel",
+   "names": [
+    "Israel",
+    "the State of Israel"
+   ]
+  },
+  {
+   "numeric": 380,
+   "alpha2": "IT",
+   "alpha3": "ITA",
+   "name": "Italy",
+   "names": [
+    "Italy",
+    "the Republic of Italy"
+   ]
+  },
+  {
+   "numeric": 384,
+   "alpha2": "CI",
+   "alpha3": "CIV",
+   "name": "Côte d'Ivoire",
+   "names": [
+    "Côte d'Ivoire",
+    "Ivory Coast",
+    "Côte d’Ivoire"
+   ]
+  },
+  {
+   "numeric": 388,
+   "alpha2": "JM",
+   "alpha3": "JAM",
+   "name": "Jamaica",
+   "names": [
+    "Jamaica"
+   ]
+  },
+  {
+   "numeric": 392,
+   "alpha2": "JP",
+   "alpha3": "JPN",
+   "name": "Japan",
+   "names": [
+    "Japan"
+   ]
+  },
+  {
+   "numeric": 398,
+   "alpha2": "KZ",
+   "alpha3": "KAZ",
+   "name": "Kazakhstan",
+   "names": [
+    "Kazakhstan",
+    "the Republic of Kazakhstan"
+   ]
+  },
+  {
+   "numeric": 400,
+   "alpha2": "JO",
+   "alpha3": "JOR",
+   "name": "Jordan",
+   "names": [
+    "Jordan",
+    "the Hashemite Kingdom of Jordan"
+   ]
+  },
+  {
+   "numeric": 404,
+   "alpha2": "KE",
+   "alpha3": "KEN",
+   "name": "Kenya",
+   "names": [
+    "Kenya",
+    "the Republic of Kenya"
+   ]
+  },
+  {
+   "numeric": 408,
+   "alpha2": "KP",
+   "alpha3": "PRK",
+   "name": "Korea, Democratic People's Republic of",
+   "names": [
+    "Korea, Democratic People's Republic of",
+    "Democratic People's Republic of Korea (the)",
+    "Democratic People's Republic of Korea",
+    "North Korea",
+    "the Democratic People's Republic of Korea"
+   ]
+  },
+  {
+   "numeric": 410,
+   "alpha2": "KR",
+   "alpha3": "KOR",
+   "name": "Korea, Republic of",
+   "names": [
+    "Korea, Republic of",
+    "Republic of Korea (the)",
+    "Republic of Korea",
+    "South Korea",
+    "the Republic of Korea"
+   ]
+  },
+  {
+   "numeric": 414,
+   "alpha2": "KW",
+   "alpha3": "KWT",
+   "name": "Kuwait",
+   "names": [
+    "Kuwait",
+    "the State of Kuwait"
+   ]
+  },
+  {
+   "numeric": 417,
+   "alpha2": "KG",
+   "alpha3": "KGZ",
+   "name": "Kyrgyzstan",
+   "names": [
+    "Kyrgyzstan",
+    "the Kyrgyz Republic"
+   ]
+  },
+  {
+   "numeric": 418,
+   "alpha2": "LA",
+   "alpha3": "LAO",
+   "name": "Lao People's Democratic Republic",
+   "names": [
+    "Lao People's Democratic Republic",
+    "Lao People's Democratic Republic (the)",
+    "Laos",
+    "the Lao People's Democratic Republic"
+   ]
+  },
+  {
+   "numeric": 422,
+   "alpha2": "LB",
+   "alpha3": "LBN",
+   "name": "Lebanon",
+   "names": [
+    "Lebanon",
+    "the Lebanese Republic"
+   ]
+  },
+  {
+   "numeric": 426,
+   "alpha2": "LS",
+   "alpha3": "LSO",
+   "name": "Lesotho",
+   "names": [
+    "Lesotho",
+    "the Kingdom of Lesotho"
+   ]
+  },
+  {
+   "numeric": 428,
+   "alpha2": "LV",
+   "alpha3": "LVA",
+   "name": "Latvia",
+   "names": [
+    "Latvia",
+    "the Republic of Latvia"
+   ]
+  },
+  {
+   "numeric": 430,
+   "alpha2": "LR",
+   "alpha3": "LBR",
+   "name": "Liberia",
+   "names": [
+    "Liberia",
+    "the Republic of Liberia"
+   ]
+  },
+  {
+   "numeric": 434,
+   "alpha2": "LY",
+   "alpha3": "LBY",
+   "name": "Libya",
+   "names": [
+    "Libya",
+    "the State of Libya"
+   ]
+  },
+  {
+   "numeric": 438,
+   "alpha2": "LI",
+   "alpha3": "LIE",
+   "name": "Liechtenstein",
+   "names": [
+    "Liechtenstein",
+    "the Principality of Liechtenstein"
+   ]
+  },
+  {
+   "numeric": 440,
+   "alpha2": "LT",
+   "alpha3": "LTU",
+   "name": "Lithuania",
+   "names": [
+    "Lithuania",
+    "the Republic of Lithuania"
+   ]
+  },
+  {
+   "numeric": 442,
+   "alpha2": "LU",
+   "alpha3": "LUX",
+   "name": "Luxembourg",
+   "names": [
+    "Luxembourg",
+    "the Grand Duchy of Luxembourg"
+   ]
+  },
+  {
+   "numeric": 446,
+   "alpha2": "MO",
+   "alpha3": "MAC",
+   "name": "Macao",
+   "names": [
+    "Macao",
+    "China, Macao Special Administrative Region",
+    "Macao, China"
+   ]
+  },
+  {
+   "numeric": 450,
+   "alpha2": "MG",
+   "alpha3": "MDG",
+   "name": "Madagascar",
+   "names": [
+    "Madagascar",
+    "the Republic of Madagascar"
+   ]
+  },
+  {
+   "numeric": 454,
+   "alpha2": "MW",
+   "alpha3": "MWI",
+   "name": "Malawi",
+   "names": [
+    "Malawi",
+    "the Republic of Malawi"
+   ]
+  },
+  {
+   "numeric": 458,
+   "alpha2": "MY",
+   "alpha3": "MYS",
+   "name": "Malaysia",
+   "names": [
+    "Malaysia"
+   ]
+  },
+  {
+   "numeric": 462,
+   "alpha2": "MV",
+   "alpha3": "MDV",
+   "name": "Maldives",
+   "names": [
+    "Maldives",
+    "the Republic of Maldives"
+   ]
+  },
+  {
+   "numeric": 466,
+   "alpha2": "ML",
+   "alpha3": "MLI",
+   "name": "Mali",
+   "names": [
+    "Mali",
+    "the Republic of Mali"
+   ]
+  },
+  {
+   "numeric": 470,
+   "alpha2": "MT",
+   "alpha3": "MLT",
+   "name": "Malta",
+   "names": [
+    "Malta",
+    "the Republic of Malta"
+   ]
+  },
+  {
+   "numeric": 474,
+   "alpha2": "MQ",
+   "alpha3": "MTQ",
+   "name": "Martinique",
+   "names": [
+    "Martinique"
+   ]
+  },
+  {
+   "numeric": 478,
+   "alpha2": "MR",
+   "alpha3": "MRT",
+   "name": "Mauritania",
+   "names": [
+    "Mauritania",
+    "the Islamic Republic of Mauritania"
+   ]
+  },
+  {
+   "numeric": 480,
+   "alpha2": "MU",
+   "alpha3": "MUS",
+   "name": "Mauritius",
+   "names": [
+    "Mauritius",
+    "the Republic of Mauritius"
+   ]
+  },
+  {
+   "numeric": 484,
+   "alpha2": "MX",
+   "alpha3": "MEX",
+   "name": "Mexico",
+   "names": [
+    "Mexico",
+    "the United Mexican States"
+   ]
+  },
+  {
+   "numeric": 492,
+   "alpha2": "MC",
+   "alpha3": "MCO",
+   "name": "Monaco",
+   "names": [
+    "Monaco",
+    "the Principality of Monaco"
+   ]
+  },
+  {
+   "numeric": 496,
+   "alpha2": "MN",
+   "alpha3": "MNG",
+   "name": "Mongolia",
+   "names": [
+    "Mongolia"
+   ]
+  },
+  {
+   "numeric": 498,
+   "alpha2": "MD",
+   "alpha3": "MDA",
+   "name": "Moldova, Republic of",
+   "names": [
+    "Moldova, Republic of",
+    "Republic of Moldova (the)",
+    "Republic of Moldova",
+    "Moldova",
+    "the Republic of Moldova"
+   ]
+  },
+  {
+   "numeric": 499,
+   "alpha2": "ME",
+   "alpha3": "MNE",
+   "name": "Montenegro",
+   "names": [
+    "Montenegro"
+   ]
+  },
+  {
+   "numeric": 500,
+   "alpha2": "MS",
+   "alpha3": "MSR",
+   "name": "Montserrat",
+   "names": [
+    "Montserrat"
+   ]
+  },
+  {
+   "numeric": 504,
+   "alpha2": "MA",
+   "alpha3": "MAR",
+   "name": "Morocco",
+   "names": [
+    "Morocco",
+    "the Kingdom of Morocco"
+   ]
+  },
+  {
+   "numeric": 508,
+   "alpha2": "MZ",
+   "alpha3": "MOZ",
+   "name": "Mozambique",
+   "names": [
+    "Mozambique",
+    "the Republic of Mozambique"
+   ]
+  },
+  {
+   "numeric": 512,
+   "alpha2": "OM",
+   "alpha3": "OMN",
+   "name": "Oman",
+   "names": [
+    "Oman",
+    "the Sultanate of Oman"
+   ]
+  },
+  {
+   "numeric": 516,
+   "alpha2": "NA",
+   "alpha3": "NAM",
+   "name": "Namibia",
+   "names": [
+    "Namibia",
+    "the Republic of Namibia"
+   ]
+  },
+  {
+   "numeric": 520,
+   "alpha2": "NR",
+   "alpha3": "NRU",
+   "name": "Nauru",
+   "names": [
+    "Nauru",
+    "the Republic of Nauru"
+   ]
+  },
+  {
+   "numeric": 524,
+   "alpha2": "NP",
+   "alpha3": "NPL",
+   "name": "Nepal",
+   "names": [
+    "Nepal"
+   ]
+  },
+  {
+   "numeric": 528,
+   "alpha2": "NL",
+   "alpha3": "NLD",
+   "name": "Netherlands, Kingdom of the",
+   "names": [
+    "Netherlands, Kingdom of the",
+    "Netherlands (the)",
+    "Netherlands",
+    "the Kingdom of the Netherlands"
+   ]
+  },
+  {
+   "numeric": 531,
+   "alpha2": "CW",
+   "alpha3": "CUW",
+   "name": "Curaçao",
+   "names": [
+    "Curaçao"
+   ]
+  },
+  {
+   "numeric": 533,
+   "alpha2": "AW",
+   "alpha3": "ABW",
+   "name": "Aruba",
+   "names": [
+    "Aruba"
+   ]
+  },
+  {
+   "numeric": 534,
+   "alpha2": "SX",
+   "alpha3": "SXM",
+   "name": "Sint Maarten (Dutch part)",
+   "names": [
+    "Sint Maarten (Dutch part)",
+    "Sint Maarten"
+   ]
+  },
+  {
+   "numeric": 535,
+   "alpha2": "BQ",
+   "alpha3": "BES",
+   "name": "Bonaire, Sint Eustatius and Saba",
+   "names": [
+    "Bonaire, Sint Eustatius and Saba",
+    "Caribbean Netherlands"
+   ]
+  },
+  {
+   "numeric": 540,
+   "alpha2": "NC",
+   "alpha3": "NCL",
+   "name": "New Caledonia",
+   "names": [
+    "New Caledonia"
+   ]
+  },
+  {
+   "numeric": 548,
+   "alpha2": "VU",
+   "alpha3": "VUT",
+   "name": "Vanuatu",
+   "names": [
+    "Vanuatu",
+    "the Republic of Vanuatu"
+   ]
+  },
+  {
+   "numeric": 554,
+   "alpha2": "NZ",
+   "alpha3": "NZL",
+   "name": "New Zealand",
+   "names": [
+    "New Zealand"
+   ]
+  },
+  {
+   "numeric": 558,
+   "alpha2": "NI",
+   "alpha3": "NIC",
+   "name": "Nicaragua",
+   "names": [
+    "Nicaragua",
+    "the Republic of Nicaragua"
+   ]
+  },
+  {
+   "numeric": 562,
+   "alpha2": "NE",
+   "alpha3": "NER",
+   "name": "Niger",
+   "names": [
+    "Niger",
+    "Niger (the)",
+    "the Republic of the Niger"
+   ]
+  },
+  {
+   "numeric": 566,
+   "alpha2": "NG",
+   "alpha3": "NGA",
+   "name": "Nigeria",
+   "names": [
+    "Nigeria",
+    "the Federal Republic of Nigeria"
+   ]
+  },
+  {
+   "numeric": 570,
+   "alpha2": "NU",
+   "alpha3": "NIU",
+   "name": "Niue",
+   "names": [
+    "Niue",
+    "Niue **"
+   ]
+  },
+  {
+   "numeric": 574,
+   "alpha2": "NF",
+   "alpha3": "NFK",
+   "name": "Norfolk Island",
+   "names": [
+    "Norfolk Island"
+   ]
+  },
+  {
+   "numeric": 578,
+   "alpha2": "NO",
+   "alpha3": "NOR",
+   "name": "Norway",
+   "names": [
+    "Norway",
+    "the Kingdom of Norway"
+   ]
+  },
+  {
+   "numeric": 580,
+   "alpha2": "MP",
+   "alpha3": "MNP",
+   "name": "Northern Mariana Islands",
+   "names": [
+    "Northern Mariana Islands"
+   ]
+  },
+  {
+   "numeric": 581,
+   "alpha2": "UM",
+   "alpha3": "UMI",
+   "name": "United States Minor Outlying Islands",
+   "names": [
+    "United States Minor Outlying Islands",
+    "U.S. Outlying Islands"
+   ]
+  },
+  {
+   "numeric": 583,
+   "alpha2": "FM",
+   "alpha3": "FSM",
+   "name": "Micronesia, Federated States of",
+   "names": [
+    "Micronesia, Federated States of",
+    "Micronesia (Federated States of)",
+    "Micronesia",
+    "the Federated States of Micronesia"
+   ]
+  },
+  {
+   "numeric": 584,
+   "alpha2": "MH",
+   "alpha3": "MHL",
+   "name": "Marshall Islands",
+   "names": [
+    "Marshall Islands",
+    "Marshall Islands (the)",
+    "the Republic of the Marshall Islands"
+   ]
+  },
+  {
+   "numeric": 585,
+   "alpha2": "PW",
+   "alpha3": "PLW",
+   "name": "Palau",
+   "names": [
+    "Palau",
+    "the Republic of Palau"
+   ]
+  },
+  {
+   "numeric": 586,
+   "alpha2": "PK",
+   "alpha3": "PAK",
+   "name": "Pakistan",
+   "names": [
+    "Pakistan",
+    "the Islamic Republic of Pakistan"
+   ]
+  },
+  {
+   "numeric": 591,
+   "alpha2": "PA",
+   "alpha3": "PAN",
+   "name": "Panama",
+   "names": [
+    "Panama",
+    "the Republic of Panama"
+   ]
+  },
+  {
+   "numeric": 598,
+   "alpha2": "PG",
+   "alpha3": "PNG",
+   "name": "Papua New Guinea",
+   "names": [
+    "Papua New Guinea",
+    "the Independent State of Papua New Guinea"
+   ]
+  },
+  {
+   "numeric": 600,
+   "alpha2": "PY",
+   "alpha3": "PRY",
+   "name": "Paraguay",
+   "names": [
+    "Paraguay",
+    "the Republic of Paraguay"
+   ]
+  },
+  {
+   "numeric": 604,
+   "alpha2": "PE",
+   "alpha3": "PER",
+   "name": "Peru",
+   "names": [
+    "Peru",
+    "the Republic of Peru"
+   ]
+  },
+  {
+   "numeric": 608,
+   "alpha2": "PH",
+   "alpha3": "PHL",
+   "name": "Philippines",
+   "names": [
+    "Philippines",
+    "Philippines (the)",
+    "the Republic of the Philippines"
+   ]
+  },
+  {
+   "numeric": 612,
+   "alpha2": "PN",
+   "alpha3": "PCN",
+   "name": "Pitcairn",
+   "names": [
+    "Pitcairn"
+   ]
+  },
+  {
+   "numeric": 616,
+   "alpha2": "PL",
+   "alpha3": "POL",
+   "name": "Poland",
+   "names": [
+    "Poland",
+    "the Republic of Poland"
+   ]
+  },
+  {
+   "numeric": 620,
+   "alpha2": "PT",
+   "alpha3": "PRT",
+   "name": "Portugal",
+   "names": [
+    "Portugal",
+    "the Portuguese Republic"
+   ]
+  },
+  {
+   "numeric": 624,
+   "alpha2": "GW",
+   "alpha3": "GNB",
+   "name": "Guinea-Bissau",
+   "names": [
+    "Guinea-Bissau",
+    "the Republic of Guinea-Bissau"
+   ]
+  },
+  {
+   "numeric": 626,
+   "alpha2": "TL",
+   "alpha3": "TLS",
+   "name": "Timor-Leste",
+   "names": [
+    "Timor-Leste",
+    "the Democratic Republic of Timor-Leste"
+   ]
+  },
+  {
+   "numeric": 630,
+   "alpha2": "PR",
+   "alpha3": "PRI",
+   "name": "Puerto Rico",
+   "names": [
+    "Puerto Rico"
+   ]
+  },
+  {
+   "numeric": 634,
+   "alpha2": "QA",
+   "alpha3": "QAT",
+   "name": "Qatar",
+   "names": [
+    "Qatar",
+    "the State of Qatar"
+   ]
+  },
+  {
+   "numeric": 638,
+   "alpha2": "RE",
+   "alpha3": "REU",
+   "name": "Réunion",
+   "names": [
+    "Réunion"
+   ]
+  },
+  {
+   "numeric": 642,
+   "alpha2": "RO",
+   "alpha3": "ROU",
+   "name": "Romania",
+   "names": [
+    "Romania"
+   ]
+  },
+  {
+   "numeric": 643,
+   "alpha2": "RU",
+   "alpha3": "RUS",
+   "name": "Russian Federation",
+   "names": [
+    "Russian Federation",
+    "Russian Federation (the)",
+    "Russia",
+    "the Russian Federation"
+   ]
+  },
+  {
+   "numeric": 646,
+   "alpha2": "RW",
+   "alpha3": "RWA",
+   "name": "Rwanda",
+   "names": [
+    "Rwanda",
+    "the Republic of Rwanda"
+   ]
+  },
+  {
+   "numeric": 652,
+   "alpha2": "BL",
+   "alpha3": "BLM",
+   "name": "Saint Barthélemy",
+   "names": [
+    "Saint Barthélemy",
+    "St. Barthélemy"
+   ]
+  },
+  {
+   "numeric": 654,
+   "alpha2": "SH",
+   "alpha3": "SHN",
+   "name": "Saint Helena, Ascension and Tristan da Cunha",
+   "names": [
+    "Saint Helena, Ascension and Tristan da Cunha",
+    "Saint Helena",
+    "St. Helena"
+   ]
+  },
+  {
+   "numeric": 659,
+   "alpha2": "KN",
+   "alpha3": "KNA",
+   "name": "Saint Kitts and Nevis",
+   "names": [
+    "Saint Kitts and Nevis",
+    "St. Kitts & Nevis"
+   ]
+  },
+  {
+   "numeric": 660,
+   "alpha2": "AI",
+   "alpha3": "AIA",
+   "name": "Anguilla",
+   "names": [
+    "Anguilla"
+   ]
+  },
+  {
+   "numeric": 662,
+   "alpha2": "LC",
+   "alpha3": "LCA",
+   "name": "Saint Lucia",
+   "names": [
+    "Saint Lucia",
+    "St. Lucia"
+   ]
+  },
+  {
+   "numeric": 663,
+   "alpha2": "MF",
+   "alpha3": "MAF",
+   "name": "Saint Martin (French part)",
+   "names": [
+    "Saint Martin (French part)",
+    "Saint Martin (French Part)",
+    "St. Martin"
+   ]
+  },
+  {
+   "numeric": 666,
+   "alpha2": "PM",
+   "alpha3": "SPM",
+   "name": "Saint Pierre and Miquelon",
+   "names": [
+    "Saint Pierre and Miquelon",
+    "St. Pierre & Miquelon"
+   ]
+  },
+  {
+   "numeric": 670,
+   "alpha2": "VC",
+   "alpha3": "VCT",
+   "name": "Saint Vincent and the Grenadines",
+   "names": [
+    "Saint Vincent and the Grenadines",
+    "St. Vincent & Grenadines",
+    "Saint Vincent and Grenadines"
+   ]
+  },
+  {
+   "numeric": 674,
+   "alpha2": "SM",
+   "alpha3": "SMR",
+   "name": "San Marino",
+   "names": [
+    "San Marino",
+    "the Republic of San Marino"
+   ]
+  },
+  {
+   "numeric": 678,
+   "alpha2": "ST",
+   "alpha3": "STP",
+   "name": "Sao Tome and Principe",
+   "names": [
+    "Sao Tome and Principe",
+    "São Tomé & Príncipe",
+    "the Democratic Republic of Sao Tome and Principe"
+   ]
+  },
+  {
+   "numeric": 682,
+   "alpha2": "SA",
+   "alpha3": "SAU",
+   "name": "Saudi Arabia",
+   "names": [
+    "Saudi Arabia",
+    "the Kingdom of Saudi Arabia"
+   ]
+  },
+  {
+   "numeric": 686,
+   "alpha2": "SN",
+   "alpha3": "SEN",
+   "name": "Senegal",
+   "names": [
+    "Senegal",
+    "the Republic of Senegal"
+   ]
+  },
+  {
+   "numeric": 688,
+   "alpha2": "RS",
+   "alpha3": "SRB",
+   "name": "Serbia",
+   "names": [
+    "Serbia",
+    "the Republic of Serbia"
+   ]
+  },
+  {
+   "numeric": 690,
+   "alpha2": "SC",
+   "alpha3": "SYC",
+   "name": "Seychelles",
+   "names": [
+    "Seychelles",
+    "the Republic of Seychelles"
+   ]
+  },
+  {
+   "numeric": 694,
+   "alpha2": "SL",
+   "alpha3": "SLE",
+   "name": "Sierra Leone",
+   "names": [
+    "Sierra Leone",
+    "the Republic of Sierra Leone"
+   ]
+  },
+  {
+   "numeric": 702,
+   "alpha2": "SG",
+   "alpha3": "SGP",
+   "name": "Singapore",
+   "names": [
+    "Singapore",
+    "the Republic of Singapore"
+   ]
+  },
+  {
+   "numeric": 703,
+   "alpha2": "SK",
+   "alpha3": "SVK",
+   "name": "Slovakia",
+   "names": [
+    "Slovakia",
+    "the Slovak Republic"
+   ]
+  },
+  {
+   "numeric": 704,
+   "alpha2": "VN",
+   "alpha3": "VNM",
+   "name": "Viet Nam",
+   "names": [
+    "Viet Nam",
+    "Vietnam",
+    "the Socialist Republic of Viet Nam"
+   ]
+  },
+  {
+   "numeric": 705,
+   "alpha2": "SI",
+   "alpha3": "SVN",
+   "name": "Slovenia",
+   "names": [
+    "Slovenia",
+    "the Republic of Slovenia"
+   ]
+  },
+  {
+   "numeric": 706,
+   "alpha2": "SO",
+   "alpha3": "SOM",
+   "name": "Somalia",
+   "names": [
+    "Somalia",
+    "the Federal Republic of Somalia"
+   ]
+  },
+  {
+   "numeric": 710,
+   "alpha2": "ZA",
+   "alpha3": "ZAF",
+   "name": "South Africa",
+   "names": [
+    "South Africa",
+    "the Republic of South Africa"
+   ]
+  },
+  {
+   "numeric": 716,
+   "alpha2": "ZW",
+   "alpha3": "ZWE",
+   "name": "Zimbabwe",
+   "names": [
+    "Zimbabwe",
+    "the Republic of Zimbabwe"
+   ]
+  },
+  {
+   "numeric": 724,
+   "alpha2": "ES",
+   "alpha3": "ESP",
+   "name": "Spain",
+   "names": [
+    "Spain",
+    "the Kingdom of Spain"
+   ]
+  },
+  {
+   "numeric": 728,
+   "alpha2": "SS",
+   "alpha3": "SSD",
+   "name": "South Sudan",
+   "names": [
+    "South Sudan",
+    "the Republic of South Sudan"
+   ]
+  },
+  {
+   "numeric": 729,
+   "alpha2": "SD",
+   "alpha3": "SDN",
+   "name": "Sudan",
+   "names": [
+    "Sudan",
+    "Sudan (the)",
+    "the Republic of the Sudan"
+   ]
+  },
+  {
+   "numeric": 732,
+   "alpha2": "EH",
+   "alpha3": "ESH",
+   "name": "Western Sahara",
+   "names": [
+    "Western Sahara"
+   ]
+  },
+  {
+   "numeric": 740,
+   "alpha2": "SR",
+   "alpha3": "SUR",
+   "name": "Suriname",
+   "names": [
+    "Suriname",
+    "the Republic of Suriname"
+   ]
+  },
+  {
+   "numeric": 744,
+   "alpha2": "SJ",
+   "alpha3": "SJM",
+   "name": "Svalbard and Jan Mayen",
+   "names": [
+    "Svalbard and Jan Mayen",
+    "Svalbard and Jan Mayen Islands",
+    "Svalbard & Jan Mayen"
+   ]
+  },
+  {
+   "numeric": 748,
+   "alpha2": "SZ",
+   "alpha3": "SWZ",
+   "name": "Eswatini",
+   "names": [
+    "Eswatini",
+    "the Kingdom of Eswatini"
+   ]
+  },
+  {
+   "numeric": 752,
+   "alpha2": "SE",
+   "alpha3": "SWE",
+   "name": "Sweden",
+   "names": [
+    "Sweden",
+    "the Kingdom of Sweden"
+   ]
+  },
+  {
+   "numeric": 756,
+   "alpha2": "CH",
+   "alpha3": "CHE",
+   "name": "Switzerland",
+   "names": [
+    "Switzerland",
+    "the Swiss Confederation"
+   ]
+  },
+  {
+   "numeric": 760,
+   "alpha2": "SY",
+   "alpha3": "SYR",
+   "name": "Syrian Arab Republic",
+   "names": [
+    "Syrian Arab Republic",
+    "Syrian Arab Republic (the)",
+    "Syria",
+    "the Syrian Arab Republic"
+   ]
+  },
+  {
+   "numeric": 762,
+   "alpha2": "TJ",
+   "alpha3": "TJK",
+   "name": "Tajikistan",
+   "names": [
+    "Tajikistan",
+    "the Republic of Tajikistan"
+   ]
+  },
+  {
+   "numeric": 764,
+   "alpha2": "TH",
+   "alpha3": "THA",
+   "name": "Thailand",
+   "names": [
+    "Thailand",
+    "the Kingdom of Thailand"
+   ]
+  },
+  {
+   "numeric": 768,
+   "alpha2": "TG",
+   "alpha3": "TGO",
+   "name": "Togo",
+   "names": [
+    "Togo",
+    "the Togolese Republic"
+   ]
+  },
+  {
+   "numeric": 772,
+   "alpha2": "TK",
+   "alpha3": "TKL",
+   "name": "Tokelau",
+   "names": [
+    "Tokelau"
+   ]
+  },
+  {
+   "numeric": 776,
+   "alpha2": "TO",
+   "alpha3": "TON",
+   "name": "Tonga",
+   "names": [
+    "Tonga",
+    "the Kingdom of Tonga"
+   ]
+  },
+  {
+   "numeric": 780,
+   "alpha2": "TT",
+   "alpha3": "TTO",
+   "name": "Trinidad and Tobago",
+   "names": [
+    "Trinidad and Tobago",
+    "Trinidad & Tobago",
+    "the Republic of Trinidad and Tobago"
+   ]
+  },
+  {
+   "numeric": 784,
+   "alpha2": "AE",
+   "alpha3": "ARE",
+   "name": "United Arab Emirates",
+   "names": [
+    "United Arab Emirates",
+    "United Arab Emirates (the)",
+    "the United Arab Emirates"
+   ]
+  },
+  {
+   "numeric": 788,
+   "alpha2": "TN",
+   "alpha3": "TUN",
+   "name": "Tunisia",
+   "names": [
+    "Tunisia",
+    "the Republic of Tunisia"
+   ]
+  },
+  {
+   "numeric": 792,
+   "alpha2": "TR",
+   "alpha3": "TUR",
+   "name": "Türkiye",
+   "names": [
+    "Türkiye"
+   ]
+  },
+  {
+   "numeric": 795,
+   "alpha2": "TM",
+   "alpha3": "TKM",
+   "name": "Turkmenistan",
+   "names": [
+    "Turkmenistan"
+   ]
+  },
+  {
+   "numeric": 796,
+   "alpha2": "TC",
+   "alpha3": "TCA",
+   "name": "Turks and Caicos Islands",
+   "names": [
+    "Turks and Caicos Islands",
+    "Turks & Caicos Islands"
+   ]
+  },
+  {
+   "numeric": 798,
+   "alpha2": "TV",
+   "alpha3": "TUV",
+   "name": "Tuvalu",
+   "names": [
+    "Tuvalu"
+   ]
+  },
+  {
+   "numeric": 800,
+   "alpha2": "UG",
+   "alpha3": "UGA",
+   "name": "Uganda",
+   "names": [
+    "Uganda",
+    "the Republic of Uganda"
+   ]
+  },
+  {
+   "numeric": 804,
+   "alpha2": "UA",
+   "alpha3": "UKR",
+   "name": "Ukraine",
+   "names": [
+    "Ukraine"
+   ]
+  },
+  {
+   "numeric": 807,
+   "alpha2": "MK",
+   "alpha3": "MKD",
+   "name": "North Macedonia",
+   "names": [
+    "North Macedonia",
+    "the Republic of North Macedonia",
+    "North Macedonia, Republic of"
+   ]
+  },
+  {
+   "numeric": 818,
+   "alpha2": "EG",
+   "alpha3": "EGY",
+   "name": "Egypt",
+   "names": [
+    "Egypt",
+    "the Arab Republic of Egypt"
+   ]
+  },
+  {
+   "numeric": 826,
+   "alpha2": "GB",
+   "alpha3": "GBR",
+   "name": "United Kingdom of Great Britain and Northern Ireland",
+   "names": [
+    "United Kingdom of Great Britain and Northern Ireland",
+    "United Kingdom of Great Britain and Northern Ireland (the)",
+    "UK",
+    "the United Kingdom of Great Britain and Northern Ireland",
+    "United Kingdom (the)",
+    "United Kingdom"
+   ]
+  },
+  {
+   "numeric": 831,
+   "alpha2": "GG",
+   "alpha3": "GGY",
+   "name": "Guernsey",
+   "names": [
+    "Guernsey"
+   ]
+  },
+  {
+   "numeric": 832,
+   "alpha2": "JE",
+   "alpha3": "JEY",
+   "name": "Jersey",
+   "names": [
+    "Jersey"
+   ]
+  },
+  {
+   "numeric": 833,
+   "alpha2": "IM",
+   "alpha3": "IMN",
+   "name": "Isle of Man",
+   "names": [
+    "Isle of Man"
+   ]
+  },
+  {
+   "numeric": 834,
+   "alpha2": "TZ",
+   "alpha3": "TZA",
+   "name": "Tanzania, United Republic of",
+   "names": [
+    "Tanzania, United Republic of",
+    "United Republic of Tanzania (the)",
+    "United Republic of Tanzania",
+    "Tanzania",
+    "the United Republic of Tanzania"
+   ]
+  },
+  {
+   "numeric": 840,
+   "alpha2": "US",
+   "alpha3": "USA",
+   "name": "United States of America",
+   "names": [
+    "United States of America",
+    "United States of America (the)",
+    "US",
+    "the United States of America",
+    "United States (the)",
+    "United States"
+   ]
+  },
+  {
+   "numeric": 850,
+   "alpha2": "VI",
+   "alpha3": "VIR",
+   "name": "Virgin Islands (U.S.)",
+   "names": [
+    "Virgin Islands (U.S.)",
+    "United States Virgin Islands",
+    "U.S. Virgin Islands"
+   ]
+  },
+  {
+   "numeric": 854,
+   "alpha2": "BF",
+   "alpha3": "BFA",
+   "name": "Burkina Faso",
+   "names": [
+    "Burkina Faso"
+   ]
+  },
+  {
+   "numeric": 858,
+   "alpha2": "UY",
+   "alpha3": "URY",
+   "name": "Uruguay",
+   "names": [
+    "Uruguay",
+    "the Eastern Republic of Uruguay"
+   ]
+  },
+  {
+   "numeric": 860,
+   "alpha2": "UZ",
+   "alpha3": "UZB",
+   "name": "Uzbekistan",
+   "names": [
+    "Uzbekistan",
+    "the Republic of Uzbekistan"
+   ]
+  },
+  {
+   "numeric": 862,
+   "alpha2": "VE",
+   "alpha3": "VEN",
+   "name": "Venezuela, Bolivarian Republic of",
+   "names": [
+    "Venezuela, Bolivarian Republic of",
+    "Venezuela (Bolivarian Republic of)",
+    "Venezuela",
+    "the Bolivarian Republic of Venezuela"
+   ]
+  },
+  {
+   "numeric": 876,
+   "alpha2": "WF",
+   "alpha3": "WLF",
+   "name": "Wallis and Futuna",
+   "names": [
+    "Wallis and Futuna",
+    "Wallis and Futuna Islands",
+    "Wallis & Futuna"
+   ]
+  },
+  {
+   "numeric": 882,
+   "alpha2": "WS",
+   "alpha3": "WSM",
+   "name": "Samoa",
+   "names": [
+    "Samoa",
+    "the Independent State of Samoa"
+   ]
+  },
+  {
+   "numeric": 887,
+   "alpha2": "YE",
+   "alpha3": "YEM",
+   "name": "Yemen",
+   "names": [
+    "Yemen",
+    "the Republic of Yemen"
+   ]
+  },
+  {
+   "numeric": 894,
+   "alpha2": "ZM",
+   "alpha3": "ZMB",
+   "name": "Zambia",
+   "names": [
+    "Zambia",
+    "the Republic of Zambia"
+   ]
+  }
+ ]
+}

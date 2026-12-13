@@ -1,0 +1,17 @@
+.venv/
+.pytest_cache/
+__pycache__/
+*.egg-info/
+build/
+dist/
+.DS_Store
+.env
+oscar-xml/
+output/
+Oscar/
+*.log
+*.part
+docker-compose-mac.yml
+*.swp
+*.swo
+build_*.sh

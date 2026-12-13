@@ -1,0 +1,11 @@
+.venv
+output
+output-harvest.log
+tests
+**/__pycache__
+**/*.egg-info
+*.md
+.env
+.git
+oscar-xml
+Oscar

@@ -1,0 +1,21 @@
+# Example deployment. Replace the example values; see README.md for every setting.
+services:
+  oscar-export:
+    container_name: oscar-export
+    image: registry.example.org/oscar-export:latest   # see ./build.sh
+    environment:
+      - TZ=UTC
+      # WIS2 centre id: the WNM is published on origin/a/wis2/<CENTRE_ID>/metadata
+      - CENTRE_ID=xx-example-oscar
+      # public URL where the ./data folder below is served (the zips must be reachable there)
+      - BASE_URL=https://data.example.org/oscar
+      # WNM publication (MQTT_PUBLISH=false to only write wnm_latest.json)
+      - MQTT_PUB_BROKER=mqtts://broker.example.org:8883
+      - MQTT_PUB_USERNAME=CHANGE_ME
+      - MQTT_PUB_PASSWORD=CHANGE_ME
+      # push of the wigos/ files (remove both lines to skip)
+      - GITHUB_REPO=owner/repository
+      - GITHUB_TOKEN=CHANGE_ME
+    restart: unless-stopped
+    volumes:
+      - ./data:/log
