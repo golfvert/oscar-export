@@ -1,8 +1,9 @@
 # WSI node allocation
 
-How each station gets one WIS2 node centre-id in `wigos_nodes_wsi.yml`.
-Several of these rules are **choices**, not something derived from
-OSCAR/Surface: they are written down here so they can be reviewed and changed.
+How each station is allocated to one WIGOS Node centre-id in
+`wigos_nodes_wsi.yml`. Several of these rules are **choices**, not something
+derived from OSCAR/Surface: they are written down here so they can be reviewed
+and changed.
 
 ## Principle: one station, one centre-id
 
