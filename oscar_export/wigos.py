@@ -4,7 +4,7 @@ During the harvest, each record's WSI and territory code are collected
 (``territory_code``). After a complete harvest, ``build_wigos`` writes, in one
 work folder:
 
-  wsi_territory.csv     WIGOS_ID_TX;TERRITORY (3-letter ISO code), kept rows only
+  wsi_territory.csv     wigos_id_tx,territory (3-letter ISO code), kept rows only
   wigos_nodes_wsi.yml   made by gen_wigos_yml.js
   wsi_harvest_report.md made by gen_wigos_yml.js, plus Sources and Changes
                         (report.py); latest run only
@@ -127,8 +127,8 @@ def build_wigos(territories: dict[str, str | None], folder: Path,
         _atomic_write(folder / WNM_NAME, json.dumps(wnm, indent=2) + '\n')
     rows = sorted(((w, c) for w, c in territories.items() if keep(w, c)),
                   key=lambda r: (r[1], r[0]))
-    _atomic_write(folder / CSV_NAME, 'WIGOS_ID_TX;TERRITORY\n'
-                  + ''.join(f'{w};{c}\n' for w, c in rows))
+    _atomic_write(folder / CSV_NAME, 'wigos_id_tx,territory\n'
+                  + ''.join(f'{w},{c}\n' for w, c in rows))
     skipped = len(territories) - len(rows)
     LOGGER.info(f'Wrote {folder / CSV_NAME}: {len(rows)} WSIs '
                 f'({skipped} left out: not 0-, issuer 2200x or no territory)')

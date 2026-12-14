@@ -69,8 +69,10 @@ class Previous:
 def read_csv_territories(path: Path) -> dict[str, str]:
     if not path.exists():
         return {}
-    lines = path.read_text(encoding='utf-8').splitlines()[1:]
-    return dict(line.split(';', 1) for line in lines if ';' in line)
+    lines = path.read_text(encoding='utf-8').splitlines()
+    # Comma-separated; files written before the change used ';'.
+    sep = ';' if lines and ';' in lines[0] else ','
+    return dict(line.split(sep, 1) for line in lines[1:] if sep in line)
 
 
 def read_yaml_nodes(path: Path) -> dict[str, list[str]]:

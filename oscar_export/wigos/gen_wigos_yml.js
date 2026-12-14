@@ -11,17 +11,19 @@ const D=path.resolve(path.dirname(CONFIG_FILE),cfg.folder||'.')+path.sep;
 const EXPORT_FILE=cfg.export_file, NODES_FILE=cfg.nodes_file, MAPPING_FILE=cfg.name_mapping_file, ISO_NAME=cfg.iso_codes_file;
 const YML_FILE=cfg.yaml_output_file, MD_FILE=cfg.report_file;
 const strip=s=>s.replace(/^﻿/,'');
-const nodes=strip(fs.readFileSync(D+NODES_FILE,'utf8')).split(/\r?\n/).slice(1).filter(Boolean).map(l=>l.split(';').map(f=>f.trim()));
+// Comma-separated line; a field holding a comma or a quote is in double quotes ("" for a quote).
+const csvSplit=l=>{const out=[];let f='',q=false;for(let i=0;i<l.length;i++){const c=l[i];if(q){if(c==='"'){if(l[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){out.push(f);f=''}else f+=c}out.push(f);return out};
+const nodes=strip(fs.readFileSync(D+NODES_FILE,'utf8')).split(/\r?\n/).slice(1).filter(Boolean).map(l=>csvSplit(l).map(f=>f.trim()));
 // Territory as given in the export, trimmed; a 3-letter ISO code is upper-cased so that 'dnk' and 'DNK' are the same territory.
 const fix=t=>{t=t.trim();return /^[A-Za-z]{3}$/.test(t)&&isoByAlpha3.has(t.toUpperCase())?t.toUpperCase():t};
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\x20-\x7e]/g,'').toLowerCase().trim();
-// Territory names that differ between the export and the node file: name_mapping_file (EXPORT_NAME;NODE_NAME, UTF-8).
+// Territory names that differ between the export and the node file: name_mapping_file (export_name,node_name, comma-separated, UTF-8).
 if(!fs.existsSync(D+MAPPING_FILE)){console.error(MAPPING_FILE+' not found');process.exit(1)}
 const manual={};
 for(const [i,l] of strip(fs.readFileSync(D+MAPPING_FILE,'utf8')).split(/\r?\n/).entries()){
  if(i===0||!l.trim())continue;
- const [a,b,...rest]=l.split(';').map(x=>x.trim());
- if(!a||!b||rest.some(Boolean)){console.error(`${MAPPING_FILE} line ${i+1}: expected "export name;node name", got: ${l}`);process.exit(1)}
+ const [a,b,...rest]=csvSplit(l).map(x=>x.trim());
+ if(!a||!b||rest.some(Boolean)){console.error(`${MAPPING_FILE} line ${i+1}: expected "export name,node name", got: ${l}`);process.exit(1)}
  if(manual[a]){console.error(`${MAPPING_FILE} line ${i+1}: "${a}" is mapped twice`);process.exit(1)}
  manual[a]=b}
 const nodeByName=new Map(nodes.map(n=>[norm(n[0]),n]));
@@ -90,10 +92,10 @@ const rawExportText=(()=>{
  catch{exportEncoding='Mac Roman (not UTF-8)';return new TextDecoder('macintosh').decode(rawExportBytes)}})();
 const rawExport=rawExportText.split(/\r?\n/);
 const rawNodesText=fs.readFileSync(D+NODES_FILE,'utf8');
-const exportRows=rawExport.slice(1).map((l,i)=>({line:i+2,f:l.split(';')})).filter(r=>r.f.some(x=>x.trim()));
-const emptyRows=rawExport.slice(1).filter(l=>l!==''&&!l.split(';').some(x=>x.trim())).length;
+const exportRows=rawExport.slice(1).map((l,i)=>({line:i+2,f:csvSplit(l)})).filter(r=>r.f.some(x=>x.trim()));
+const emptyRows=rawExport.slice(1).filter(l=>l!==''&&!csvSplit(l).some(x=>x.trim())).length;
 const spacedFields=[];for(const [file,lines] of [[EXPORT_FILE,rawExport],[NODES_FILE,strip(rawNodesText).split(/\r?\n/)]])
- lines.forEach((l,i)=>l.split(';').forEach(x=>{if(x!==x.trim())spacedFields.push({file,line:i+1,value:x})}));
+ lines.forEach((l,i)=>csvSplit(l).forEach(x=>{if(x!==x.trim())spacedFields.push({file,line:i+1,value:x})}));
 
 // ---------------------------------------------------------------------------------------------
 // Data
@@ -260,7 +262,7 @@ p('These rows are skipped.');p('');
 table(['Line','WSI','Territory'],invalid.map(x=>[x.line,code(x.w),x.t]));
 
 h('## 3. Missing WIGOS node centre-id');
-p(`Territories in \`${NODES_FILE}\` with an empty \`WIS2_NODE_WIGOS\`. Their stations are **not in the YAML**.`);p('');
+p(`Territories in \`${NODES_FILE}\` with an empty \`wis2_node_wigos\`. Their stations are **not in the YAML**.`);p('');
 table(['Territory','Stations in export','Prefixes used','Source'],skipped.map(({t,node})=>[t,territoryCount[t]||0,prefixesOf(byT[t]),node[2]||'']));
 const noIdNoStation=nodes.filter(n=>!n[1]&&!skipped.some(s=>s.node===n));
 if(noIdNoStation.length){p('');p('Without centre-id and without station in the export: '+noIdNoStation.map(n=>n[0]).join(', ')+'.')}

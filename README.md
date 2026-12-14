@@ -222,8 +222,8 @@ this file in the git history point to zips that are gone.
 ### `wsi_territory.csv`
 
 ```
-WIGOS_ID_TX;TERRITORY
-0-20000-0-40904;AFG
+wigos_id_tx,territory
+0-20000-0-40904,AFG
 ```
 
 - One line per station: WSI, and its territory as a 3-letter ISO 3166 code.
@@ -318,7 +318,7 @@ Copies of the reference files used for the run (maintained in
 
 | File | Content |
 |---|---|
-| `Countries_WIGOS_Nodes.csv` | `TERRITORY;WIS2_NODE_WIGOS;NODE_SOURCE;ALTERNATE`: the WIGOS node centre-id of each territory (empty: no node) and where it comes from |
-| `Territory_Name_Mapping.csv` | `EXPORT_NAME;NODE_NAME`: territory names that differ between the sources. With ISO codes in `wsi_territory.csv`, it is only still needed for node names not found in `iso_codes.json` (`Curaçao and Sint Maarten`, `Naoero`, `Netherlands (Kingdom of the)`) |
+| `Countries_WIGOS_Nodes.csv` | `territory,wis2_node_wigos,node_source,alternate` (comma-separated, names with a comma in double quotes): the WIGOS node centre-id of each territory (empty: no node) and where it comes from |
+| `Territory_Name_Mapping.csv` | `export_name,node_name` (comma-separated, names with a comma in double quotes): territory names that differ between the sources. With ISO codes in `wsi_territory.csv`, it is only still needed for node names not found in `iso_codes.json` (`Curaçao and Sint Maarten`, `Naoero`, `Netherlands (Kingdom of the)`) |
 | `iso_codes.json` | ISO 3166-1 list (numeric, alpha-2, alpha-3, names), made by `gen_iso_codes.js` |
 | `wigos_config.json` | file names used by the two Node.js scripts |

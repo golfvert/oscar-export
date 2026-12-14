@@ -26,7 +26,9 @@ for(const k of ['export_file','nodes_file','name_mapping_file','iso_codes_file',
 // Helpers
 const stripBom=s=>s.replace(/^﻿/,'');
 const key=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s*\(the\)\s*$/,'').replace(/^the\s+/,'').replace(/\s+/g,' ').trim();
-const readCsv=file=>stripBom(fs.readFileSync(D+file,'utf8')).split(/\r?\n/).slice(1).filter(l=>l.trim()).map(l=>l.split(';').map(x=>x.trim()));
+// Comma-separated line; a field holding a comma or a quote is in double quotes ("" for a quote).
+const csvSplit=l=>{const out=[];let f='',q=false;for(let i=0;i<l.length;i++){const c=l[i];if(q){if(c==='"'){if(l[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){out.push(f);f=''}else f+=c}out.push(f);return out};
+const readCsv=file=>stripBom(fs.readFileSync(D+file,'utf8')).split(/\r?\n/).slice(1).filter(l=>l.trim()).map(l=>csvSplit(l).map(x=>x.trim()));
 const csvField=s=>/[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
 
 // ---------------------------------------------------------------------------------------------
@@ -67,7 +69,7 @@ for(const [a,b] of readCsv(cfg.name_mapping_file)){const c=isoOf(a),r=nodeRows.g
 // Export: UTF-8 if valid, otherwise Mac Roman
 const bytes=fs.readFileSync(D+cfg.export_file);
 let exportText;try{exportText=new TextDecoder('utf-8',{fatal:true}).decode(bytes)}catch{exportText=new TextDecoder('macintosh').decode(bytes)}
-const rows=[];exportText.split(/\r?\n/).forEach((l,i)=>{if(i===0)return;const f=l.split(';');const w=(f[0]||'').trim();if(w)rows.push({line:i+1,wsi:w,territory:(f[1]||'').trim()})});
+const rows=[];exportText.split(/\r?\n/).forEach((l,i)=>{if(i===0)return;const f=csvSplit(l);const w=(f[0]||'').trim();if(w)rows.push({line:i+1,wsi:w,territory:(f[1]||'').trim()})});
 
 // ---------------------------------------------------------------------------------------------
 // Check every WSI

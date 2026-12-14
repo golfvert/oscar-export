@@ -1,7 +1,8 @@
 from datetime import datetime, timezone
 
 from oscar_export.report import (Previous, Source, changes_section, read_runs,
-                                 append_run, sources_section, summary_counts)
+                                 append_run, read_csv_territories,
+                                 sources_section, summary_counts)
 
 
 def _source():
@@ -47,3 +48,10 @@ def test_summary_counts():
               '| Territories without node centre-id (stations not in YAML) | 16 (157 stations) |\n')
     c = summary_counts(report)
     assert c['nodes'] == '203' and c['territories_without_node'] == '16'
+
+
+def test_read_csv_territories_both_separators(tmp_path):
+    new, old = tmp_path / 'new.csv', tmp_path / 'old.csv'
+    new.write_text('wigos_id_tx,territory\n0-20000-0-40904,AFG\n')
+    old.write_text('WIGOS_ID_TX;TERRITORY\n0-20000-0-40904;AFG\n')
+    assert read_csv_territories(new) == read_csv_territories(old) == {'0-20000-0-40904': 'AFG'}
