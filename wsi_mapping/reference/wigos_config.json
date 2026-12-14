@@ -1,0 +1,12 @@
+{
+ "export": "wsi_territory.csv",
+ "issuer_export": "wsi_issuer.csv",
+ "nodes": "Countries_WIGOS_Nodes.csv",
+ "name_mapping": "Territory_Name_Mapping.csv",
+ "issuer_mapping": "Issuer_Name_Mapping.csv",
+ "overrides": "WSI_Node_Overrides.csv",
+ "iso_codes": "iso_codes.json",
+ "result": "wigos_nodes_wsi.yml",
+ "report": "wsi_harvest_report.md",
+ "verify": "verify_results.csv"
+}

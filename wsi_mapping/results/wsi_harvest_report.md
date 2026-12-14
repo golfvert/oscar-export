@@ -1,8 +1,8 @@
 # WSI harvest report
 
-Run 2026-12-14 13:39:10 UTC.
+Run 2026-12-14 18:38:20 UTC.
 
-> Inputs: `wsi_territory.csv` (modified 2026-12-14 13:39 UTC), `Countries_WIGOS_Nodes.csv` (modified 2026-12-14 13:39 UTC), `iso_codes.json` (downloaded 2026-12-13). Output: `wigos_nodes_wsi.yml`. Setting: MAX_ISSUES=20.
+> Inputs: `wsi_territory.csv` (modified 2026-12-14 18:38 UTC), `wsi_issuer.csv`, `Countries_WIGOS_Nodes.csv` (modified 2026-12-14 18:38 UTC), `Issuer_Name_Mapping.csv`, `WSI_Node_Overrides.csv` (3 lines), `iso_codes.json` (downloaded 2026-12-13). Output: `wigos_nodes_wsi.yml`. Setting: MAX_ISSUES=20.
 
 Report of the latest run only. Earlier reports: git history of this file. One line per run: `runs.csv`.
 
@@ -10,24 +10,147 @@ Report of the latest run only. Earlier reports: git history of this file. One li
 
 | Source | Protocol | Endpoint | Format | Harvest (UTC) | Records | Deleted | Complete | Output |
 |---|---|---|---|---|---|---|---|---|
-| OSCAR/Surface (WMO) (prod)<br>`oscar-surface` | OAI-PMH 2.0, ListRecords | `https://oscar.wmo.int/oai/provider` | WMDR 2017 (metadataPrefix=wmdr) | 2026-12-14 13:29 → 2026-12-14 13:39 | 62,468 | 322 | yes (62,790 / 62,790) | `oscar-surface-wmdr-20261214T132919Z.zip` |
+| OSCAR/Surface (WMO) (prod)<br>`oscar-surface` | OAI-PMH 2.0, ListRecords | `https://oscar.wmo.int/oai/provider` | WMDR 2017 (metadataPrefix=wmdr) | 2026-12-14 18:28 → 2026-12-14 18:38 | 62,468 | 322 | yes (62,790 / 62,790) | `oscar-surface-wmdr-20261214T182813Z.zip` |
 
 ## Changes since the previous run
 
-### WSIs added (2)
+Previous run: 2026-12-14 13:39 UTC (`oscar-surface-wmdr-20261214T132919Z.zip`).
 
-- `0-703-1-43060` (SVK)
-- `0-703-1-51060` (SVK)
+| Item | Previous | This run | Change |
+|---|---|---|---|
+| WSIs kept | 28624 | 28624 |  |
+| WSIs left out | 33844 | 33844 |  |
+| Territories | 220 | 219 | -1 |
+| Nodes in the YAML | 203 | 204 | +1 |
+| Territories without node | 16 | 16 |  |
+| Invalid WSIs | 0 | 0 |  |
+| WSIs matched by another node | 0 | 0 |  |
+
+### Territory or issuer changed (1096)
+
+- `0-196-0-LIM`: CYP → gaw
+- `0-20000-0-11343`: AUT → gaw
+- `0-20008-0-AAR`: VNM → gaw
+- `0-20008-0-ABA`: GEO → gaw
+- `0-20008-0-ABB`: FRA → gaw
+- `0-20008-0-ABD`: GBR → gaw
+- `0-20008-0-ABH`: BRA → gaw
+- `0-20008-0-ABP`: BRA → gaw
+- `0-20008-0-ABQ`: USA → gaw
+- `0-20008-0-ABT`: CAN → gaw
+- `0-20008-0-ACA`: USA → gaw
+- `0-20008-0-ADB`: ARE → gaw
+- `0-20008-0-ADR`: IRL → gaw
+- `0-20008-0-AHK`: RUS → gaw
+- `0-20008-0-AHM`: IND → gaw
+- `0-20008-0-AHS`: DNK → gaw
+- `0-20008-0-AHT`: FIN → gaw
+- `0-20008-0-AKN`: DEU → gaw
+- `0-20008-0-ALC`: CRI → gaw
+- `0-20008-0-ALD`: GBR → gaw
+- `0-20008-0-ALG`: CAN → gaw
+- `0-20008-0-ALH`: IND → gaw
+- `0-20008-0-ALK`: LVA → gaw
+- `0-20008-0-ALT`: CAN → gaw
+- `0-20008-0-AMF`: ZAF → gaw
+- `0-20008-0-AMS`: FRA → gaw
+- `0-20008-0-AMT`: USA → gaw
+- `0-20008-0-AMY`: KOR → gaw
+- `0-20008-0-ANA`: USA → gaw
+- `0-20008-0-ANG`: PRT → gaw
+- `0-20008-0-ANH`: DNK → gaw
+- `0-20008-0-ANM`: ROU → gaw
+- `0-20008-0-ANW`: USA → gaw
+- `0-20008-0-APL`: AUS → gaw
+- `0-20008-0-APP`: USA → gaw
+- `0-20008-0-APT`: SWE → gaw
+- `0-20008-0-ARA`: AUS → gaw
+- `0-20008-0-ARE`: USA → gaw
+- `0-20008-0-ARG`: MDA → gaw
+- `0-20008-0-ARI`: GBR → gaw
+- `0-20008-0-ARK`: PAN → gaw
+- `0-20008-0-ARN`: ESP → gaw
+- `0-20008-0-ARO`: CHE → gaw
+- `0-20008-0-ARR`: NOR → gaw
+- `0-20008-0-ART`: URY → gaw
+- `0-20008-0-ARU`: SWE → gaw
+- `0-20008-0-ASC`: SHN → gaw
+- `0-20008-0-ASF`: ARE → gaw
+- `0-20008-0-ASG`: TKM → gaw
+- `0-20008-0-ASH`: GBR → gaw
+- … 1046 more
+
+### Nodes added (1)
+
+- `int-wmo-gaw-wigos`
+
+### Nodes with changed patterns (112)
+
+- `ae-ncm-wigos`
+- `ag-antiguamet-wigos`
+- `ar-smn-wigos`
+- `at-geosphere-wigos`
+- `au-bom-wigos`
+- `ba-fhmzbih-wigos`
+- `bb-barbadosmetservices-wigos`
+- `be-rmib-wigos`
+- `bg-nimh-wigos`
+- `bj-meteobenin-wigos`
+- `bm-weather-wigos`
+- `bo-senamhi-wigos`
+- `br-inmet-wigos`
+- `bw-weather-wigos`
+- `by-belgidromet-wigos`
+- `ca-eccc-msc-wigos`
+- `cd-mettelsat-wigos`
+- `cg-met-wigos`
+- `ch-meteoswiss-wigos`
+- `ci-sodexam-wigos`
+- `cl-meteochile-wigos`
+- `cm-meteocameroon-wigos`
+- `cn-cma-wigos`
+- `co-ideam-wigos`
+- `cr-imn-wigos`
+- `cu-insmet-wigos`
+- `cv-inmg-wigos`
+- `cy-dom-wigos`
+- `cz-chmi-wigos`
+- `de-dwd-wigos`
+- `dk-dmi-wigos`
+- `dz-meteoalgerie-wigos`
+- `ec-inamhi-wigos`
+- `ee-ilmateenistus-wigos`
+- `eg-ema-wigos`
+- `es-aemet-wigos`
+- `fi-fmi-wigos`
+- `fj-met-wigos`
+- `fr-meteofrance-wigos`
+- `ge-nea-wigos`
+- `gr-hnms-wigos`
+- `hk-hko-wigos`
+- `hr-meteo-wigos`
+- `hu-met-wigos`
+- `id-bmkg-wigos`
+- `ie-meteireann-wigos`
+- `il-ims-wigos`
+- `in-imd-wigos`
+- `iq-meteoseism-wigos`
+- `ir-irimo-wigos`
+- … 62 more
 
 ## Summary
 
 | Item | Value |
 |---|---|
-| Valid WSIs in export | 28624 |
+| Valid WSIs in export | 27528 |
 | Invalid WSIs | 0 |
-| Territories in export | 220 |
-| Nodes written to YAML | 203 |
-| Territories without node centre-id (stations not in YAML) | 16 (157 stations) |
+| Territories in export | 219 |
+| Nodes written to YAML | 204 |
+| Stations attached to an issuer | 1096 |
+| Issuer nodes written to YAML | 1 |
+| Overrides | 3 |
+| Rejects written to YAML | 21 |
+| Territories without node centre-id (stations not in YAML) | 16 (151 stations) |
 | Territories not found in node file | 0 |
 | Country codes used by more than one territory | 1 |
 | Country codes with several issue numbers | 80 |
@@ -82,13 +205,6 @@ Possible duplicate registrations of the same station (e.g. `0-20000-0-<station>`
 | BLR | `33008` | `0-20000-0-33008`, `0-20001-0-33008` |
 | BLR | `33041` | `0-20000-0-33041`, `0-20001-0-33041` |
 | BLZ | `78583` | `0-20000-0-78583`, `0-20010-0-78583` |
-| CAN | `INU` | `0-124-10001-INU`, `0-20008-0-INU` |
-| CAN | `MBC` | `0-124-10001-MBC`, `0-20008-0-MBC` |
-| CAN | `PON` | `0-124-10001-PON`, `0-20008-0-PON` |
-| CAN | `BCK` | `0-124-15006-BCK`, `0-20008-0-BCK` |
-| CAN | `BRA` | `0-124-21001-BRA`, `0-20008-0-BRA` |
-| CAN | `CHA` | `0-124-21001-CHA`, `0-20008-0-CHA` |
-| CAN | `DOR` | `0-124-21001-DOR`, `0-20008-0-DOR` |
 | CAN | `71043` | `0-20000-0-71043`, `0-20001-0-71043` |
 | CAN | `71109` | `0-20000-0-71109`, `0-20001-0-71109` |
 | CAN | `71203` | `0-20000-0-71203`, `0-20001-0-71203` |
@@ -290,24 +406,24 @@ _None._
 
 Territories in `Countries_WIGOS_Nodes.csv` with an empty `wis2_node_wigos`. Their stations are **not in the YAML**.
 
-| Territory | Stations in export | Prefixes used | Source |
-|---|---|---|---|
-| CCK | 1 | `0-20000-0` | Not listed in the official WMO Members list. |
-| CXR | 1 | `0-20000-0` | Not listed in the official WMO Members list. |
-| FLK | 12 | `0-20008-0`, `0-238-0` | Not listed in the official WMO Members list. |
-| GGY | 1 | `0-20000-0` | Not listed in the official WMO Members list. |
-| GIB | 2 | `0-20001-0`, `0-292-0` | Not listed in the official WMO Members list. |
-| GNQ | 2 | `0-20000-0` | Not listed in the official WMO Members list. |
-| GRL | 89 | `0-20000-0`, `0-208-0`, `0-304-2` | Not listed in the official WMO Members list. |
-| IMN | 3 | `0-20000-0`, `0-833-0` | Not listed in the official WMO Members list. |
-| JEY | 2 | `0-20000-0`, `0-832-0` | Not listed in the official WMO Members list. |
-| MHL | 19 | `0-20000-0`, `0-20008-0` | Not listed in the official WMO Members list. |
-| PCN | 4 | `0-20000-0`, `0-612-0` | Not listed in the official WMO Members list. |
-| PLW | 3 | `0-20000-0` | Not listed in the official WMO Members list. |
-| PRI | 5 | `0-20000-0` | Not listed in the official WMO Members list. |
-| SGS | 6 | `0-20000-0`, `0-20008-0`, `0-239-303` | Not listed in the official WMO Members list. |
-| SHN | 6 | `0-20000-0`, `0-20008-0`, `0-654-0` | Not listed in the official WMO Members list. |
-| SPM | 1 | `0-20000-0` | Not listed in the official WMO Members list. |
+| Territory | Name | Stations in export | Prefixes used | Source |
+|---|---|---|---|---|
+| CCK | Cocos (Keeling) Islands | 1 | `0-20000-0` | Not listed in the official WMO Members list. |
+| CXR | Christmas Island | 1 | `0-20000-0` | Not listed in the official WMO Members list. |
+| FLK | Falkland Islands (Malvinas) | 11 | `0-238-0` | Not listed in the official WMO Members list. |
+| GGY | Guernsey | 1 | `0-20000-0` | Not listed in the official WMO Members list. |
+| GIB | Gibraltar | 2 | `0-20001-0`, `0-292-0` | Not listed in the official WMO Members list. |
+| GNQ | Equatorial Guinea | 2 | `0-20000-0` | Not listed in the official WMO Members list. |
+| GRL | Greenland | 89 | `0-20000-0`, `0-208-0`, `0-304-2` | Not listed in the official WMO Members list. |
+| IMN | Isle of Man | 3 | `0-20000-0`, `0-833-0` | Not listed in the official WMO Members list. |
+| JEY | Jersey | 2 | `0-20000-0`, `0-832-0` | Not listed in the official WMO Members list. |
+| MHL | Marshall Islands | 18 | `0-20000-0` | Not listed in the official WMO Members list. |
+| PCN | Pitcairn | 4 | `0-20000-0`, `0-612-0` | Not listed in the official WMO Members list. |
+| PLW | Palau | 3 | `0-20000-0` | Not listed in the official WMO Members list. |
+| PRI | Puerto Rico | 5 | `0-20000-0` | Not listed in the official WMO Members list. |
+| SGS | South Georgia and the South Sandwich Islands | 4 | `0-20000-0`, `0-239-303` | Not listed in the official WMO Members list. |
+| SHN | Saint Helena | 4 | `0-20000-0`, `0-654-0` | Not listed in the official WMO Members list. |
+| SPM | Saint Pierre and Miquelon | 1 | `0-20000-0` | Not listed in the official WMO Members list. |
 
 ### Territories in the export not found in the node file
 
@@ -315,7 +431,11 @@ _None._
 
 ### Nodes in the node file with no station in the export
 
-_None._
+Kept in the YAML with the catch-all of their own country code, so that their future stations match.
+
+| Territory | Centre-id | Pattern kept |
+|---|---|---|
+| Taiwan, Province of China | `tw-cwa-wigos` | `^0-158-.*$` |
 
 ### Centre-id sources
 
@@ -446,27 +566,27 @@ Each issue number gets its own regex (`^0-NNN-<issue>-.*$`). Above 20 issue numb
 |---|---|---|---|---|---|---|
 | JAM | `jm-msj-wigos` | 388 | 834 | 0–2, 6–15, 17–40, 42–101, 103–113, 115–126, 128–165, 167–207, 209–234, 236–241, 243–327, 329–372, 374–405, 407–471, 473–487, 489–511, 513–522, 524–565, 567–652, 654–768, 770–774, 776–777, 779–842, 844–854, 16366–16367 | 832 | 1 combined (see YAML) |
 | CAN | `ca-eccc-msc-wigos` | 124 | 1169 | 0, 99, 600, 10001, 10010, 12001, 15003, 15005–15007, 15009, 17501, 20000, 21001, 25001, 27501, 34000–34001, 42001–42002 | 20 | 20 separate |
-| ITA | `it-meteoam-wigos` | 380 | 27 | 0, 5–12, 300, 310, 340, 405, 1001 | 14 | 14 separate |
+| ITA | `it-meteoam-wigos` | 380 | 25 | 5–12, 300, 310, 340, 405, 1001 | 13 | 13 separate |
 | PRT | `pt-ipma-wigos` | 620 | 54 | 1003, 2001, 2101, 2401, 3001, 3020, 3401, 3704, 4101 | 9 | 9 separate |
-| FRA | `fr-meteofrance-wigos` | 250 | 30 | 0, 1001–1007 | 8 | 8 separate |
+| FRA | `fr-meteofrance-wigos` | 250 | 28 | 0, 1001–1007 | 8 | 8 separate |
 | ISL | `is-metoffice-wigos` | 352 | 64 | 0–1, 6, 9, 11–12, 15, 21 | 8 | 8 separate |
 | CIV | `ci-sodexam-wigos` | 384 | 227 | 0–4 | 5 | 5 separate |
-| DEU | `de-dwd-wigos` | 276 | 374 | 0–3, 6 | 5 | 5 separate |
+| DEU | `de-dwd-wigos` | 276 | 373 | 0–3, 6 | 5 | 5 separate |
 | FJI | `fj-met-wigos` | 242 | 312 | 0, 3, 100–102 | 5 | 5 separate |
-| HUN | `hu-met-wigos` | 348 | 294 | 1–4, 1001 | 5 | 5 separate |
+| HUN | `hu-met-wigos` | 348 | 292 | 1–4, 1001 | 5 | 5 separate |
 | MLI | `ml-malimeteo-wigos` | 466 | 62 | 2, 4, 6–7, 16001 | 5 | 5 separate |
 | AUS | `au-bom-wigos` | 36 | 125 | 9, 20, 30, 40 | 4 | 4 separate |
 | AUT | `at-geosphere-wigos` | 40 | 15 | 0–3 | 4 | 4 separate |
 | BFA | `bf-anam-wigos` | 854 | 395 | 0–1, 4, 20000 | 4 | 4 separate |
-| CHE | `ch-meteoswiss-wigos` | 756 | 14 | 0–2, 4 | 4 | 4 separate |
+| CHE | `ch-meteoswiss-wigos` | 756 | 13 | 0–2, 4 | 4 | 4 separate |
 | CZE | `cz-chmi-wigos` | 203 | 2266 | 0–2, 10 | 4 | 4 separate |
 | GBR | `uk-metoffice-wigos` | 826 | 308 | 0, 300–301, 303 | 4 | 4 separate |
 | KEN | `ke-meteo-wigos` | 404 | 153 | 0, 300–301, 800 | 4 | 4 separate |
 | MMR | `mm-moezala-wigos` | 104 | 18 | 1, 3–4, 6 | 4 | 4 separate |
 | NOR | `no-met-wigos` | 578 | 41 | 0, 2, 120, 20008 | 4 | 4 separate |
 | AND | `ad-meteo-wigos` | 20 | 22 | 1–3 | 3 | 3 separate |
-| ARG | `ar-smn-wigos` | 32 | 39 | 0, 6–7 | 3 | 3 separate |
-| BIH | `ba-fhmzbih-wigos` | 70 | 124 | 0–1, 5 | 3 | 3 separate |
+| ARG | `ar-smn-wigos` | 32 | 38 | 0, 6–7 | 3 | 3 separate |
+| BIH | `ba-fhmzbih-wigos` | 70 | 123 | 0–1, 5 | 3 | 3 separate |
 | CHL | `cl-meteochile-wigos` | 152 | 139 | 0, 2, 4 | 3 | 3 separate |
 | CMR | `cm-meteocameroon-wigos` | 120 | 127 | 1, 4, 237 | 3 | 3 separate |
 | COG | `cg-met-wigos` | 178 | 13 | 0–2 | 3 | 3 separate |
@@ -477,7 +597,7 @@ Each issue number gets its own regex (`^0-NNN-<issue>-.*$`). Above 20 issue numb
 | LVA | `lv-meteo-wigos` | 428 | 5 | 0–1, 20000 | 3 | 3 separate |
 | ROU | `ro-meteoromania-wigos` | 642 | 5 | 2010, 10000, 20000 | 3 | 3 separate |
 | TZA | `tz-tma-wigos` | 834 | 75 | 0, 20000, 24000 | 3 | 3 separate |
-| USA | `us-noaa-nws-wigos` | 840 | 55 | 0, 300, 11502 | 3 | 3 separate |
+| USA | `us-noaa-nws-wigos` | 840 | 31 | 0, 300, 11502 | 3 | 3 separate |
 | BGR | `bg-nimh-wigos` | 100 | 2 | 2000, 20000 | 2 | 2 separate |
 | BLR | `by-belgidromet-wigos` | 112 | 2 | 0, 20000 | 2 | 2 separate |
 | BOL | `bo-senamhi-wigos` | 68 | 17 | 0, 85 | 2 | 2 separate |
@@ -487,17 +607,17 @@ Each issue number gets its own regex (`^0-NNN-<issue>-.*$`). Above 20 issue numb
 | CHN | `cn-cma-wigos` | 156 | 23 | 0, 10000 | 2 | 2 separate |
 | CPV | `cv-inmg-wigos` | 132 | 5 | 0–1 | 2 | 2 separate |
 | CRI | `cr-imn-wigos` | 188 | 13 | 0, 10 | 2 | 2 separate |
-| FIN | `fi-fmi-wigos` | 246 | 110 | 0, 3 | 2 | 2 separate |
+| FIN | `fi-fmi-wigos` | 246 | 109 | 0, 3 | 2 | 2 separate |
 | GAB | `ga-dgm-wigos` | 266 | 7 | 0, 20000 | 2 | 2 separate |
 | GMB | `gm-meteogambia-wigos` | 270 | 2 | 0, 200 | 2 | 2 separate |
-| GRC | `gr-hnms-wigos` | 300 | 615 | 0–1 | 2 | 2 separate |
+| GRC | `gr-hnms-wigos` | 300 | 614 | 0–1 | 2 | 2 separate |
 | HND | `hn-cenaos-wigos` | 340 | 8 | 0–1 | 2 | 2 separate |
 | IDN | `id-bmkg-wigos` | 360 | 2 | 0, 3 | 2 | 2 separate |
 | IRQ | `iq-meteoseism-wigos` | 368 | 5 | 0, 20000 | 2 | 2 separate |
 | ISR | `il-ims-wigos` | 376 | 136 | 0–1 | 2 | 2 separate |
 | JOR | `jo-jometeo-wigos` | 400 | 21 | 0, 20000 | 2 | 2 separate |
 | JPN | `jp-jma-wigos` | 392 | 13 | 30001, 31001 | 2 | 2 separate |
-| KOR | `kr-kma-wigos` | 410 | 36 | 0, 2000 | 2 | 2 separate |
+| KOR | `kr-kma-wigos` | 410 | 35 | 0, 2000 | 2 | 2 separate |
 | LBR | `lr-meteoliberia-wigos` | 430 | 24 | 231, 2010 | 2 | 2 separate |
 | LTU | `lt-meteo-wigos` | 440 | 7 | 0–1 | 2 | 2 separate |
 | MAR | `ma-marocmeteo-wigos` | 504 | 400 | 0–1 | 2 | 2 separate |
@@ -511,7 +631,7 @@ Each issue number gets its own regex (`^0-NNN-<issue>-.*$`). Above 20 issue numb
 | NER | `ne-dnm-wigos` | 562 | 19 | 0, 10 | 2 | 2 separate |
 | NGA | `ng-nimet-wigos` | 566 | 94 | 0, 901 | 2 | 2 separate |
 | NPL | `np-nepalmet-wigos` | 524 | 5 | 1–2 | 2 | 2 separate |
-| NZL | `nz-metservice-wigos` | 554 | 23 | 0, 10 | 2 | 2 separate |
+| NZL | `nz-metservice-wigos` | 554 | 19 | 0, 10 | 2 | 2 separate |
 | OMN | `om-met-wigos` | 512 | 2 | 41, 5555 | 2 | 2 separate |
 | RWA | `rw-rma-wigos` | 646 | 9 | 0, 20000 | 2 | 2 separate |
 | SAU | `sa-ncm-wigos` | 682 | 220 | 0–1 | 2 | 2 separate |
@@ -641,7 +761,6 @@ The catch-all `^0-<ISO code>-.*$` is added from the ISO list in the script, so t
 | TON | 776 | `to-met-wigos` |
 | TUN | 788 | `tn-meteo-wigos` |
 | TUV | 798 | `tv-tms-wigos` |
-| TWN | 158 | `tw-cwa-wigos` |
 | UKR | 804 | `ua-hmc-wigos` |
 | VEN | 862 | `ve-inameh-wigos` |
 | VGB | 92 | `vg-metservice-wigos` |
@@ -654,7 +773,7 @@ The catch-all `^0-<ISO code>-.*$` is added from the ISO list in the script, so t
 | Export encoding | ASCII |
 | Territory names with non-ASCII characters | none |
 | Empty data rows in export | 0 |
-| Export header | `wigos_id_tx,territory` |
+| Export header | `wigos_id_tx,territory,secondary_1,secondary_2,secondary_3,secondary_4,secondary_5,secondary_6,secondary_7,secondary_8` |
 | Node file starts with BOM | no |
 | Fields with leading/trailing spaces (trimmed by the script) | none |
 
@@ -692,3 +811,114 @@ Mapped by hand in `Territory_Name_Mapping.csv`. A renamed territory in a new exp
 | WSIs not matched by their own node | 0 |
 | WSIs matched by another node | 0 |
 | Country codes guessed from data (name not found in iso_codes.json) | 0 |
+
+## 10. Issuer nodes
+
+Stations with a WSI of a listed issuer, as primary or as secondary WSI, belong to the issuer's node and not to their territory: they are in `wsi_issuer.csv`, not in `wsi_territory.csv`. All their WSIs, primary and secondary, are in that node. Rules: `docs/wsi_node_allocation.md`.
+
+| Issuer | Centre-id | Stations | WSIs (primary and secondary) | Patterns |
+|---|---|---|---|---|
+| gaw | `int-wmo-gaw-wigos` | 1096 | 1107 | `^0-20008-0-.*$`, `^0-32-0-(?:0087939AUTO\|87939)$`, `^0-70-0-Rat$`, `^0-196-0-LIM$`, `^0-246-0-PUI$`, `^0-250-0-(?:OPE\|SAC)$`, `^0-276-0-HEL$`, `^0-300-0-AKY$`, `^0-348-4-(?:16307\|46316)$`, `^0-372-0-(?:CRP\|VTI)$`, `^0-380-0-M(?:DN\|RG)$`, `^0-410-(?:0-ULD\|47-115)$`, `^0-417-0-CPA$`, `^0-528-0-LUT$`, `^0-554-0-(?:8966[58]\|MGK\|SOO)$`, `^0-586-0-GLT$`, `^0-604-1-(?:16483404\|84618)$`, `^0-616-0-KAS$`, `^0-756-0-BIA$`, `^0-840-0-(?:A(?:CG\|FO)\|B(?:GI\|NE)\|C(?:A[OR]\|MA\|RV)\|DND\|FWI\|GAP\|[HO]IL\|LEW\|M(?:SH\|VY)\|NHA\|PSM\|S(?:C[AT]\|TR)\|T(?:GC\|MD)\|WGC)$`, `^0-20000-0-11343$`, `^0-276-1-TOB$`, `^0-360-3-LLD$`, `^0-578-20008-TRL$` |
+
+### Stations per rule
+
+The first rule matched, on the primary WSI first, then on the secondary WSIs.
+
+| Issuer | Rule | Stations |
+|---|---|---|
+| gaw | primary: 0-<country code>-0-<3 letters> | 43 |
+| gaw | secondary: issuer 20008 | 7 |
+| gaw | primary: issuer 20008 | 1046 |
+
+### Stations not attached by the first rule on their primary WSI
+
+| Primary WSI | Issuer | Rule | Secondary WSIs |
+|---|---|---|---|
+| `0-196-0-LIM` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-20000-0-11343` | gaw | secondary `0-20008-0-SNB`: issuer 20008 | `0-20008-0-SNB` |
+| `0-246-0-PUI` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-250-0-OPE` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-250-0-SAC` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-276-0-HEL` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-300-0-AKY` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-32-0-0087939AUTO` | gaw | secondary `0-20008-0-USH`: issuer 20008 | `0-20008-0-USH`, `0-32-0-87939` |
+| `0-348-4-16307` | gaw | secondary `0-20008-0-HUN`: issuer 20008 | `0-20008-0-HUN` |
+| `0-348-4-46316` | gaw | secondary `0-20008-0-KPS`: issuer 20008 | `0-20008-0-KPS` |
+| `0-372-0-CRP` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-372-0-VTI` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-380-0-MDN` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-380-0-MRG` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-410-0-ULD` | gaw | primary: 0-<country code>-0-<3 letters> | `0-410-47-115` |
+| `0-417-0-CPA` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-528-0-LUT` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-554-0-89665` | gaw | secondary `0-20008-0-SBS`: issuer 20008 | `0-20008-0-SBS` |
+| `0-554-0-89668` | gaw | secondary `0-20008-0-ARH`: issuer 20008 | `0-20008-0-ARH` |
+| `0-554-0-MGK` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-554-0-SOO` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-586-0-GLT` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-604-1-16483404` | gaw | secondary `0-20008-0-MPO`: issuer 20008 | `0-20008-0-MPO`, `0-604-1-84618` |
+| `0-616-0-KAS` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-70-0-Rat` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-756-0-BIA` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-840-0-ACG` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-840-0-AFO` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-840-0-BGI` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-840-0-BNE` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-840-0-CAO` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-840-0-CAR` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-840-0-CMA` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-840-0-CRV` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-840-0-DND` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-840-0-FWI` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-840-0-GAP` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-840-0-HIL` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-840-0-LEW` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-840-0-MSH` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-840-0-MVY` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-840-0-NHA` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-840-0-OIL` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-840-0-PSM` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-840-0-SCA` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-840-0-SCT` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-840-0-STR` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-840-0-TGC` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-840-0-TMD` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+| `0-840-0-WGC` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+
+## 11. Overrides
+
+Manual allocations from `WSI_Node_Overrides.csv`. They win over the issuer and territory rules.
+
+| Line | Pattern | Centre-id | Reason | Source | Date | WSIs matched | Moved from another node |
+|---|---|---|---|---|---|---|---|
+| 2 | `^0-276-1-TOB$` | `int-wmo-gaw-wigos` | Taunus Observatory: GAWregional station with issue number 1 | maintainer decision | 2026-12-14 | 1 | `0-276-1-TOB` (de-dwd-wigos) |
+| 3 | `^0-360-3-LLD$` | `int-wmo-gaw-wigos` | Lore Lindu Bariri: GAWregional station with issue number 3 | maintainer decision | 2026-12-14 | 1 | `0-360-3-LLD` (id-bmkg-wigos) |
+| 4 | `^0-578-20008-TRL$` | `int-wmo-gaw-wigos` | Trollhaugen: GAWglobal station with issue number 20008 | maintainer decision | 2026-12-14 | 1 | `0-578-20008-TRL` (no-met-wigos) |
+
+## 12. Rejects
+
+WSIs that a node's accept patterns match but that belong to another node, through an issuer or an override.
+
+| Centre-id | Reject | Belongs to |
+|---|---|---|
+| `ar-smn-wigos` | `^0-32-0-(?:0087939AUTO\|87939)$` | `int-wmo-gaw-wigos` |
+| `ba-fhmzbih-wigos` | `^0-70-0-Rat$` | `int-wmo-gaw-wigos` |
+| `ch-meteoswiss-wigos` | `^0-756-0-BIA$` | `int-wmo-gaw-wigos` |
+| `cy-dom-wigos` | `^0-196-0-LIM$` | `int-wmo-gaw-wigos` |
+| `de-dwd-wigos` | `^0-276-1-TOB$` | `int-wmo-gaw-wigos` |
+| `de-dwd-wigos` | `^0-276-0-HEL$` | `int-wmo-gaw-wigos` |
+| `fi-fmi-wigos` | `^0-246-0-PUI$` | `int-wmo-gaw-wigos` |
+| `fr-meteofrance-wigos` | `^0-250-0-(?:OPE\|SAC)$` | `int-wmo-gaw-wigos` |
+| `gr-hnms-wigos` | `^0-300-0-AKY$` | `int-wmo-gaw-wigos` |
+| `hu-met-wigos` | `^0-348-4-(?:16307\|46316)$` | `int-wmo-gaw-wigos` |
+| `id-bmkg-wigos` | `^0-360-3-LLD$` | `int-wmo-gaw-wigos` |
+| `ie-meteireann-wigos` | `^0-372-0-(?:CRP\|VTI)$` | `int-wmo-gaw-wigos` |
+| `kg-kyrgyzhydromet-wigos` | `^0-417-0-CPA$` | `int-wmo-gaw-wigos` |
+| `kr-kma-wigos` | `^0-410-0-ULD$` | `int-wmo-gaw-wigos` |
+| `nl-knmi-nms-wigos` | `^0-528-0-LUT$` | `int-wmo-gaw-wigos` |
+| `no-met-wigos` | `^0-578-20008-TRL$` | `int-wmo-gaw-wigos` |
+| `nz-metservice-wigos` | `^0-554-0-(?:8966[58]\|MGK\|SOO)$` | `int-wmo-gaw-wigos` |
+| `pe-senamhi-wigos` | `^0-604-1-(?:16483404\|84618)$` | `int-wmo-gaw-wigos` |
+| `pk-pmd-wigos` | `^0-586-0-GLT$` | `int-wmo-gaw-wigos` |
+| `pl-imgw-wigos` | `^0-616-0-KAS$` | `int-wmo-gaw-wigos` |
+| `us-noaa-nws-wigos` | `^0-840-0-(?:A(?:CG\|FO)\|B(?:GI\|NE)\|C(?:A[OR]\|MA\|RV)\|DND\|FWI\|GAP\|[HO]IL\|LEW\|M(?:SH\|VY)\|NHA\|PSM\|S(?:C[AT]\|TR)\|T(?:GC\|MD)\|WGC)$` | `int-wmo-gaw-wigos` |

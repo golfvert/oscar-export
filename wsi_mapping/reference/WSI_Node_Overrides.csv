@@ -1,0 +1,4 @@
+wsi_pattern,wis2_node_wigos,reason,source,date
+^0-276-1-TOB$,int-wmo-gaw-wigos,Taunus Observatory: GAWregional station with issue number 1,maintainer decision,2026-12-14
+^0-360-3-LLD$,int-wmo-gaw-wigos,Lore Lindu Bariri: GAWregional station with issue number 3,maintainer decision,2026-12-14
+^0-578-20008-TRL$,int-wmo-gaw-wigos,Trollhaugen: GAWglobal station with issue number 20008,maintainer decision,2026-12-14
