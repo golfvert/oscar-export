@@ -1,8 +1,8 @@
 # WSI harvest report
 
-Run 2026-12-14 08:33:12 UTC.
+Run 2026-12-14 09:10:06 UTC.
 
-> Inputs: `wsi_territory.csv` (modified 2026-12-14 08:33 UTC), `Countries_WIGOS_Nodes.csv` (modified 2026-12-14 08:33 UTC), `iso_codes.json` (downloaded 2026-12-13). Output: `wigos_nodes_wsi.yml`. Setting: MAX_ISSUES=20.
+> Inputs: `wsi_territory.csv` (modified 2026-12-14 09:10 UTC), `Countries_WIGOS_Nodes.csv` (modified 2026-12-14 09:10 UTC), `iso_codes.json` (downloaded 2026-12-13). Output: `wigos_nodes_wsi.yml`. Setting: MAX_ISSUES=20.
 
 Report of the latest run only. Earlier reports: git history of this file. One line per run: `runs.csv`.
 
@@ -10,9 +10,21 @@ Report of the latest run only. Earlier reports: git history of this file. One li
 
 | Source | Protocol | Endpoint | Format | Harvest (UTC) | Records | Deleted | Complete | Output |
 |---|---|---|---|---|---|---|---|---|
-| OSCAR/Surface (WMO) (prod)<br>`oscar-surface` | OAI-PMH 2.0, ListRecords | `https://oscar.wmo.int/oai/provider` | WMDR 2017 (metadataPrefix=wmdr) | 2026-12-14 08:23 → 2026-12-14 08:33 | 62,466 | 322 | yes (62,788 / 62,788) | `oscar-surface-wmdr-20261214T082301Z.zip` |
+| OSCAR/Surface (WMO) (prod)<br>`oscar-surface` | OAI-PMH 2.0, ListRecords | `https://oscar.wmo.int/oai/provider` | WMDR 2017 (metadataPrefix=wmdr) | 2026-12-14 08:58 → 2026-12-14 09:10 | 62,466 | 322 | yes (62,788 / 62,788) | `oscar-surface-wmdr-20261214T085816Z.zip` |
 
 ## Changes since the previous run
+
+Previous run: 2026-12-14 08:33 UTC (`oscar-surface-wmdr-20261214T082301Z.zip`).
+
+| Item | Previous | This run | Change |
+|---|---|---|---|
+| WSIs kept | 28622 | 28622 |  |
+| WSIs left out | 33844 | 33844 |  |
+| Territories | 220 | 220 |  |
+| Nodes in the YAML | 203 | 203 |  |
+| Territories without node | 16 | 16 |  |
+| Invalid WSIs | 0 | 0 |  |
+| WSIs matched by another node | 0 | 0 |  |
 
 No WSI, territory or node change.
 
