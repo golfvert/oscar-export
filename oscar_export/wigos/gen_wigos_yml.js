@@ -263,7 +263,7 @@ table(['Line','WSI','Territory'],invalid.map(x=>[x.line,code(x.w),x.t]));
 
 h('## 3. Missing WIGOS node centre-id');
 p(`Territories in \`${NODES_FILE}\` with an empty \`wis2_node_wigos\`. Their stations are **not in the YAML**.`);p('');
-table(['Territory','Stations in export','Prefixes used','Source'],skipped.map(({t,node})=>[t,territoryCount[t]||0,prefixesOf(byT[t]),node[2]||'']));
+table(['Territory','Name','Stations in export','Prefixes used','Source'],skipped.map(({t,node})=>[t,node[0],territoryCount[t]||0,prefixesOf(byT[t]),node[2]||'']));
 const noIdNoStation=nodes.filter(n=>!n[1]&&!skipped.some(s=>s.node===n));
 if(noIdNoStation.length){p('');p('Without centre-id and without station in the export: '+noIdNoStation.map(n=>n[0]).join(', ')+'.')}
 h('### Territories in the export not found in the node file');
