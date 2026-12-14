@@ -75,8 +75,8 @@ Details:
     `0-840-0-CAR`);
   - letters in any case (`Rat`);
   - exactly 3 letters (`0-840-0-ABCD` matches no GAW rule);
-  - issue number 0 only: **a WSI with any other issue number is never a GAW
-    WSI** under this rule. 200 stations have a 3-letter local ID with another
+  - issue number 0 only: **a WSI with any other issue number never matches
+    this rule**. 200 stations have a 3-letter local ID with another
     issue number, almost all non-GAW networks whose IDs are 3-letter
     abbreviations: Canadian provincial and utility networks (`0-124-21001-ABL`,
     `0-124-15006-ALU`, …) and weather stations of the National Observatory of
@@ -87,12 +87,9 @@ Details:
   GOSGeneral for it; MARCAPOMACOCHA (Peru) is a GAW station although most of
   its observations are GBON.
 - Changing the definition, or adding another issuer, is a code change.
-- **Exceptions are managed by hand**, one WSI at a time, in
-  `reference/WSI_Node_Overrides.csv` (see [Overrides](#overrides)): a
-  station that is GAW but does not fit the definition gets a line there.
-  The opposite works the same way: a line forcing a WSI that fits the
-  definition to another centre-id. Today: 3 GAW stations with a non-zero
-  issue number (below).
+- **Exceptions**: a station can be given another centre-id by an override
+  (see [Overrides](#overrides)). Today, 3 GAW stations with a non-zero issue
+  number are allocated to `int-wmo-gaw-wigos` this way (below).
 
 `reference/Issuer_Name_Mapping.csv` gives the issuer's centre-id:
 
