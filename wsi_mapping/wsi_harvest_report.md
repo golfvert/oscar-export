@@ -1,8 +1,8 @@
 # WSI harvest report
 
-Run 2026-12-14 09:10:06 UTC.
+Run 2026-12-14 13:39:10 UTC.
 
-> Inputs: `wsi_territory.csv` (modified 2026-12-14 09:10 UTC), `Countries_WIGOS_Nodes.csv` (modified 2026-12-14 09:10 UTC), `iso_codes.json` (downloaded 2026-12-13). Output: `wigos_nodes_wsi.yml`. Setting: MAX_ISSUES=20.
+> Inputs: `wsi_territory.csv` (modified 2026-12-14 13:39 UTC), `Countries_WIGOS_Nodes.csv` (modified 2026-12-14 13:39 UTC), `iso_codes.json` (downloaded 2026-12-13). Output: `wigos_nodes_wsi.yml`. Setting: MAX_ISSUES=20.
 
 Report of the latest run only. Earlier reports: git history of this file. One line per run: `runs.csv`.
 
@@ -10,29 +10,20 @@ Report of the latest run only. Earlier reports: git history of this file. One li
 
 | Source | Protocol | Endpoint | Format | Harvest (UTC) | Records | Deleted | Complete | Output |
 |---|---|---|---|---|---|---|---|---|
-| OSCAR/Surface (WMO) (prod)<br>`oscar-surface` | OAI-PMH 2.0, ListRecords | `https://oscar.wmo.int/oai/provider` | WMDR 2017 (metadataPrefix=wmdr) | 2026-12-14 08:58 → 2026-12-14 09:10 | 62,466 | 322 | yes (62,788 / 62,788) | `oscar-surface-wmdr-20261214T085816Z.zip` |
+| OSCAR/Surface (WMO) (prod)<br>`oscar-surface` | OAI-PMH 2.0, ListRecords | `https://oscar.wmo.int/oai/provider` | WMDR 2017 (metadataPrefix=wmdr) | 2026-12-14 13:29 → 2026-12-14 13:39 | 62,468 | 322 | yes (62,790 / 62,790) | `oscar-surface-wmdr-20261214T132919Z.zip` |
 
 ## Changes since the previous run
 
-Previous run: 2026-12-14 08:33 UTC (`oscar-surface-wmdr-20261214T082301Z.zip`).
+### WSIs added (2)
 
-| Item | Previous | This run | Change |
-|---|---|---|---|
-| WSIs kept | 28622 | 28622 |  |
-| WSIs left out | 33844 | 33844 |  |
-| Territories | 220 | 220 |  |
-| Nodes in the YAML | 203 | 203 |  |
-| Territories without node | 16 | 16 |  |
-| Invalid WSIs | 0 | 0 |  |
-| WSIs matched by another node | 0 | 0 |  |
-
-No WSI, territory or node change.
+- `0-703-1-43060` (SVK)
+- `0-703-1-51060` (SVK)
 
 ## Summary
 
 | Item | Value |
 |---|---|
-| Valid WSIs in export | 28622 |
+| Valid WSIs in export | 28624 |
 | Invalid WSIs | 0 |
 | Territories in export | 220 |
 | Nodes written to YAML | 203 |
@@ -297,7 +288,7 @@ _None._
 
 ## 3. Missing WIGOS node centre-id
 
-Territories in `Countries_WIGOS_Nodes.csv` with an empty `WIS2_NODE_WIGOS`. Their stations are **not in the YAML**.
+Territories in `Countries_WIGOS_Nodes.csv` with an empty `wis2_node_wigos`. Their stations are **not in the YAML**.
 
 | Territory | Stations in export | Prefixes used | Source |
 |---|---|---|---|
@@ -663,9 +654,9 @@ The catch-all `^0-<ISO code>-.*$` is added from the ISO list in the script, so t
 | Export encoding | ASCII |
 | Territory names with non-ASCII characters | none |
 | Empty data rows in export | 0 |
-| Export header | `WIGOS_ID_TX;TERRITORY` |
-| Node file starts with BOM | yes |
-| Fields with leading/trailing spaces (trimmed by the script) | "Turks and Caicos Islands " (1 fields) |
+| Export header | `wigos_id_tx,territory` |
+| Node file starts with BOM | no |
+| Fields with leading/trailing spaces (trimmed by the script) | none |
 
 ## 8. Territory names that differ between the two files
 
