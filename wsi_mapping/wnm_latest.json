@@ -1,0 +1,27 @@
+{
+  "id": "40b59020-bc14-4890-a8c1-afdb8656fa1d",
+  "conformsTo": [
+    "http://wis.wmo.int/spec/wnm/1/conf/core"
+  ],
+  "type": "Feature",
+  "geometry": null,
+  "properties": {
+    "data_id": "eu-teganet-oscar/metadata/oscar-surface-wmdr-20261214T082301Z.zip",
+    "metadata_id": "urn:wmo:md:eu-teganet-oscar:oscar-surface-wmdr",
+    "pubtime": "2026-12-14T08:33:11Z",
+    "datetime": "2026-12-14T08:23:01Z",
+    "integrity": {
+      "method": "sha512",
+      "value": "Km6GnwPQr1lsMff2VXwmJZn1fAvSPKHkYpHJDYKtUR2XCKTt3vTvFdJTmrwyPrCHjw/GSmYLUFFFz/iA96d2cw=="
+    },
+    "cache": false
+  },
+  "links": [
+    {
+      "href": "https://scgc.teganet.eu/log/oscar-surface-wmdr-20261214T082301Z.zip",
+      "rel": "canonical",
+      "type": "application/zip",
+      "length": 225583212
+    }
+  ]
+}
