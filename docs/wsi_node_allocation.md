@@ -121,8 +121,8 @@ definition, and 3 WSIs allocated to GAW by exception.
 | no WSI of issuer 20008: 3-letter local ID under a country code | 43 |
 
 All the stations that are not GAW stations through a primary WSI of issuer
-20008 are listed below. Every run lists the current ones in section
-"10. Issuer nodes" of `results/wsi_harvest_report.md`, and the exceptions, if
+20008 are listed below. The daily report, `results/wsi_harvest_report.md`,
+lists the current ones in section "10. Issuer nodes", and the exceptions, if
 any, in section "11. Overrides".
 
 #### Issuer 20008 as secondary WSI only (7)
@@ -205,11 +205,11 @@ An override moves a WSI, not a station: these stations stay in
 - GAW stations are in `results/wsi_issuer.csv`
   (`wigos_id_tx,issuer,secondary_1,…`), and **not** in
   `results/wsi_territory.csv`. Each station is in exactly one of the two.
-- The issuer node has `territory: null` in the YAML.
+- The issuer node has `territory: null` in `wigos_nodes_wsi.yml`.
 - A non-country issuer prefix used by no territory station gets a catch-all
   (`^0-20008-0-.*$`), so new GAW stations are valid at once. The other WSIs
-  of GAW stations (`0-840-0-CAR`, …) are listed exactly; a new one of them is
-  allocated by the next run.
+  of GAW stations (`0-840-0-CAR`, …) are listed exactly; a new one is added
+  at the next daily harvest.
 - A territory whose stations are all GAW stations keeps its node, with only
   the catch-all of its own country code (Taiwan: `^0-158-.*$`), so that its
   future stations are valid. Not when a station of another territory uses
@@ -221,7 +221,8 @@ Unchanged from before: the station's current territory in OSCAR/Surface
 (`wmdr:territoryName`) gives its node through
 `reference/Countries_WIGOS_Nodes.csv`. Only the **primary** WSI is used for the
 territory nodes. Secondary WSIs of territory stations are listed in
-`results/wsi_territory.csv` for information, but are not in the YAML.
+`results/wsi_territory.csv` for information, but are not in
+`wigos_nodes_wsi.yml`.
 
 ## Accept and reject
 
@@ -268,9 +269,9 @@ wsi_pattern,wis2_node_wigos,reason,source,date
 | `source` | who asked, or where it comes from (required) |
 | `date` | when the line was added |
 
-The run stops (nothing published) when a line is not anchored, is not a valid
-regex, names an unknown centre-id, or when two lines force the same WSI to
-different centre-ids.
+oscar-export stops and publishes nothing when a line is not anchored, is not a
+valid regex, names an unknown centre-id, or when two lines force the same WSI
+to different centre-ids.
 
 Each override is added to the `accept` patterns of its centre-id, and to the
 `reject` patterns of every other node that would accept one of the WSIs it
