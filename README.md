@@ -184,11 +184,11 @@ GitHub and Codeberg get the same files.
 All files come from the same harvest as the zip named in `wnm_latest.json`.
 The git history of this folder is the history of the runs.
 
-How each WSI gets its centre-id, and which rules are choices rather than data:
-[`docs/wsi_node_allocation.md`](docs/wsi_node_allocation.md). In short, a
-**GAW station** is a station with at least one WSI, primary or secondary, of
-issuer 20008 or of the form `0-<country code>-0-<3 letters>`; it belongs to
-`int-wmo-gaw-wigos` with all its WSIs
+How each station gets its centre-id, and which rules are choices rather than
+data: [`docs/wsi_node_allocation.md`](docs/wsi_node_allocation.md). In short,
+as soon as one WSI of a station, primary or secondary, is of issuer 20008 or
+of the form `0-<country code>-0-<3 letters>`, the station is a **GAW
+station**, allocated to `int-wmo-gaw-wigos`
 ([definition](docs/wsi_node_allocation.md#definition-of-a-gaw-station)).
 
 ## Files
@@ -272,7 +272,7 @@ wigos_id_tx,issuer,secondary_1,secondary_2
   code) or its issuer, then its secondary WSIs, as many columns as the station
   with the most secondary WSIs needs. Sorted by territory or issuer, then WSI.
 - Each station is in exactly one of the two files: in `wsi_issuer.csv` when its
-  primary WSI or one of its secondary WSIs is a GAW WSI (issuer 20008, or
+  primary WSI or one of its secondary WSIs matches a GAW rule (issuer 20008, or
   `0-<country code>-0-<3 letters>`), otherwise in `wsi_territory.csv`. See
   [the rules](docs/wsi_node_allocation.md).
 - The territory is the station's current `wmdr:territoryName` in OSCAR (the

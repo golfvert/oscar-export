@@ -38,30 +38,29 @@ WSI (the first in the `gml:identifier` of its `wmdr:ObservingFacility`, also
 the name of its file in the harvest) and possibly secondary WSIs (the next
 ones, comma separated).
 
-> **A station is a GAW station when at least one of its WSIs, primary or
-> secondary, is a GAW WSI.**
+> **As soon as one WSI of a station, primary or secondary, matches a GAW
+> rule, the station is a GAW station.**
 >
-> **A GAW WSI is either:**
+> **The GAW rules:**
 >
-> 1. **a WSI of issuer 20008**: `0-20008-<issue number>-<local id>`
->    (regex `^0-20008-`), or
-> 2. **a 3-letter local ID under a country code, issue number 0**:
+> 1. **issuer 20008**: `0-20008-<issue number>-<local id>`
+>    (regex `^0-20008-`);
+> 2. **3-letter local ID under a country code, issue number 0**:
 >    `0-<country code>-0-<3 letters>` (regex `^0-\d{1,3}-0-[A-Za-z]{3}$`).
 >
-> **A GAW station belongs to `int-wmo-gaw-wigos` with all its WSIs**, primary
-> and secondary, including those that are not GAW WSIs. It is not in the
-> node of its territory.
+> **A GAW station is allocated to `int-wmo-gaw-wigos`**, not to the node of
+> its territory.
 
 Details:
 
 - **Issuer 20008**: only the issuer position counts. In `0-578-20008-1234`,
-  20008 is an issue number of Norway (578): not a GAW WSI.
+  20008 is an issue number of Norway (578): it matches no GAW rule.
 - **3-letter local ID**: the GAW station ID form (as in
   `0-20008-0-<3 letters>`), registered under a country code.
   - any country code, whatever its number of digits (`0-70-0-Rat`,
     `0-840-0-CAR`);
   - letters in any case (`Rat`);
-  - exactly 3 letters (`0-840-0-ABCD` is not a GAW WSI);
+  - exactly 3 letters (`0-840-0-ABCD` matches no GAW rule);
   - issue number 0 only: **a WSI with any other issue number is never a GAW
     WSI** under this rule. 200 stations have a 3-letter local ID with another
     issue number, almost all non-GAW networks whose IDs are 3-letter
@@ -90,7 +89,7 @@ gaw,int-wmo-gaw-wigos,,
 
 Example, MARCAPOMACOCHA (Peru), a GAW station through a secondary WSI:
 
-| WSI | Role | GAW WSI | Centre-id |
+| WSI | Role | Matches a GAW rule | Centre-id |
 |---|---|---|---|
 | `0-604-1-16483404` | primary | no | `int-wmo-gaw-wigos` |
 | `0-20008-0-MPO` | secondary | yes (issuer 20008) | `int-wmo-gaw-wigos` |
@@ -99,7 +98,7 @@ Example, MARCAPOMACOCHA (Peru), a GAW station through a secondary WSI:
 ### GAW stations as of 14 December 2026
 
 Harvest `oscar-surface-wmdr-20261214T132919Z.zip`: **1,096 GAW stations** by the
-definition, and 3 GAW WSIs by exception.
+definition, and 3 WSIs allocated to GAW by exception.
 
 | How | Stations |
 |---|---|
