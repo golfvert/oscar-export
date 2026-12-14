@@ -14,7 +14,7 @@ RUN apk add --no-cache --virtual .build-deps git \
  && pip install --no-cache-dir . \
  && apk del .build-deps \
  && adduser -D -H -u 1000 oscar \
- && mkdir -p /log/wigos && chown -R oscar /log
+ && mkdir -p /log/wsi_mapping && chown -R oscar /log
 
 # Defaults. CENTRE_ID and BASE_URL have none: set them in docker-compose.yml
 ENV OSCAR_ENV=prod \

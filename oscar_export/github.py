@@ -16,9 +16,39 @@ LOGGER = logging.getLogger(__name__)
 
 API = 'https://api.github.com'
 FILES = ('wnm_latest.json', 'wsi_territory.csv', 'wigos_nodes_wsi.yml',
-         'WIGOS_data_issues.md',
+         'wsi_harvest_report.md', 'runs.csv',
          'Countries_WIGOS_Nodes.csv', 'Territory_Name_Mapping.csv',
          'iso_codes.json', 'wigos_config.json')
+DEFAULT_PATH = 'wsi_mapping'
+# Earlier versions published in wigos/ and wrote WIGOS_data_issues.md
+_OLD_NAMES = FILES + ('WIGOS_data_issues.md',)
+
+
+def obsolete_paths(subdir: str) -> tuple[str, ...]:
+    """Repository paths of earlier versions to delete when still there."""
+    subdir = subdir.strip('/')
+    keep = {f'{subdir}/{n}' if subdir else n for n in FILES}
+    old = {f'wigos/{n}' for n in _OLD_NAMES}
+    old.add(f'{subdir}/WIGOS_data_issues.md' if subdir else 'WIGOS_data_issues.md')
+    return tuple(sorted(old - keep))
+
+
+def plan(folder: Path, names: tuple[str, ...], subdir: str,
+         existing: dict[str, str], remove: tuple[str, ...]
+         ) -> tuple[list[tuple[str, bytes]], list[str]]:
+    """Files to write (path, content) and paths to delete, given the
+    repository's current blob ids (``existing``: path -> sha)."""
+    subdir = subdir.strip('/')
+    writes = []
+    for name in names:
+        if not (folder / name).exists():  # e.g. no WNM in an offline run
+            continue
+        data = (folder / name).read_bytes()
+        path = f'{subdir}/{name}' if subdir else name
+        if existing.get(path) != git_blob_sha(data):
+            writes.append((path, data))
+    deletes = [p for p in remove if p in existing]
+    return writes, deletes
 
 
 def git_blob_sha(data: bytes) -> str:
@@ -47,34 +77,32 @@ class GitHub:
         return r.json()
 
     def push(self, folder: Path, names: tuple[str, ...], branch: str,
-             subdir: str, message: str) -> str | None:
-        """Commit ``folder/<name>`` as ``subdir/<name>`` on ``branch``.
+             subdir: str, message: str,
+             remove: tuple[str, ...] = ()) -> str | None:
+        """Commit ``folder/<name>`` as ``subdir/<name>`` on ``branch``, and
+        delete the repository paths in ``remove`` that exist.
 
         Returns the new commit sha, or None when nothing changed.
         """
-        subdir = subdir.strip('/')
         head = self._call('GET', f'git/ref/heads/{branch}')['object']['sha']
         base_tree = self._call('GET', f'git/commits/{head}')['tree']['sha']
         existing = {e['path']: e['sha'] for e in self._call(
             'GET', f'git/trees/{base_tree}', params={'recursive': '1'})['tree']
             if e['type'] == 'blob'}
 
+        writes, deletes = plan(folder, names, subdir, existing, remove)
+        if not writes and not deletes:
+            LOGGER.info(f'GitHub {self.repo}: nothing changed, no commit')
+            return None
         entries = []
-        for name in names:
-            if not (folder / name).exists():  # e.g. no WNM in an offline run
-                continue
-            data = (folder / name).read_bytes()
-            path = f'{subdir}/{name}' if subdir else name
-            if existing.get(path) == git_blob_sha(data):
-                continue
+        for path, data in writes:
             blob = self._call('POST', 'git/blobs', json={
                 'content': base64.b64encode(data).decode('ascii'),
                 'encoding': 'base64'})['sha']
             entries.append({'path': path, 'mode': '100644', 'type': 'blob',
                             'sha': blob})
-        if not entries:
-            LOGGER.info(f'GitHub {self.repo}: nothing changed, no commit')
-            return None
+        entries += [{'path': p, 'mode': '100644', 'type': 'blob', 'sha': None}
+                    for p in deletes]
 
         tree = self._call('POST', 'git/trees', json={
             'base_tree': base_tree, 'tree': entries})['sha']
@@ -82,5 +110,5 @@ class GitHub:
             'message': message, 'tree': tree, 'parents': [head]})['sha']
         self._call('PATCH', f'git/refs/heads/{branch}', json={'sha': commit})
         LOGGER.info(f'GitHub {self.repo}: commit {commit[:10]} on {branch} '
-                    f'({", ".join(e["path"] for e in entries)})')
+                    f'({len(writes)} written, {len(deletes)} deleted)')
         return commit

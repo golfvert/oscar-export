@@ -38,11 +38,16 @@ class Settings:
     mqtt_password: str | None
     oscar_env: str
     data_dir: Path
-    wigos_dir: Path | None      # WSI/territory CSV + WIGOS YAML; None = off
+    mapping_dir: Path | None    # WSI mapping files (CSV, YAML, report); None = off
     github_repo: str | None     # owner/name; None = no push
     github_token: str | None
     github_branch: str
     github_path: str            # subfolder in the repository
+    codeberg_repo: str | None   # owner/name; None = no push
+    codeberg_token: str | None
+    codeberg_branch: str
+    codeberg_path: str
+    codeberg_url: str           # Codeberg or any Forgejo / Gitea server
     harvest_time: str           # HH:MM, local time (TZ)
     run_on_start: bool
     keep_files: int
@@ -60,7 +65,7 @@ class Settings:
         default_prefix = f'{centre_id}/metadata'
         max_pages = _env('MAX_PAGES')
         data_dir = Path(_env('DATA_DIR', '/log'))
-        wigos_dir = _env('WIGOS_DIR', str(data_dir / 'wigos'))
+        mapping_dir = _env('WSI_MAPPING_DIR', str(data_dir / 'wsi_mapping'))
         return cls(
             centre_id=centre_id,
             base_url=_required('BASE_URL').rstrip('/'),
@@ -73,12 +78,17 @@ class Settings:
             mqtt_password=_env('MQTT_PUB_PASSWORD'),
             oscar_env=_env('OSCAR_ENV', 'prod'),
             data_dir=data_dir,
-            wigos_dir=None if wigos_dir.lower() in ('off', 'none', 'false')
-            else Path(wigos_dir),
+            mapping_dir=None if mapping_dir.lower() in ('off', 'none', 'false')
+            else Path(mapping_dir),
             github_repo=_env('GITHUB_REPO'),
             github_token=_env('GITHUB_TOKEN'),
             github_branch=_env('GITHUB_BRANCH', 'main'),
-            github_path=_env('GITHUB_PATH', 'wigos'),
+            github_path=_env('GITHUB_PATH', 'wsi_mapping'),
+            codeberg_repo=_env('CODEBERG_REPO'),
+            codeberg_token=_env('CODEBERG_TOKEN'),
+            codeberg_branch=_env('CODEBERG_BRANCH', 'main'),
+            codeberg_path=_env('CODEBERG_PATH', 'wsi_mapping'),
+            codeberg_url=_env('CODEBERG_URL', 'https://codeberg.org').rstrip('/'),
             harvest_time=_env('HARVEST_TIME', '02:00'),
             run_on_start=_bool('RUN_ON_START', True),
             keep_files=int(_env('KEEP_FILES', '7')),

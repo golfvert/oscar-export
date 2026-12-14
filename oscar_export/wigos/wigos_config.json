@@ -5,6 +5,6 @@
  "name_mapping_file": "Territory_Name_Mapping.csv",
  "iso_codes_file": "iso_codes.json",
  "yaml_output_file": "wigos_nodes_wsi.yml",
- "report_file": "WIGOS_data_issues.md",
+ "report_file": "wsi_harvest_report.md",
  "verify_output_file": "verify_results.csv"
 }

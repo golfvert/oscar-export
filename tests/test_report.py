@@ -1,0 +1,49 @@
+from datetime import datetime, timezone
+
+from oscar_export.report import (Previous, Source, changes_section, read_runs,
+                                 append_run, sources_section, summary_counts)
+
+
+def _source():
+    return Source('oscar-surface', 'OSCAR/Surface (WMO)', 'OAI-PMH 2.0, ListRecords',
+                  'https://oscar.wmo.int/oai/provider', 'WMDR 2017', 'prod',
+                  datetime(2026, 12, 14, 1, 0, tzinfo=timezone.utc),
+                  datetime(2026, 12, 14, 1, 10, tzinfo=timezone.utc),
+                  62466, 322, 62788, 62788, True, 'x.zip')
+
+
+def test_sources_table():
+    text = sources_section([_source()])
+    assert '`https://oscar.wmo.int/oai/provider`' in text
+    assert '2026-12-14 01:00 → 2026-12-14 01:10' in text
+    assert 'yes (62,788 / 62,788)' in text
+    assert 'offline' in sources_section([])
+
+
+def test_changes():
+    prev = Previous({'0-1-0-A': 'AAA', '0-1-0-B': 'BBB'}, {'n1': ['p']},
+                    {'run_utc': 'r', 'outputs': 'o', 'wsis_kept': '2'})
+    text = changes_section(prev, {'0-1-0-A': 'CCC', '0-1-0-C': 'AAA'},
+                           {'n1': ['p', 'q'], 'n2': []}, {'wsis_kept': '2'})
+    assert '`0-1-0-C` (AAA)' in text            # added
+    assert '`0-1-0-B` (BBB)' in text            # removed
+    assert '`0-1-0-A`: AAA → CCC' in text       # territory changed
+    assert 'Nodes added (1)' in text and 'Nodes with changed patterns (1)' in text
+
+
+def test_first_run():
+    assert 'No previous run' in changes_section(Previous({}, {}, None), {}, {}, {})
+
+
+def test_runs_csv(tmp_path):
+    append_run(tmp_path, {'run_utc': 'a', 'wsis_kept': '1'})
+    append_run(tmp_path, {'run_utc': 'b', 'wsis_kept': '2'})
+    rows = read_runs(tmp_path / 'runs.csv')
+    assert [r['run_utc'] for r in rows] == ['a', 'b'] and rows[1]['wsis_kept'] == '2'
+
+
+def test_summary_counts():
+    report = ('| Nodes written to YAML | 203 |\n'
+              '| Territories without node centre-id (stations not in YAML) | 16 (157 stations) |\n')
+    c = summary_counts(report)
+    assert c['nodes'] == '203' and c['territories_without_node'] == '16'

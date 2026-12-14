@@ -10,7 +10,8 @@ from oscar_export.archive import build_archive
 from oscar_export.config import ConfigError, Settings
 from oscar_export.harvest import HarvestClient
 from oscar_export.publish import publish
-from oscar_export.wigos import build_wigos, push_wigos
+from oscar_export.report import oscar_source
+from oscar_export.wigos import build_wigos, push_mapping, targets
 from oscar_export.wnm import build_wnm
 
 LOGGER = logging.getLogger('oscar_export')
@@ -43,17 +44,18 @@ def run_once(cfg: Settings) -> bool:
             LOGGER.exception('WNM publication failed; going on')
             ok = False
 
-    if cfg.wigos_dir:
+    if cfg.mapping_dir:
         try:
-            wigos = build_wigos(result.territories, cfg.wigos_dir, message)
+            wigos = build_wigos(result.territories, cfg.mapping_dir, message,
+                                [oscar_source(result)])
         except Exception:
             LOGGER.exception('WSI/territory CSV or WIGOS YAML failed')
             return False
-        if cfg.github_repo:
+        for target in targets(cfg):  # each one independent of the others
             try:
-                push_wigos(wigos, cfg, result.path.name)
+                push_mapping(wigos, target, result.path.name)
             except Exception:
-                LOGGER.exception('Push to GitHub failed')
+                LOGGER.exception(f'Push to {target.label} failed')
                 ok = False
     return ok
 
@@ -96,7 +98,8 @@ def main() -> int:
 
     LOGGER.info(f'centre={cfg.centre_id} topic={cfg.topic} base_url={cfg.base_url} '
                 f'broker={cfg.mqtt_broker if cfg.mqtt_publish else "off"} '
-                f'github={cfg.github_repo or "off"} harvest_time={cfg.harvest_time} '
+                f'github={cfg.github_repo or "off"} '
+                f'codeberg={cfg.codeberg_repo or "off"} harvest_time={cfg.harvest_time} '
                 f'keep={cfg.keep_files} dir={cfg.data_dir}')
 
     if cfg.run_on_start:

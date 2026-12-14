@@ -6,7 +6,9 @@ work folder:
 
   wsi_territory.csv     WIGOS_ID_TX;TERRITORY (3-letter ISO code), kept rows only
   wigos_nodes_wsi.yml   made by gen_wigos_yml.js
-  WIGOS_data_issues.md  made by gen_wigos_yml.js (run history, newest first)
+  wsi_harvest_report.md made by gen_wigos_yml.js, plus Sources and Changes
+                        (report.py); latest run only
+  runs.csv              one line per run (report.py)
   verify_results.csv    made by verify_wigos_yml.js
   wnm_latest.json       the WNM of the zip from the same harvest
 
@@ -30,6 +32,8 @@ import subprocess
 
 from lxml import etree
 
+from oscar_export import report
+
 LOGGER = logging.getLogger(__name__)
 
 SCRIPTS_DIR = Path(__file__).parent / 'wigos'
@@ -44,7 +48,7 @@ CONFIG = {
     'name_mapping_file': 'Territory_Name_Mapping.csv',
     'iso_codes_file': 'iso_codes.json',
     'yaml_output_file': 'wigos_nodes_wsi.yml',
-    'report_file': 'WIGOS_data_issues.md',
+    'report_file': report.REPORT_NAME,
     'verify_output_file': 'verify_results.csv',
 }
 
@@ -107,11 +111,18 @@ def _node(script: str, folder: Path) -> None:
 
 
 def build_wigos(territories: dict[str, str | None], folder: Path,
-                wnm: dict | None = None) -> WigosResult:
-    """Write the CSV (and the WNM, if given), then run gen_wigos_yml.js and
-    verify_wigos_yml.js."""
+                wnm: dict | None = None,
+                sources: list[report.Source] | None = None) -> WigosResult:
+    """Write the CSV (and the WNM, if given), run gen_wigos_yml.js and
+    verify_wigos_yml.js, then finish the report and runs.csv."""
 
+    old = folder.parent / 'wigos'  # folder name of earlier versions
+    if not folder.exists() and old.is_dir() and folder.name == 'wsi_mapping':
+        old.rename(folder)
+        LOGGER.info(f'Renamed {old} to {folder}')
     folder.mkdir(parents=True, exist_ok=True)
+    previous = report.read_previous(folder, CSV_NAME, CONFIG['yaml_output_file'])
+    (folder / 'WIGOS_data_issues.md').unlink(missing_ok=True)  # replaced by the report
     if wnm is not None:
         _atomic_write(folder / WNM_NAME, json.dumps(wnm, indent=2) + '\n')
     rows = sorted(((w, c) for w, c in territories.items() if keep(w, c)),
@@ -133,20 +144,48 @@ def build_wigos(territories: dict[str, str | None], folder: Path,
     except RuntimeError as exc:
         LOGGER.error(f'YAML verification: {exc}')
         verified = False
-    yml = (folder / CONFIG['yaml_output_file']).read_text(encoding='utf-8')
-    nodes = sum(1 for line in yml.splitlines() if line and line[0] not in ' #')
+    report.finish_report(folder, previous, sources or [], dict(rows), skipped,
+                         verified)
+    nodes = len(report.read_yaml_nodes(folder / CONFIG['yaml_output_file']))
     return WigosResult(folder, len(rows), skipped, nodes, verified)
 
 
-def push_wigos(result: WigosResult, cfg, harvest: str) -> str | None:
-    """Commit the WIGOS files to cfg.github_repo (see github.py)."""
-    from oscar_export.github import FILES, GitHub
+@dataclass
+class Target:
+    """A repository the WSI mapping files are committed to."""
+    label: str      # GitHub, Codeberg
+    repo: str
+    token: str | None
+    branch: str
+    path: str
+    url: str = ''   # Forgejo server (Codeberg only)
 
-    if not cfg.github_token:
-        raise RuntimeError('GITHUB_REPO is set but GITHUB_TOKEN is not')
+
+def targets(cfg) -> list[Target]:
+    """The repositories set in the configuration."""
+    out = []
+    if cfg.github_repo:
+        out.append(Target('GitHub', cfg.github_repo, cfg.github_token,
+                          cfg.github_branch, cfg.github_path))
+    if cfg.codeberg_repo:
+        out.append(Target('Codeberg', cfg.codeberg_repo, cfg.codeberg_token,
+                          cfg.codeberg_branch, cfg.codeberg_path, cfg.codeberg_url))
+    return out
+
+
+def push_mapping(result: WigosResult, target: Target, harvest: str) -> str | None:
+    """Commit the WSI mapping files to one repository."""
+    from oscar_export.forgejo import Forgejo
+    from oscar_export.github import FILES, GitHub, obsolete_paths
+
+    name = target.label.upper()
+    if not target.token:
+        raise RuntimeError(f'{name}_REPO is set but {name}_TOKEN is not')
     if not result.verified:
-        raise RuntimeError('YAML verification failed: not pushed to GitHub')
-    message = (f'WIGOS nodes from OSCAR harvest {harvest}: '
+        raise RuntimeError(f'YAML verification failed: not pushed to {target.label}')
+    message = (f'WSI mapping from OSCAR harvest {harvest}: '
                f'{result.rows} WSIs, {result.nodes} nodes')
-    return GitHub(cfg.github_repo, cfg.github_token).push(
-        result.folder, FILES, cfg.github_branch, cfg.github_path, message)
+    client = (Forgejo(target.repo, target.token, target.url) if target.url
+              else GitHub(target.repo, target.token))
+    return client.push(result.folder, FILES, target.branch, target.path, message,
+                       remove=obsolete_paths(target.path))

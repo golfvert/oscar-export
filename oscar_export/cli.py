@@ -16,7 +16,8 @@ from oscar_export.archive import build_archive
 from oscar_export.config import ConfigError, Settings
 from oscar_export.harvest import HarvestClient
 from oscar_export.publish import publish
-from oscar_export.wigos import build_wigos, push_wigos
+from oscar_export.report import oscar_source
+from oscar_export.wigos import build_wigos, push_mapping, targets
 from oscar_export.wnm import build_wnm
 
 
@@ -38,13 +39,15 @@ def main(argv=None) -> int:
                    help='testing only: stop after N pages (no WNM)')
     p.add_argument('--force-wnm', action='store_true',
                    help='produce the WNM even if the harvest looks incomplete')
-    p.add_argument('--wigos-dir', type=Path,
-                   help='folder for wsi_territory.csv and the WIGOS YAML '
-                        '(default: <output-dir>/wigos)')
-    p.add_argument('--no-wigos', action='store_true',
-                   help='do not write the WSI/territory CSV and WIGOS YAML')
+    p.add_argument('--mapping-dir', type=Path,
+                   help='folder for the WSI mapping files '
+                        '(default: <output-dir>/wsi_mapping)')
+    p.add_argument('--no-mapping', action='store_true',
+                   help='do not write the WSI mapping files')
     p.add_argument('--push-github', action='store_true',
-                   help='commit the WIGOS files to GITHUB_REPO (GITHUB_* env)')
+                   help='commit the WSI mapping files to GITHUB_REPO (GITHUB_* env)')
+    p.add_argument('--push-codeberg', action='store_true',
+                   help='commit the WSI mapping files to CODEBERG_REPO (CODEBERG_* env)')
     p.add_argument('--publish', action='store_true',
                    help='publish the WNM to MQTT_PUB_BROKER')
     p.add_argument('-v', '--verbosity', default=cfg.log_level,
@@ -72,15 +75,22 @@ def main(argv=None) -> int:
     message = build_wnm(result, dataclasses.replace(cfg, oscar_env=args.env))
     print(json.dumps(message, indent=2))
 
-    if complete and not args.no_wigos:
+    if complete and not args.no_mapping:
         wigos = build_wigos(result.territories,
-                            args.wigos_dir or args.output_dir / 'wigos', message)
-        if args.push_github:
-            if not cfg.github_repo:
-                log.error('--push-github given but GITHUB_REPO is not set')
+                            args.mapping_dir or args.output_dir / 'wsi_mapping', message,
+                            [oscar_source(result)])
+        wanted = {'GitHub': args.push_github, 'Codeberg': args.push_codeberg}
+        found = {t.label: t for t in targets(cfg)}
+        for label in [k for k, v in wanted.items() if v]:
+            if label not in found:
+                log.error(f'--push-{label.lower()} given but '
+                          f'{label.upper()}_REPO is not set')
                 return 2
-            push_wigos(wigos, cfg, result.path.name)
-
+            try:
+                push_mapping(wigos, found[label], result.path.name)
+            except Exception as exc:
+                log.error(f'Push to {label} failed: {exc}')
+                return 1
 
     if args.publish:
         if not cfg.mqtt_broker:

@@ -29,6 +29,9 @@ class ArchiveResult:
     created: datetime
     stats: HarvestStats
     territories: dict[str, str | None] = field(default_factory=dict)  # WSI -> code
+    finished: datetime | None = None
+    endpoint: str = ''
+    env: str = ''
 
 
 def safe_name(identifier: str) -> str:
@@ -99,5 +102,6 @@ def build_archive(client: HarvestClient, output_dir: Path,
 
     size = final.stat().st_size
     LOGGER.info(f'Wrote {final} ({size:,} bytes, {stats.records} records)')
+    finished = datetime.now(timezone.utc).replace(microsecond=0)
     return ArchiveResult(final, size, file_sha512_b64(final), created, stats,
-                         territories)
+                         territories, finished, client.harvest_url, client.env)

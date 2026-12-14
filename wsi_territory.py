@@ -3,10 +3,10 @@
 The harvest does this by itself (oscar_export/wigos.py). This script redoes it
 from files on disk, e.g. an unzipped harvest:
 
-    python3 wsi_territory.py <xml_dir> <wigos_dir>
+    python3 wsi_territory.py <xml_dir> <mapping_dir>
 
-Writes in <wigos_dir>: wsi_territory.csv, wigos_nodes_wsi.yml,
-WIGOS_data_issues.md, verify_results.csv. The WSI is the file name without .xml.
+Writes in <mapping_dir>: wsi_territory.csv, wigos_nodes_wsi.yml,
+wsi_harvest_report.md, runs.csv, verify_results.csv. The WSI is the file name without .xml.
 """
 import logging
 import sys
