@@ -1,17 +1,31 @@
 # WSI node allocation
 
-How each WIGOS Station Identifier (WSI) gets one WIS2 node centre-id in
-`wigos_nodes_wsi.yml`. Several of these rules are **choices**, not something
-derived from OSCAR/Surface: they are written down here so they can be reviewed
-and changed.
+How each station gets one WIS2 node centre-id in `wigos_nodes_wsi.yml`.
+Several of these rules are **choices**, not something derived from
+OSCAR/Surface: they are written down here so they can be reviewed and changed.
 
-## Principle: one WSI, one centre-id
+## Principle: one station, one centre-id
 
-The YAML is used to check whether receiving WSI X from centre-id Y is valid.
-Every known WSI must therefore be valid for exactly one centre-id. The
-verification of each run (`verify_wigos_yml.js`) fails, and nothing is
-published, if a WSI is valid for none or for several of the centre-ids it
-should belong to.
+The file is used to check whether metadata identified by WSI X, received from
+centre-id Y, is valid.
+Each station is allocated to one centre-id.
+
+- **The primary WSI is the one used.** A station may have several WSIs: its
+  primary WSI (the first) and secondary WSIs. The station's centre-id is
+  decided on its primary WSI; its secondary WSIs are ignored.
+- **Caveat, GAW:** the secondary WSIs are also considered. A secondary WSI
+  that matches a GAW rule makes the station a GAW station, allocated to
+  `int-wmo-gaw-wigos` (see
+  [Definition of a GAW station](#definition-of-a-gaw-station)).
+
+Once a day, oscar-export harvests OSCAR/Surface and generates
+`wigos_nodes_wsi.yml`. Before publishing the file, it checks each station of
+the harvest: metadata identified by the station's WSI must be valid when it
+comes from the station's centre-id, and invalid when it comes from any other
+centre-id. For example, metadata identified by `0-604-1-16483404`
+(MARCAPOMACOCHA) must be valid from `int-wmo-gaw-wigos` and invalid from
+`pe-senamhi-wigos`. If any station fails this check, the file is not published
+to GitHub and Codeberg.
 
 ## Order of precedence
 
