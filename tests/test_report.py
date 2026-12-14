@@ -55,3 +55,20 @@ def test_read_csv_territories_both_separators(tmp_path):
     new.write_text('wigos_id_tx,territory\n0-20000-0-40904,AFG\n')
     old.write_text('WIGOS_ID_TX;TERRITORY\n0-20000-0-40904;AFG\n')
     assert read_csv_territories(new) == read_csv_territories(old) == {'0-20000-0-40904': 'AFG'}
+
+
+def test_read_csv_with_secondary_columns(tmp_path):
+    p = tmp_path / 'wsi_issuer.csv'
+    p.write_text('wigos_id_tx,issuer,secondary_1\n0-604-1-1,gaw,0-20008-0-MPO\n')
+    assert read_csv_territories(p) == {'0-604-1-1': 'gaw'}
+
+
+def test_read_yaml_nodes_both_formats(tmp_path):
+    from oscar_export.report import read_yaml_nodes
+    new, old = tmp_path / 'new.yml', tmp_path / 'old.yml'
+    new.write_text("hu-met-wigos:\n  territory: 'hun'\n  wsi-patterns:\n    accept:\n"
+                   "      - '^0-348-4-.*$'\n    reject:\n      - '^0-348-4-1$'\n")
+    old.write_text("hu-met-wigos:\n  territory: 'hun'\n  wsi_patterns:\n"
+                   "    - '^0-348-4-.*$'\n")
+    assert read_yaml_nodes(new) == {'hu-met-wigos': ["'^0-348-4-.*$'", "!'^0-348-4-1$'"]}
+    assert read_yaml_nodes(old) == {'hu-met-wigos': ["'^0-348-4-.*$'"]}

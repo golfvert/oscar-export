@@ -1,4 +1,4 @@
-"""Push the WIGOS files to a GitHub repository, as one commit.
+"""Push the WSI mapping files to a GitHub repository, as one commit.
 
 Uses the GitHub REST API (git database endpoints), so the image needs no git.
 Only files whose content changed are uploaded; when nothing changed, no commit
@@ -15,21 +15,22 @@ import requests
 LOGGER = logging.getLogger(__name__)
 
 API = 'https://api.github.com'
-FILES = ('wnm_latest.json', 'wsi_territory.csv', 'wigos_nodes_wsi.yml',
-         'wsi_harvest_report.md', 'runs.csv',
-         'Countries_WIGOS_Nodes.csv', 'Territory_Name_Mapping.csv',
-         'iso_codes.json', 'wigos_config.json')
 DEFAULT_PATH = 'wsi_mapping'
-# Earlier versions published in wigos/ and wrote WIGOS_data_issues.md
-_OLD_NAMES = FILES + ('WIGOS_data_issues.md',)
+# Files that earlier versions published directly in wigos/ or in the mapping
+# folder, before reference/ and results/
+_OLD_NAMES = ('wnm_latest.json', 'wsi_territory.csv', 'wigos_nodes_wsi.yml',
+              'wsi_harvest_report.md', 'runs.csv', 'Countries_WIGOS_Nodes.csv',
+              'Territory_Name_Mapping.csv', 'iso_codes.json', 'wigos_config.json',
+              'WIGOS_data_issues.md')
 
 
-def obsolete_paths(subdir: str) -> tuple[str, ...]:
-    """Repository paths of earlier versions to delete when still there."""
+def obsolete_paths(subdir: str, current: tuple[str, ...] = ()) -> tuple[str, ...]:
+    """Repository paths of earlier versions to delete when still there
+    (``current``: the paths, relative to subdir, published now)."""
     subdir = subdir.strip('/')
-    keep = {f'{subdir}/{n}' if subdir else n for n in FILES}
-    old = {f'wigos/{n}' for n in _OLD_NAMES}
-    old.add(f'{subdir}/WIGOS_data_issues.md' if subdir else 'WIGOS_data_issues.md')
+    at = lambda n: f'{subdir}/{n}' if subdir else n
+    keep = {at(n) for n in current}
+    old = {f'wigos/{n}' for n in _OLD_NAMES} | {at(n) for n in _OLD_NAMES}
     return tuple(sorted(old - keep))
 
 

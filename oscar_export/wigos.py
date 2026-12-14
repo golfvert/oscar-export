@@ -1,27 +1,38 @@
-"""WSI -> territory list and WIGOS node YAML, made from the harvest.
+"""WSI -> territory and issuer lists, and WIGOS node YAML, made from the harvest.
 
-During the harvest, each record's WSI and territory code are collected
-(``territory_code``). After a complete harvest, ``build_wigos`` writes, in one
-work folder:
+During the harvest, each record's WSI, territory code and secondary WSIs are
+collected (``territory_code``, ``secondary_wsis``). After a complete harvest,
+``build_wigos`` works in the mapping folder:
 
-  wsi_territory.csv     wigos_id_tx,territory (3-letter ISO code), kept rows only
-  wigos_nodes_wsi.yml   made by gen_wigos_yml.js
-  wsi_harvest_report.md made by gen_wigos_yml.js, plus Sources and Changes
+  reference/            maintained by people, read by every run; a missing
+                        file is copied from oscar_export/wigos/
+    wigos_config.json   file names
+    Countries_WIGOS_Nodes.csv, Territory_Name_Mapping.csv, iso_codes.json
+    Issuer_Name_Mapping.csv   issuer -> centre-id
+    WSI_Node_Overrides.csv    manual allocations, win over everything
+  results/              rewritten by every run
+    wsi_territory.csv   wigos_id_tx,territory,secondary_1,... (stations of a territory)
+    wsi_issuer.csv      wigos_id_tx,issuer,secondary_1,...    (stations of an issuer)
+    wigos_nodes_wsi.yml made by gen_wigos_yml.js
+    wsi_harvest_report.md  gen_wigos_yml.js, plus Sources and Changes
                         (report.py); latest run only
-  runs.csv              one line per run (report.py)
-  verify_results.csv    made by verify_wigos_yml.js
-  wnm_latest.json       the WNM of the zip from the same harvest
+    runs.csv            one line per run (report.py)
+    verify_results.csv  made by verify_wigos_yml.js (not published)
+    wnm_latest.json     the WNM of the zip from the same harvest
 
-The reference files (node list, name mapping, ISO codes) are copied from
-oscar_export/wigos/ into the work folder on every run, so the folder holds
-every input and output of the last run.
+A station goes to the issuer file when its primary WSI or one of its secondary
+WSIs matches a rule of ISSUER_RULES (issuer 20008, or 0-<country code>-0-<3
+letters>: gaw); otherwise to the territory file. These are choices,
+documented in docs/wsi_node_allocation.md.
 
-A WSI is left out of the CSV when it does not start with "0-", when its issuer
-is 2200x (0-2200x-...), or when the station has no territory or the territory
-"inapplicable".
+A station is left out when its primary WSI does not start with "0-" or has the
+issuer 2200x (0-2200x-...), and, in the territory file only, when it has no
+territory or the territory "inapplicable".
 """
 
+import csv
 from dataclasses import dataclass
+import io
 import json
 import logging
 import os
@@ -37,20 +48,27 @@ from oscar_export import report
 LOGGER = logging.getLogger(__name__)
 
 SCRIPTS_DIR = Path(__file__).parent / 'wigos'
-REFERENCE_FILES = ('Countries_WIGOS_Nodes.csv', 'Territory_Name_Mapping.csv',
-                   'iso_codes.json')
-CSV_NAME = 'wsi_territory.csv'
+REFERENCE_DIR = 'reference'
+RESULTS_DIR = 'results'
+CONFIG_NAME = 'wigos_config.json'
 WNM_NAME = 'wnm_latest.json'
-CONFIG = {
-    'folder': '.',
-    'export_file': CSV_NAME,
-    'nodes_file': 'Countries_WIGOS_Nodes.csv',
-    'name_mapping_file': 'Territory_Name_Mapping.csv',
-    'iso_codes_file': 'iso_codes.json',
-    'yaml_output_file': 'wigos_nodes_wsi.yml',
-    'report_file': report.REPORT_NAME,
-    'verify_output_file': 'verify_results.csv',
-}
+# Reference files: config key -> built-in default in oscar_export/wigos/
+REFERENCE_KEYS = ('nodes', 'name_mapping', 'issuer_mapping', 'overrides', 'iso_codes')
+# A station whose primary or secondary WSI matches one of these rules belongs
+# to the issuer (name in Issuer_Name_Mapping.csv), not to its territory.
+# Choices, not derived from the data: see docs/wsi_node_allocation.md.
+# (issuer, description, regex); the description is shown in the report.
+ISSUER_RULES = (
+    ('gaw', 'issuer 20008', r'^0-20008-'),
+    ('gaw', '0-<country code>-0-<3 letters>', r'^0-\d{1,3}-0-[A-Za-z]{3}$'),
+)
+_RULES = tuple((i, re.compile(rx)) for i, _, rx in ISSUER_RULES)
+# Files written in the mapping folder root by versions before reference/ and
+# results/: results are moved to results/, copies of reference files removed.
+_OLD_RESULTS = ('wsi_territory.csv', 'wigos_nodes_wsi.yml', 'wsi_harvest_report.md',
+                'runs.csv', 'verify_results.csv', 'wnm_latest.json')
+_OLD_COPIES = ('Countries_WIGOS_Nodes.csv', 'Territory_Name_Mapping.csv',
+               'iso_codes.json', 'wigos_config.json', 'WIGOS_data_issues.md')
 
 _NS = {'wmdr': 'http://def.wmo.int/wmdr/2017',
        'gml': 'http://www.opengis.net/gml/3.2'}
@@ -80,18 +98,45 @@ def territory_code(wmdr: etree._Element) -> str | None:
     return best[2] if best else None
 
 
+def secondary_wsis(wmdr: etree._Element) -> list[str]:
+    """The station's secondary WSIs: the comma-separated list in the
+    gml:identifier of its wmdr:ObservingFacility, without the first one
+    (the primary WSI)."""
+    ident = wmdr.find('.//wmdr:ObservingFacility/gml:identifier', _NS)
+    if ident is None or not ident.text:
+        return []
+    ids = [i.strip() for i in ident.text.split(',') if i.strip()]
+    return list(dict.fromkeys(i for i in ids[1:] if i != ids[0]))
+
+
+def issuer_of(wsi: str, secondaries: list[str]) -> str | None:
+    """The issuer (e.g. 'gaw') the station belongs to, or None: the first
+    rule of ISSUER_RULES matched by its WSIs, primary then secondary ones."""
+    for w in [wsi, *secondaries]:
+        for issuer, rx in _RULES:
+            if rx.match(w):
+                return issuer
+    return None
+
+
+def valid_primary(wsi: str) -> bool:
+    return wsi.startswith('0-') and not _EXCLUDED_ISSUER.match(wsi)
+
+
 def keep(wsi: str, code: str | None) -> bool:
-    return (wsi.startswith('0-') and not _EXCLUDED_ISSUER.match(wsi)
-            and code is not None and code != 'inapplicable')
+    """A station of the territory file."""
+    return valid_primary(wsi) and code is not None and code != 'inapplicable'
 
 
 @dataclass
 class WigosResult:
     folder: Path
-    rows: int
+    rows: int            # stations in the territory and issuer files
     skipped: int
     nodes: int
     verified: bool
+    files: tuple[str, ...] = ()   # paths relative to folder, to publish
+    issuer_rows: int = 0
 
 
 def _atomic_write(path: Path, text: str) -> None:
@@ -100,9 +145,11 @@ def _atomic_write(path: Path, text: str) -> None:
     os.replace(part, path)
 
 
-def _node(script: str, folder: Path) -> None:
-    proc = subprocess.run(['node', str(SCRIPTS_DIR / script),
-                           str(folder / 'wigos_config.json')],
+def _node(script: str, config: Path, results: Path) -> None:
+    rules = json.dumps([{'issuer': i, 'rule': d, 'regex': rx}
+                        for i, d, rx in ISSUER_RULES])
+    proc = subprocess.run(['node', str(SCRIPTS_DIR / script), str(config),
+                           str(results), rules],
                           capture_output=True, text=True, timeout=1800)
     for line in (proc.stdout + proc.stderr).splitlines():
         LOGGER.info(f'{script}: {line}')
@@ -110,44 +157,97 @@ def _node(script: str, folder: Path) -> None:
         raise RuntimeError(f'{script} failed (exit {proc.returncode})')
 
 
-def build_wigos(territories: dict[str, str | None], folder: Path,
-                wnm: dict | None = None,
-                sources: list[report.Source] | None = None) -> WigosResult:
-    """Write the CSV (and the WNM, if given), run gen_wigos_yml.js and
-    verify_wigos_yml.js, then finish the report and runs.csv."""
+def station_csv(head: str, rows: list[tuple[str, str, list[str]]]) -> str:
+    """wigos_id_tx,<head>,secondary_1,...: as many secondary columns as the
+    station with the most secondary WSIs needs."""
+    width = max((len(r[2]) for r in rows), default=0)
+    out = io.StringIO()
+    w = csv.writer(out, lineterminator='\n')
+    w.writerow(['wigos_id_tx', head] + [f'secondary_{i}' for i in range(1, width + 1)])
+    for wsi, value, sec in rows:
+        w.writerow([wsi, value, *sec, *[''] * (width - len(sec))])
+    return out.getvalue()
 
+
+def prepare(folder: Path) -> tuple[Path, Path, dict]:
+    """Create reference/ and results/, move the files of earlier versions,
+    copy missing reference files from the built-in defaults. Returns the
+    reference folder, the results folder and the config."""
     old = folder.parent / 'wigos'  # folder name of earlier versions
     if not folder.exists() and old.is_dir() and folder.name == 'wsi_mapping':
         old.rename(folder)
         LOGGER.info(f'Renamed {old} to {folder}')
-    folder.mkdir(parents=True, exist_ok=True)
-    previous = report.read_previous(folder, CSV_NAME, CONFIG['yaml_output_file'])
-    (folder / 'WIGOS_data_issues.md').unlink(missing_ok=True)  # replaced by the report
+    ref, res = folder / REFERENCE_DIR, folder / RESULTS_DIR
+    ref.mkdir(parents=True, exist_ok=True)
+    res.mkdir(parents=True, exist_ok=True)
+    for name in _OLD_RESULTS:
+        if (folder / name).exists() and not (res / name).exists():
+            os.replace(folder / name, res / name)
+            LOGGER.info(f'Moved {name} to {res}')
+    for name in _OLD_COPIES:  # were copies of the built-in files
+        (folder / name).unlink(missing_ok=True)
+    if not (ref / CONFIG_NAME).exists():
+        shutil.copyfile(SCRIPTS_DIR / CONFIG_NAME, ref / CONFIG_NAME)
+    config = json.loads((ref / CONFIG_NAME).read_text(encoding='utf-8'))
+    defaults = json.loads((SCRIPTS_DIR / CONFIG_NAME).read_text(encoding='utf-8'))
+    missing = [k for k in defaults if k not in config]
+    if missing:
+        raise RuntimeError(f'{ref / CONFIG_NAME}: missing {", ".join(missing)}')
+    for key in REFERENCE_KEYS:
+        if not (ref / config[key]).exists():
+            shutil.copyfile(SCRIPTS_DIR / defaults[key], ref / config[key])
+            LOGGER.info(f'Copied the built-in {config[key]} to {ref}')
+    return ref, res, config
+
+
+def build_wigos(territories: dict[str, str | None], folder: Path,
+                wnm: dict | None = None,
+                sources: list[report.Source] | None = None,
+                secondaries: dict[str, list[str]] | None = None) -> WigosResult:
+    """Write the station files (and the WNM, if given), run gen_wigos_yml.js
+    and verify_wigos_yml.js, then finish the report and runs.csv."""
+    secondaries = secondaries or {}
+    ref, res, config = prepare(folder)
+    previous = report.read_previous(res, (config['export'], config['issuer_export']),
+                                    config['result'])
     if wnm is not None:
-        _atomic_write(folder / WNM_NAME, json.dumps(wnm, indent=2) + '\n')
-    rows = sorted(((w, c) for w, c in territories.items() if keep(w, c)),
-                  key=lambda r: (r[1], r[0]))
-    _atomic_write(folder / CSV_NAME, 'wigos_id_tx,territory\n'
-                  + ''.join(f'{w},{c}\n' for w, c in rows))
-    skipped = len(territories) - len(rows)
-    LOGGER.info(f'Wrote {folder / CSV_NAME}: {len(rows)} WSIs '
-                f'({skipped} left out: not 0-, issuer 2200x or no territory)')
+        _atomic_write(res / WNM_NAME, json.dumps(wnm, indent=2) + '\n')
 
-    for name in REFERENCE_FILES:
-        shutil.copyfile(SCRIPTS_DIR / name, folder / name)
-    _atomic_write(folder / 'wigos_config.json', json.dumps(CONFIG, indent=1) + '\n')
+    by_issuer, by_territory = [], []
+    for wsi, code in territories.items():
+        sec = secondaries.get(wsi, [])
+        issuer = issuer_of(wsi, sec)
+        if issuer and valid_primary(wsi):
+            by_issuer.append((wsi, issuer, sec))
+        elif not issuer and keep(wsi, code):
+            by_territory.append((wsi, code, sec))
+    by_territory.sort(key=lambda r: (r[1], r[0]))
+    by_issuer.sort(key=lambda r: (r[1], r[0]))
+    _atomic_write(res / config['export'], station_csv('territory', by_territory))
+    _atomic_write(res / config['issuer_export'], station_csv('issuer', by_issuer))
+    kept = len(by_territory) + len(by_issuer)
+    skipped = len(territories) - kept
+    LOGGER.info(f'Wrote {config["export"]} ({len(by_territory)} stations) and '
+                f'{config["issuer_export"]} ({len(by_issuer)} stations); '
+                f'{skipped} left out: not 0-, issuer 2200x or no territory')
 
-    _node('gen_wigos_yml.js', folder)
+    _node('gen_wigos_yml.js', ref / CONFIG_NAME, res)
     try:
-        _node('verify_wigos_yml.js', folder)
+        _node('verify_wigos_yml.js', ref / CONFIG_NAME, res)
         verified = True
     except RuntimeError as exc:
         LOGGER.error(f'YAML verification: {exc}')
         verified = False
-    report.finish_report(folder, previous, sources or [], dict(rows), skipped,
-                         verified)
-    nodes = len(report.read_yaml_nodes(folder / CONFIG['yaml_output_file']))
-    return WigosResult(folder, len(rows), skipped, nodes, verified)
+    wsis = {w: c for w, c, _ in by_territory} | {w: i for w, i, _ in by_issuer}
+    report.finish_report(res, previous, sources or [], wsis, skipped, verified,
+                         yaml_name=config['result'])
+    nodes = len(report.read_yaml_nodes(res / config['result']))
+    files = tuple(f'{REFERENCE_DIR}/{n}' for n in
+                  [CONFIG_NAME, *(config[k] for k in REFERENCE_KEYS)]) + tuple(
+        f'{RESULTS_DIR}/{n}' for n in
+        [config['export'], config['issuer_export'], config['result'],
+         config['report'], report.RUNS_NAME, WNM_NAME])
+    return WigosResult(folder, kept, skipped, nodes, verified, files, len(by_issuer))
 
 
 @dataclass
@@ -176,7 +276,7 @@ def targets(cfg) -> list[Target]:
 def push_mapping(result: WigosResult, target: Target, harvest: str) -> str | None:
     """Commit the WSI mapping files to one repository."""
     from oscar_export.forgejo import Forgejo
-    from oscar_export.github import FILES, GitHub, obsolete_paths
+    from oscar_export.github import GitHub, obsolete_paths
 
     name = target.label.upper()
     if not target.token:
@@ -184,8 +284,9 @@ def push_mapping(result: WigosResult, target: Target, harvest: str) -> str | Non
     if not result.verified:
         raise RuntimeError(f'YAML verification failed: not pushed to {target.label}')
     message = (f'WSI mapping from OSCAR harvest {harvest}: '
-               f'{result.rows} WSIs, {result.nodes} nodes')
+               f'{result.rows} stations ({result.issuer_rows} by issuer), '
+               f'{result.nodes} nodes')
     client = (Forgejo(target.repo, target.token, target.url) if target.url
               else GitHub(target.repo, target.token))
-    return client.push(result.folder, FILES, target.branch, target.path, message,
-                       remove=obsolete_paths(target.path))
+    return client.push(result.folder, result.files, target.branch, target.path,
+                       message, remove=obsolete_paths(target.path, result.files))

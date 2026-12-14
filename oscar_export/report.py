@@ -61,31 +61,37 @@ def oscar_source(result) -> Source:
 @dataclass
 class Previous:
     """What the folder held before this run."""
-    wsis: dict[str, str]            # WSI -> territory
+    wsis: dict[str, str]            # WSI -> territory, or issuer
     nodes: dict[str, list[str]]     # node -> patterns
     run: dict[str, str] | None      # last line of runs.csv
 
 
 def read_csv_territories(path: Path) -> dict[str, str]:
+    """WSI -> second column (territory or issuer) of a station file."""
     if not path.exists():
         return {}
-    lines = path.read_text(encoding='utf-8').splitlines()
-    # Comma-separated; files written before the change used ';'.
-    sep = ';' if lines and ';' in lines[0] else ','
-    return dict(line.split(sep, 1) for line in lines[1:] if sep in line)
+    text = path.read_text(encoding='utf-8')
+    # Comma-separated; files written before 2026-12-14 used ';'.
+    sep = ';' if ';' in text.split('\n', 1)[0] else ','
+    rows = list(csv.reader(io.StringIO(text), delimiter=sep))[1:]
+    return {r[0]: r[1] for r in rows if len(r) > 1 and r[0]}
 
 
 def read_yaml_nodes(path: Path) -> dict[str, list[str]]:
-    """Node -> patterns, from the YAML written by gen_wigos_yml.js."""
+    """Node -> patterns, from the YAML written by gen_wigos_yml.js: accept
+    patterns, then reject patterns prefixed with '!'. Also reads the format of
+    earlier versions (wsi_patterns list)."""
     nodes: dict[str, list[str]] = {}
     if not path.exists():
         return nodes
-    current = None
+    current, prefix = None, ''
     for line in path.read_text(encoding='utf-8').splitlines():
         if line and line[0] not in ' #' and line.endswith(':'):
-            current = nodes.setdefault(line[:-1], [])
-        elif current is not None and line.startswith('    - '):
-            current.append(line[6:])
+            current, prefix = nodes.setdefault(line[:-1], []), ''
+        elif line.strip() in ('accept:', 'reject:'):
+            prefix = '!' if line.strip() == 'reject:' else ''
+        elif current is not None and line.lstrip().startswith('- '):
+            current.append(prefix + line.lstrip()[2:])
     return nodes
 
 
@@ -95,9 +101,12 @@ def read_runs(path: Path) -> list[dict[str, str]]:
     return list(csv.DictReader(io.StringIO(path.read_text(encoding='utf-8'))))
 
 
-def read_previous(folder: Path, csv_name: str, yaml_name: str) -> Previous:
+def read_previous(folder: Path, csv_names: tuple[str, ...], yaml_name: str) -> Previous:
     runs = read_runs(folder / RUNS_NAME)
-    return Previous(read_csv_territories(folder / csv_name),
+    wsis: dict[str, str] = {}
+    for name in csv_names:
+        wsis |= read_csv_territories(folder / name)
+    return Previous(wsis,
                     read_yaml_nodes(folder / yaml_name),
                     runs[-1] if runs else None)
 
@@ -184,11 +193,11 @@ def changes_section(prev: Previous, wsis: dict[str, str],
                            if n in prev.nodes and prev.nodes[n] != nodes[n])
 
     if not any((added, removed, moved, new_nodes, gone_nodes, changed_nodes)):
-        out += ['', 'No WSI, territory or node change.']
+        out += ['', 'No WSI, territory, issuer or node change.']
         return '\n'.join(out)
     out += _wsi_list('WSIs added', [f'`{w}` ({wsis[w]})' for w in added])
     out += _wsi_list('WSIs removed', [f'`{w}` ({prev.wsis[w]})' for w in removed])
-    out += _wsi_list('Territory changed',
+    out += _wsi_list('Territory or issuer changed',
                      [f'`{w}`: {prev.wsis[w]} → {wsis[w]}' for w in moved])
     out += _wsi_list('Nodes added', [f'`{n}`' for n in new_nodes])
     out += _wsi_list('Nodes removed', [f'`{n}`' for n in gone_nodes])
@@ -225,7 +234,8 @@ def append_run(folder: Path, line: dict[str, str]) -> None:
 
 def finish_report(folder: Path, prev: Previous, sources: list[Source],
                   wsis: dict[str, str], skipped: int, verified: bool,
-                  now: datetime | None = None) -> str:
+                  now: datetime | None = None,
+                  yaml_name: str = 'wigos_nodes_wsi.yml') -> str:
     """Add Sources and Changes to the report and a line to runs.csv.
 
     Returns the final report text (also written to the folder).
@@ -234,7 +244,7 @@ def finish_report(folder: Path, prev: Previous, sources: list[Source],
     path = folder / REPORT_NAME
     body = path.read_text(encoding='utf-8')
     line = run_line(sources, len(wsis), skipped, verified, body, now)
-    nodes = read_yaml_nodes(folder / 'wigos_nodes_wsi.yml')
+    nodes = read_yaml_nodes(folder / yaml_name)
 
     head, sep, rest = body.partition('\n## ')
     intro = ('Report of the latest run only. Earlier reports: git history of '

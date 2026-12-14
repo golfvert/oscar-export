@@ -14,7 +14,7 @@ import zipfile
 from lxml import etree
 
 from oscar_export.harvest import HarvestClient, HarvestStats
-from oscar_export.wigos import territory_code
+from oscar_export.wigos import secondary_wsis, territory_code
 
 LOGGER = logging.getLogger(__name__)
 
@@ -32,6 +32,7 @@ class ArchiveResult:
     finished: datetime | None = None
     endpoint: str = ''
     env: str = ''
+    secondaries: dict[str, list[str]] = field(default_factory=dict)  # WSI -> others
 
 
 def safe_name(identifier: str) -> str:
@@ -63,6 +64,7 @@ def build_archive(client: HarvestClient, output_dir: Path,
     stats = HarvestStats()
     index: dict[str, str] = {}  # identifier -> datestamp
     territories: dict[str, str | None] = {}
+    secondaries: dict[str, list[str]] = {}
 
     try:
         with zipfile.ZipFile(part, 'w', compression=zipfile.ZIP_DEFLATED,
@@ -75,6 +77,8 @@ def build_archive(client: HarvestClient, output_dir: Path,
                     continue
                 index[rec.identifier] = rec.datestamp
                 territories[rec.identifier] = territory_code(rec.element)
+                if sec := secondary_wsis(rec.element):
+                    secondaries[rec.identifier] = sec
                 zf.writestr(f'{safe_name(rec.identifier)}.xml',
                             etree.tostring(rec.element, xml_declaration=True,
                                            encoding='UTF-8'))
@@ -104,4 +108,5 @@ def build_archive(client: HarvestClient, output_dir: Path,
     LOGGER.info(f'Wrote {final} ({size:,} bytes, {stats.records} records)')
     finished = datetime.now(timezone.utc).replace(microsecond=0)
     return ArchiveResult(final, size, file_sha512_b64(final), created, stats,
-                         territories, finished, client.harvest_url, client.env)
+                         territories, finished, client.harvest_url, client.env,
+                         secondaries)

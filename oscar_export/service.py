@@ -47,9 +47,9 @@ def run_once(cfg: Settings) -> bool:
     if cfg.mapping_dir:
         try:
             wigos = build_wigos(result.territories, cfg.mapping_dir, message,
-                                [oscar_source(result)])
+                                [oscar_source(result)], result.secondaries)
         except Exception:
-            LOGGER.exception('WSI/territory CSV or WIGOS YAML failed')
+            LOGGER.exception('WSI station files or WIGOS YAML failed')
             return False
         for target in targets(cfg):  # each one independent of the others
             try:

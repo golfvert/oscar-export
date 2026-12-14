@@ -69,26 +69,83 @@ each other, as the ozone observations moved from one to the other.
 
 ## Same local ID form under a country code
 
-50 primary WSIs have the form `0-NNN-N-XXX`: a 3-digit country code, a 1-digit
-issue number and a 3-letter local ID. 45 use capitals, 5 lower case.
+Form `0-<country code>-<issue number>-<3 letters>`: a country code of 1 to 3
+digits, any issue number, a local ID of exactly 3 letters in any case
+(regex `^0-\d{1,3}-\d+-[A-Za-z]{3}$`). For each station: its operating
+organisation, and whether OSCAR lists a GAW programme (`GAW…`) for one of its
+observations.
 
-| Country code | Count | WSIs |
-|---|---|---|
-| 840 | 24 | `0-840-0-` ACG, AFO, BGI, BNE, CAO, CAR, CMA, CRV, DND, FWI, GAP, HIL, LEW, MSH, MVY, NHA, OIL, PSM, SCA, SCT, STR, TGC, TMD, WGC |
-| 300 | 6 | `0-300-0-AKY`; `0-300-1-` ios, kea, kos, rio, ska (lower case) |
-| 250 | 2 | `0-250-0-OPE`, `0-250-0-SAC` |
-| 276 | 2 | `0-276-0-HEL`, `0-276-1-TOB` |
-| 372 | 2 | `0-372-0-CRP`, `0-372-0-VTI` |
-| 380 | 2 | `0-380-0-MDN`, `0-380-0-MRG` |
-| 554 | 2 | `0-554-0-MGK`, `0-554-0-SOO` |
-| 196, 246, 360, 388, 410, 417, 528, 586, 616, 756 | 1 each | `0-196-0-LIM`, `0-246-0-PUI`, `0-360-3-LLD`, `0-388-1-AWS`, `0-410-0-ULD`, `0-417-0-CPA`, `0-528-0-LUT`, `0-586-0-GLT`, `0-616-0-KAS`, `0-756-0-BIA` |
+**243 stations** have a primary WSI of this form. No secondary WSI has it.
 
-No secondary WSI has this form. `0-410-0-ULD` (Ulleungdo, KOR) has the
-secondary WSI `0-410-47-115`.
+| Prefix | Territory | Stations | GAW programme listed | Organisation | Examples |
+|---|---|---|---|---|---|
+| `0-124-21001-` | CAN | 126 | 0 | Ministry of Natural Resources (Ontario) | ABL Abitibi Lake, ANA Anaconda, APK Algonquin Park |
+| `0-124-10001-` | CAN | 25 | 0 | Natural Resources Canada (magnetic observatories) | ALE Alert, BLC Baker Lake, BRD Brandon |
+| `0-840-0-` | USA | 24 | 0 (NOAAGML) | NOAA Global Monitoring Laboratory | ACG, AFO, BGI, BNE, CAO, CAR, CMA, CRV, DND, FWI, GAP, HIL, LEW, MSH, MVY, NHA, OIL, PSM, SCA, SCT, STR, TGC, TMD, WGC |
+| `0-124-15006-` | CAN | 19 | 0 | British Columbia Hydro and Power Authority | ALU Alouette Lake Forebay, ASH Elsie Lake Forebay, BCK Bear Creek Reservoir |
+| `0-124-27501-` | CAN | 19 | 19 (GAWnonAffiliated) | Government of Yukon Wildland Fire | ANT Antimony Creek, BAR Barlow, BCT Beaver Creek Town |
+| `0-300-1-` | GRC | 5 | 0 | National Observatory of Athens | ios, kea, kos, rio, ska (lower case) |
+| `0-<country code>-0-` | 16 territories | 19 | 14 | GAW research institutes and weather services | see below |
+| other issue numbers | 6 territories | 6 | 3 | | see below |
+
+Issue number 0, besides USA (19 stations):
+
+| WSI | Station | Territory | Programmes |
+|---|---|---|---|
+| `0-70-0-Rat` | RAT | BIH | GOSGeneral |
+| `0-196-0-LIM` | Cyprus Atmospheric Research Observatory | CYP | AERONET, EARLINET |
+| `0-246-0-PUI` | Puijo | FIN | GAWnonAffiliated, ICOS |
+| `0-250-0-OPE` | Observatoire Pérenne de l'Environnement | FRA | GAWregional, ICOS |
+| `0-250-0-SAC` | Saclay | FRA | ICOS |
+| `0-276-0-HEL` | Helgoland | DEU | GAWregional, ICOS |
+| `0-300-0-AKY` | PANGEA-ReACT | GRC | AERONET, EARLINET, GALION, GAWregional |
+| `0-372-0-CRP` | Carnsore Point | IRL | ICOS |
+| `0-372-0-VTI` | Valentia Island | IRL | GAWregional, ICOS |
+| `0-380-0-MDN` | Madonie - Piano Battaglia | ITA | GAWregional |
+| `0-380-0-MRG` | Col Margherita | ITA | GAWregional |
+| `0-410-0-ULD` | Ulleungdo (secondary `0-410-47-115`) | KOR | GAWregional |
+| `0-417-0-CPA` | Cholpon-Ata | KGZ | GAWregional |
+| `0-528-0-LUT` | Lutjewad | NLD | GAWregional, ICOS |
+| `0-554-0-MGK` | Maunga Kākaramea | NZL | GAWregional |
+| `0-554-0-SOO` | Southern Ocean Ship of Opportunity | NZL | GAWregional |
+| `0-586-0-GLT` | Gilgit | PAK | GAWregional |
+| `0-616-0-KAS` | Kasprowy Wierch | POL | GAWregional |
+| `0-756-0-BIA` | BIASCA | CHE | GBON, GOSGeneral, ceilometers |
+
+Other issue numbers, besides Canada and Greece:
+
+| WSI | Station | Territory | Programmes |
+|---|---|---|---|
+| `0-203-10-LNG` | Lanzhot grassland | CZE | nonAffiliated |
+| `0-276-1-TOB` | Taunus Observatory | DEU | GAWregional |
+| `0-360-3-LLD` | Lore Lindu Bariri GAW | IDN | GAWregional |
+| `0-388-1-AWS` | Bull Head | JAM | nonAffiliated |
+| `0-578-20008-TRL` | Trollhaugen | NOR | GAWglobal |
+| `0-642-2010-CLJ` | CLUJ_UBB | ROU | AERONET, EARLINET |
+
+Findings:
+
+- **Issue number 0** (43 stations, including USA): mostly GAW stations: GAW
+  research institutes, NOAA Global Monitoring Laboratory, a GAW programme for
+  most non-US ones.
+- **Other issue numbers** (200 stations): mostly not GAW. 189 are Canadian
+  provincial or utility networks (Ontario, British Columbia Hydro, magnetic
+  observatories, Yukon fire weather) and 5 are NOA weather stations in
+  Greece, whose local IDs happen to be 3 letters long: an abbreviation
+  (`ABL`) or a short place name (`kos`, `ios`). The 19 Yukon fire weather
+  stations list "GAWnonAffiliated", a GAW programme value that does not make
+  them GAW stations.
+- A few stations with another issue number are GAW stations: `0-276-1-TOB`,
+  `0-360-3-LLD`, `0-578-20008-TRL` (20008 as issue number of Norway).
+- A rule on `0-<country code>-<any issue>-<3 letters>` would therefore move
+  about 200 non-GAW stations to GAW; the rule on issue number 0 moves few
+  stations wrongly. Either way, exceptions are needed.
 
 ## Method
 
 - File names of the zip, without `.xml`, give the primary WSIs.
 - Secondary WSIs: the comma-separated list in the first `gml:identifier` of
   `wmdr:ObservingFacility`, without its first element.
-- Patterns: `^0-20008-`, `^0-20008-0-[A-Z]{3}$`, `^0-[0-9]{3}-[0-9]-[A-Za-z]{3}$`.
+- Patterns: `^0-20008-`, `^0-20008-0-[A-Z]{3}$`, `^0-\d{1,3}-\d+-[A-Za-z]{3}$`; programmes: the
+  `ProgramAffiliation` values of the record; organisation: the
+  `gmd:organisationName` values, without the one present in every record.

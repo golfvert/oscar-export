@@ -78,7 +78,7 @@ def main(argv=None) -> int:
     if complete and not args.no_mapping:
         wigos = build_wigos(result.territories,
                             args.mapping_dir or args.output_dir / 'wsi_mapping', message,
-                            [oscar_source(result)])
+                            [oscar_source(result)], result.secondaries)
         wanted = {'GitHub': args.push_github, 'Codeberg': args.push_codeberg}
         found = {t.label: t for t in targets(cfg)}
         for label in [k for k, v in wanted.items() if v]:

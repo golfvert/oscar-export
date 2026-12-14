@@ -19,7 +19,7 @@ def _setup(monkeypatch, tmp_path, **env):
     monkeypatch.setattr(service, 'build_archive', lambda *a, **k: result)
     calls = []
     monkeypatch.setattr(service, 'build_wigos',
-                        lambda t, d, wnm, sources: calls.append(('wigos', wnm['links'][0]['href'])) or 'w')
+                        lambda t, d, wnm, sources, secondaries: calls.append(('wigos', wnm['links'][0]['href'])) or 'w')
     monkeypatch.setattr(service, 'push_mapping', lambda w, t, h: calls.append(t.label.lower()))
     return calls
 

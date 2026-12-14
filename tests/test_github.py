@@ -49,13 +49,28 @@ def test_obsolete_file_is_deleted(tmp_path):
     assert ('POST', 'git/trees') in gh.calls
 
 
-def test_obsolete_paths_move_wigos_to_wsi_mapping():
+def test_obsolete_paths_after_reference_and_results():
     from oscar_export.github import obsolete_paths
-    old = obsolete_paths('wsi_mapping')
+    current = ('reference/wigos_config.json', 'results/wsi_territory.csv',
+               'results/runs.csv')
+    old = obsolete_paths('wsi_mapping', current)
+    # earlier wigos/ folder and files at the root of wsi_mapping/ go
     assert 'wigos/wsi_territory.csv' in old and 'wigos/WIGOS_data_issues.md' in old
-    assert not any(p.startswith('wsi_mapping/') and not p.endswith('issues.md')
+    assert 'wsi_mapping/wsi_territory.csv' in old
+    assert 'wsi_mapping/wigos_config.json' in old
+    assert 'wsi_mapping/WIGOS_data_issues.md' in old
+    # what is published now stays
+    assert not any(p.startswith(('wsi_mapping/reference/', 'wsi_mapping/results/'))
                    for p in old)
-    assert 'wigos/wsi_territory.csv' not in obsolete_paths('wigos')
+
+
+def test_push_files_in_subfolders(tmp_path):
+    (tmp_path / 'results').mkdir()
+    (tmp_path / 'results' / 'a.csv').write_bytes(b'new\n')
+    gh = FakeGitHub({'m/a.csv': 'x'})
+    assert gh.push(tmp_path, ('results/a.csv',), 'main', 'm', 'msg',
+                   remove=('m/a.csv',))
+    assert ('POST', 'git/blobs') in gh.calls
 
 
 
