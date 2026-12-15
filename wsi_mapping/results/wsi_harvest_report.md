@@ -1,8 +1,8 @@
 # WSI harvest report
 
-Run 2026-12-14 18:38:20 UTC.
+Run 2026-12-15 01:09:30 UTC.
 
-> Inputs: `wsi_territory.csv` (modified 2026-12-14 18:38 UTC), `wsi_issuer.csv`, `Countries_WIGOS_Nodes.csv` (modified 2026-12-14 18:38 UTC), `Issuer_Name_Mapping.csv`, `WSI_Node_Overrides.csv` (3 lines), `iso_codes.json` (downloaded 2026-12-13). Output: `wigos_nodes_wsi.yml`. Setting: MAX_ISSUES=20.
+> Inputs: `wsi_territory.csv` (modified 2026-12-15 01:09 UTC), `wsi_issuer.csv`, `Countries_WIGOS_Nodes.csv` (modified 2026-12-14 18:38 UTC), `Issuer_Name_Mapping.csv`, `WSI_Node_Overrides.csv` (3 lines), `iso_codes.json` (downloaded 2026-12-13). Output: `wigos_nodes_wsi.yml`. Setting: MAX_ISSUES=20.
 
 Report of the latest run only. Earlier reports: git history of this file. One line per run: `runs.csv`.
 
@@ -10,133 +10,23 @@ Report of the latest run only. Earlier reports: git history of this file. One li
 
 | Source | Protocol | Endpoint | Format | Harvest (UTC) | Records | Deleted | Complete | Output |
 |---|---|---|---|---|---|---|---|---|
-| OSCAR/Surface (WMO) (prod)<br>`oscar-surface` | OAI-PMH 2.0, ListRecords | `https://oscar.wmo.int/oai/provider` | WMDR 2017 (metadataPrefix=wmdr) | 2026-12-14 18:28 → 2026-12-14 18:38 | 62,468 | 322 | yes (62,790 / 62,790) | `oscar-surface-wmdr-20261214T182813Z.zip` |
+| OSCAR/Surface (WMO) (prod)<br>`oscar-surface` | OAI-PMH 2.0, ListRecords | `https://oscar.wmo.int/oai/provider` | WMDR 2017 (metadataPrefix=wmdr) | 2026-12-15 01:00 → 2026-12-15 01:09 | 62,468 | 322 | yes (62,790 / 62,790) | `oscar-surface-wmdr-20261215T010000Z.zip` |
 
 ## Changes since the previous run
 
-Previous run: 2026-12-14 13:39 UTC (`oscar-surface-wmdr-20261214T132919Z.zip`).
+Previous run: 2026-12-14 18:38 UTC (`oscar-surface-wmdr-20261214T182813Z.zip`).
 
 | Item | Previous | This run | Change |
 |---|---|---|---|
 | WSIs kept | 28624 | 28624 |  |
 | WSIs left out | 33844 | 33844 |  |
-| Territories | 220 | 219 | -1 |
-| Nodes in the YAML | 203 | 204 | +1 |
+| Territories | 219 | 219 |  |
+| Nodes in the YAML | 204 | 204 |  |
 | Territories without node | 16 | 16 |  |
 | Invalid WSIs | 0 | 0 |  |
 | WSIs matched by another node | 0 | 0 |  |
 
-### Territory or issuer changed (1096)
-
-- `0-196-0-LIM`: CYP → gaw
-- `0-20000-0-11343`: AUT → gaw
-- `0-20008-0-AAR`: VNM → gaw
-- `0-20008-0-ABA`: GEO → gaw
-- `0-20008-0-ABB`: FRA → gaw
-- `0-20008-0-ABD`: GBR → gaw
-- `0-20008-0-ABH`: BRA → gaw
-- `0-20008-0-ABP`: BRA → gaw
-- `0-20008-0-ABQ`: USA → gaw
-- `0-20008-0-ABT`: CAN → gaw
-- `0-20008-0-ACA`: USA → gaw
-- `0-20008-0-ADB`: ARE → gaw
-- `0-20008-0-ADR`: IRL → gaw
-- `0-20008-0-AHK`: RUS → gaw
-- `0-20008-0-AHM`: IND → gaw
-- `0-20008-0-AHS`: DNK → gaw
-- `0-20008-0-AHT`: FIN → gaw
-- `0-20008-0-AKN`: DEU → gaw
-- `0-20008-0-ALC`: CRI → gaw
-- `0-20008-0-ALD`: GBR → gaw
-- `0-20008-0-ALG`: CAN → gaw
-- `0-20008-0-ALH`: IND → gaw
-- `0-20008-0-ALK`: LVA → gaw
-- `0-20008-0-ALT`: CAN → gaw
-- `0-20008-0-AMF`: ZAF → gaw
-- `0-20008-0-AMS`: FRA → gaw
-- `0-20008-0-AMT`: USA → gaw
-- `0-20008-0-AMY`: KOR → gaw
-- `0-20008-0-ANA`: USA → gaw
-- `0-20008-0-ANG`: PRT → gaw
-- `0-20008-0-ANH`: DNK → gaw
-- `0-20008-0-ANM`: ROU → gaw
-- `0-20008-0-ANW`: USA → gaw
-- `0-20008-0-APL`: AUS → gaw
-- `0-20008-0-APP`: USA → gaw
-- `0-20008-0-APT`: SWE → gaw
-- `0-20008-0-ARA`: AUS → gaw
-- `0-20008-0-ARE`: USA → gaw
-- `0-20008-0-ARG`: MDA → gaw
-- `0-20008-0-ARI`: GBR → gaw
-- `0-20008-0-ARK`: PAN → gaw
-- `0-20008-0-ARN`: ESP → gaw
-- `0-20008-0-ARO`: CHE → gaw
-- `0-20008-0-ARR`: NOR → gaw
-- `0-20008-0-ART`: URY → gaw
-- `0-20008-0-ARU`: SWE → gaw
-- `0-20008-0-ASC`: SHN → gaw
-- `0-20008-0-ASF`: ARE → gaw
-- `0-20008-0-ASG`: TKM → gaw
-- `0-20008-0-ASH`: GBR → gaw
-- … 1046 more
-
-### Nodes added (1)
-
-- `int-wmo-gaw-wigos`
-
-### Nodes with changed patterns (112)
-
-- `ae-ncm-wigos`
-- `ag-antiguamet-wigos`
-- `ar-smn-wigos`
-- `at-geosphere-wigos`
-- `au-bom-wigos`
-- `ba-fhmzbih-wigos`
-- `bb-barbadosmetservices-wigos`
-- `be-rmib-wigos`
-- `bg-nimh-wigos`
-- `bj-meteobenin-wigos`
-- `bm-weather-wigos`
-- `bo-senamhi-wigos`
-- `br-inmet-wigos`
-- `bw-weather-wigos`
-- `by-belgidromet-wigos`
-- `ca-eccc-msc-wigos`
-- `cd-mettelsat-wigos`
-- `cg-met-wigos`
-- `ch-meteoswiss-wigos`
-- `ci-sodexam-wigos`
-- `cl-meteochile-wigos`
-- `cm-meteocameroon-wigos`
-- `cn-cma-wigos`
-- `co-ideam-wigos`
-- `cr-imn-wigos`
-- `cu-insmet-wigos`
-- `cv-inmg-wigos`
-- `cy-dom-wigos`
-- `cz-chmi-wigos`
-- `de-dwd-wigos`
-- `dk-dmi-wigos`
-- `dz-meteoalgerie-wigos`
-- `ec-inamhi-wigos`
-- `ee-ilmateenistus-wigos`
-- `eg-ema-wigos`
-- `es-aemet-wigos`
-- `fi-fmi-wigos`
-- `fj-met-wigos`
-- `fr-meteofrance-wigos`
-- `ge-nea-wigos`
-- `gr-hnms-wigos`
-- `hk-hko-wigos`
-- `hr-meteo-wigos`
-- `hu-met-wigos`
-- `id-bmkg-wigos`
-- `ie-meteireann-wigos`
-- `il-ims-wigos`
-- `in-imd-wigos`
-- `iq-meteoseism-wigos`
-- `ir-irimo-wigos`
-- … 62 more
+No WSI, territory, issuer or node change.
 
 ## Summary
 
