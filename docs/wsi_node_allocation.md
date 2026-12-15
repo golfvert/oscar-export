@@ -222,6 +222,29 @@ territory nodes. Secondary WSIs of territory stations are listed in
 `results/wsi_territory.csv` for information, but are not in
 `wigos_nodes_wsi.yml`.
 
+### WSIs of issuer 20000
+
+A territory node accepts a WSI of issuer 20000 (`0-20000-<issue number>-<local id>`)
+**only if it is the primary WSI of an existing station of that territory**. There is no
+catch-all and no range for issuer 20000: the patterns are the exact list of
+the stations in the harvest.
+
+```yaml
+ae-ncm-wigos:
+  territory: 'are'
+  wsi-patterns:
+    accept:
+      - '^0-20000-0-41(?:1(?:84|9[46])|2(?:00|18|26))$'
+```
+
+This pattern accepts exactly `0-20000-0-41184`, `41194`, `41196`, `41200`,
+`41218` and `41226`, the six stations of the United Arab Emirates. The patterns
+are written compactly, but they never accept more than the list:
+`1[0-9]` is written only when all ten stations exist.
+
+- A WSI of issuer 20000 that is not in the harvest is accepted by no node, even
+  if it falls in the block of numbers of a territory.
+
 ## Accept and reject
 
 Each node has:
