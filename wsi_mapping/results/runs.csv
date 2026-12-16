@@ -1,5 +1,5 @@
 run_utc,sources,outputs,records,deleted,complete,wsis_kept,wsis_left_out,territories,nodes,territories_without_node,invalid_wsis,wsis_not_matched_own_node,wsis_matched_other_node,verification
-2026-12-14 13:39,oscar-surface,oscar-surface-wmdr-20261214T132919Z.zip,62468,322,yes,28624,33844,220,203,16,0,0,0,passed
-2026-12-14 18:38,oscar-surface,oscar-surface-wmdr-20261214T182813Z.zip,62468,322,yes,28624,33844,219,204,16,0,0,0,passed
-2026-12-15 01:09,oscar-surface,oscar-surface-wmdr-20261215T010000Z.zip,62468,322,yes,28624,33844,219,204,16,0,0,0,passed
-2026-12-16 01:10,oscar-surface,oscar-surface-wmdr-20261216T010000Z.zip,62497,322,yes,28628,33869,219,204,16,0,0,0,passed
+2026-12-14 08:33,oscar-surface,oscar-surface-wmdr-20261214T082301Z.zip,62466,322,yes,28622,33844,220,203,16,0,0,0,passed
+2026-12-14 09:10,oscar-surface,oscar-surface-wmdr-20261214T085816Z.zip,62466,322,yes,28622,33844,220,203,16,0,0,0,passed
+2026-12-15 11:03,oscar-surface,oscar-surface-wmdr-20261215T105347Z.zip,62468,322,yes,28624,33844,219,204,16,0,0,0,passed
+2026-12-16 14:52,oscar-surface,oscar-surface-wmdr-20261216T144247Z.zip,62512,322,yes,28643,33869,219,204,16,0,0,0,passed
