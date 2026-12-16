@@ -1,8 +1,8 @@
 # WSI harvest report
 
-Run 2026-12-15 11:03:32 UTC.
+Run 2026-12-16 01:10:11 UTC.
 
-> Inputs: `wsi_territory.csv` (modified 2026-12-15 11:03 UTC), `wsi_issuer.csv`, `Countries_WIGOS_Nodes.csv` (modified 2026-12-14 18:21 UTC), `Issuer_Name_Mapping.csv`, `WSI_Node_Overrides.csv` (3 lines), `iso_codes.json` (downloaded 2026-12-13). Output: `wigos_nodes_wsi.yml`. Setting: MAX_ISSUES=20.
+> Inputs: `wsi_territory.csv` (modified 2026-12-16 01:10 UTC), `wsi_issuer.csv`, `Countries_WIGOS_Nodes.csv` (modified 2026-12-14 18:38 UTC), `Issuer_Name_Mapping.csv`, `WSI_Node_Overrides.csv` (3 lines), `iso_codes.json` (downloaded 2026-12-13). Output: `wigos_nodes_wsi.yml`. Setting: MAX_ISSUES=20.
 
 Report of the latest run only. Earlier reports: git history of this file. One line per run: `runs.csv`.
 
@@ -10,85 +10,34 @@ Report of the latest run only. Earlier reports: git history of this file. One li
 
 | Source | Protocol | Endpoint | Format | Harvest (UTC) | Records | Deleted | Complete | Output |
 |---|---|---|---|---|---|---|---|---|
-| OSCAR/Surface (WMO) (prod)<br>`oscar-surface` | OAI-PMH 2.0, ListRecords | `https://oscar.wmo.int/oai/provider` | WMDR 2017 (metadataPrefix=wmdr) | 2026-12-15 10:53 → 2026-12-15 11:03 | 62,468 | 322 | yes (62,790 / 62,790) | `oscar-surface-wmdr-20261215T105347Z.zip` |
+| OSCAR/Surface (WMO) (prod)<br>`oscar-surface` | OAI-PMH 2.0, ListRecords | `https://oscar.wmo.int/oai/provider` | WMDR 2017 (metadataPrefix=wmdr) | 2026-12-16 01:00 → 2026-12-16 01:10 | 62,497 | 322 | yes (62,819 / 62,819) | `oscar-surface-wmdr-20261216T010000Z.zip` |
 
 ## Changes since the previous run
 
-Previous run: 2026-12-14 09:10 UTC (`oscar-surface-wmdr-20261214T085816Z.zip`).
+Previous run: 2026-12-15 01:09 UTC (`oscar-surface-wmdr-20261215T010000Z.zip`).
 
 | Item | Previous | This run | Change |
 |---|---|---|---|
-| WSIs kept | 28622 | 28624 | +2 |
-| WSIs left out | 33844 | 33844 |  |
-| Territories | 220 | 219 | -1 |
-| Nodes in the YAML | 203 | 204 | +1 |
+| WSIs kept | 28624 | 28628 | +4 |
+| WSIs left out | 33844 | 33869 | +25 |
+| Territories | 219 | 219 |  |
+| Nodes in the YAML | 204 | 204 |  |
 | Territories without node | 16 | 16 |  |
 | Invalid WSIs | 0 | 0 |  |
 | WSIs matched by another node | 0 | 0 |  |
 
-### Nodes added (1)
+### WSIs added (4)
 
-- `int-wmo-gaw-wigos`
-
-### Nodes with changed patterns (112)
-
-- `ae-ncm-wigos`
-- `ag-antiguamet-wigos`
-- `ar-smn-wigos`
-- `at-geosphere-wigos`
-- `au-bom-wigos`
-- `ba-fhmzbih-wigos`
-- `bb-barbadosmetservices-wigos`
-- `be-rmib-wigos`
-- `bg-nimh-wigos`
-- `bj-meteobenin-wigos`
-- `bm-weather-wigos`
-- `bo-senamhi-wigos`
-- `br-inmet-wigos`
-- `bw-weather-wigos`
-- `by-belgidromet-wigos`
-- `ca-eccc-msc-wigos`
-- `cd-mettelsat-wigos`
-- `cg-met-wigos`
-- `ch-meteoswiss-wigos`
-- `ci-sodexam-wigos`
-- `cl-meteochile-wigos`
-- `cm-meteocameroon-wigos`
-- `cn-cma-wigos`
-- `co-ideam-wigos`
-- `cr-imn-wigos`
-- `cu-insmet-wigos`
-- `cv-inmg-wigos`
-- `cy-dom-wigos`
-- `cz-chmi-wigos`
-- `de-dwd-wigos`
-- `dk-dmi-wigos`
-- `dz-meteoalgerie-wigos`
-- `ec-inamhi-wigos`
-- `ee-ilmateenistus-wigos`
-- `eg-ema-wigos`
-- `es-aemet-wigos`
-- `fi-fmi-wigos`
-- `fj-met-wigos`
-- `fr-meteofrance-wigos`
-- `ge-nea-wigos`
-- `gr-hnms-wigos`
-- `hk-hko-wigos`
-- `hr-meteo-wigos`
-- `hu-met-wigos`
-- `id-bmkg-wigos`
-- `ie-meteireann-wigos`
-- `il-ims-wigos`
-- `in-imd-wigos`
-- `iq-meteoseism-wigos`
-- `ir-irimo-wigos`
-- … 62 more
+- `0-703-1-44057` (SVK)
+- `0-728-0-062957` (SSD)
+- `0-728-0-62956` (SSD)
+- `0-894-2-LSLU004` (ZMB)
 
 ## Summary
 
 | Item | Value |
 |---|---|
-| Valid WSIs in export | 27528 |
+| Valid WSIs in export | 27532 |
 | Invalid WSIs | 0 |
 | Territories in export | 219 |
 | Nodes written to YAML | 204 |
@@ -589,7 +538,7 @@ Each issue number gets its own regex (`^0-NNN-<issue>-.*$`). Above 20 issue numb
 | TUR | `tr-mgm-wigos` | 792 | 156 | 0, 20000 | 2 | 2 separate |
 | UGA | `ug-unma-wigos` | 800 | 24 | 0, 500 | 2 | 2 separate |
 | ZAF | `za-weathersa-wigos` | 710 | 1615 | 0–1 | 2 | 2 separate |
-| ZMB | `zm-zmd-wigos` | 894 | 116 | 1–2 | 2 | 2 separate |
+| ZMB | `zm-zmd-wigos` | 894 | 117 | 1–2 | 2 | 2 separate |
 
 ### Same local ID repeated under many issue numbers
 
