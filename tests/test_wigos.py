@@ -1,12 +1,16 @@
 from pathlib import Path
+import re
 import shutil
 
 from lxml import etree
 import pytest
 
 from oscar_export.harvest import parse_page
-from oscar_export.wigos import (build_wigos, issuer_of, keep, secondary_wsis,
-                                station_csv, territory_code)
+import json
+
+from oscar_export.wigos import (build_wigos, check_scripps, issuer_of, keep,
+                                scripps_list, secondary_wsis, station_csv,
+                                territory_code)
 
 FIXTURE = Path(__file__).parent / 'data' / 'mixed_page.xml'
 
@@ -38,8 +42,7 @@ def test_every_harvested_record_has_a_territory():
 
 def test_keep():
     assert keep('0-20000-0-40904', 'AFG')
-    assert not keep('0-22000-0-ABC', 'USA')
-    assert not keep('0-22001-0-ABC', 'USA')
+    assert keep('0-22000-0-ABC', 'USA')    # 2200x: kept, goes to an issuer
     assert not keep('NaN-NaN-NaN-undefined', 'ZAF')
     assert not keep('0-20000-0-1', 'inapplicable')
     assert not keep('0-20000-0-1', None)
@@ -70,6 +73,44 @@ def test_issuer_primary_or_secondary():
     assert issuer_of('0-1-1-1', ['0-250-0-OPE']) == 'gaw'  # as secondary
     assert issuer_of('0-300-1-kos', []) is None            # issue number 1
     assert issuer_of('0-840-0-ABCD', []) is None           # 4 letters
+
+
+def test_issuer_scripps_list_then_oceanops():
+    lists = {'scripps': {'0-22000-0-1', '0-22000-1-2'}}
+    assert issuer_of('0-22000-0-1', [], lists) == 'scripps'
+    assert issuer_of('0-22000-0-3', [], lists) == 'oceanops'
+    assert issuer_of('0-22009-7-X', [], lists) == 'oceanops'
+    assert issuer_of('0-22010-0-1', [], lists) is None
+    assert issuer_of('0-840-1-1', ['0-22000-1-2'], lists) == 'scripps'
+    assert issuer_of('0-22000-0-1', []) == 'oceanops'     # no list given
+
+
+SCRIPPS = {'centreId': 'us-ucsd-scripps-ldl', 'updatedAt': '2026-12-17T00:00:00Z',
+           'count': 2, 'wigosIds': ['0-22000-0-1', '0-22000-1-2']}
+
+
+def test_check_scripps():
+    assert check_scripps(SCRIPPS) is None
+    assert 'count' in check_scripps(SCRIPPS | {'count': 3})
+    assert 'issuer' in check_scripps(SCRIPPS | {'count': 1, 'wigosIds': ['0-20000-0-1']})
+    assert check_scripps(SCRIPPS | {'wigosIds': [], 'count': 0}) == 'empty list'
+    assert check_scripps([]) is not None
+
+
+def test_scripps_list_saved_and_fallback(tmp_path):
+    path = tmp_path / 'Scripps_WSIs.json'
+    got = scripps_list(path, lambda: SCRIPPS)
+    assert got.wsis == set(SCRIPPS['wigosIds']) and 'API' in got.source
+    saved = path.read_text()
+    scripps_list(path, lambda: SCRIPPS | {'updatedAt': 'later'})
+    assert path.read_text() == saved          # same list: file not rewritten
+    def down():
+        raise OSError('down')
+    got = scripps_list(path, down)
+    assert got.wsis == set(SCRIPPS['wigosIds']) and 'saved copy' in got.source
+    path.write_text(json.dumps(SCRIPPS | {'count': 5}))
+    with pytest.raises(RuntimeError):
+        scripps_list(path, down)
 
 
 def test_station_csv_secondary_columns():
@@ -135,3 +176,34 @@ def test_build_wigos_issuer_reject_and_override(tmp_path):
                    for p in v['accept'])
     assert nodes['tw-cwa-wigos']['accept'] == ['^0-158-.*$']   # node kept
     assert set(p.split('/', 1)[0] for p in result.files) == {'reference', 'results'}
+    assert 'reference/Scripps_WSIs.json' in result.files
+
+
+@pytest.mark.skipif(not shutil.which('node'), reason='needs Node.js')
+def test_build_wigos_scripps_and_oceanops(tmp_path):
+    ids = [f'0-22000-{i % 3}-{1000000 + i}' for i in range(400)]   # long list
+    api = {'centreId': 'us-ucsd-scripps-ldl', 'updatedAt': 'x',
+           'count': len(ids), 'wigosIds': ids}
+    territories = {ids[0]: 'USA', '0-22000-0-77': 'USA', '0-22005-2-A': None,
+                   '0-40-0-1': 'AUT'}
+    wmo = [f'0-20000-0-{10000 + 7 * i}' for i in range(200)]     # long exact list
+    territories |= {w: 'AUT' for w in wmo}
+    folder = tmp_path / 'wsi_mapping'
+    result = build_wigos(territories, folder, fetch=lambda: api)
+    assert result.verified and result.issuer_rows == 3 and result.skipped == 0
+    issuer = (folder / 'results' / 'wsi_issuer.csv').read_text()
+    assert f'{ids[0]},scripps' in issuer and '0-22000-0-77,oceanops' in issuer
+    nodes = _yaml(folder / 'results' / 'wigos_nodes_wsi.yml')
+    scripps, ocean = nodes['us-ucsd-scripps-ldl'], nodes['org-oceanops-wigos']
+    assert scripps['territory'] == ocean['territory'] == 'null'
+    assert ocean['accept'] == ['^0-2200[0-9]-.*$']
+    assert ocean['reject'] == scripps['accept'] and len(scripps['accept']) > 1
+    assert max(len(p) for p in scripps['accept']) <= 256
+    assert not any('.*' in p for p in scripps['accept'])
+    rx = [re.compile(p) for p in scripps['accept']]
+    assert all(any(r.match(w) for r in rx) for w in ids)
+    assert not any(r.match('0-22000-0-77') for r in rx)
+    at = [p for p in nodes['at-geosphere-wigos']['accept'] if p.startswith('^0-20000-')]
+    assert len(at) > 1
+    assert all(any(re.match(p, w) for p in at) for w in wmo)
+    assert max(len(p) for n in nodes.values() for p in n['accept'] + n['reject']) <= 256

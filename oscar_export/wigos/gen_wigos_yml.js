@@ -67,9 +67,10 @@ const re=strs=>emit(build(strs)).s;
 
 // ---------------------------------------------------------------------------------------------
 // Settings
-const MAX_ISSUES=20;            // a country code with more issue numbers than this gets ONE combined regex
+const MAX_ISSUES=20;            // a country code with more issue numbers than this gets combined regexes (cut at MAX_RX)
 const VALID_WSI=/^0-\d+-\d+-[^\s;]+$/;
 const LONG_ISSUERS=new Set(['20000','20001','20002','20008','20010','21000']); // non-country issuers seen in WIGOS
+const MAX_RX=256;              // longest regex built from a list (WSIs, issue numbers); longer ones are cut
 
 // ---------------------------------------------------------------------------------------------
 // Helpers
@@ -78,6 +79,15 @@ const wrap=r=>topAlt(r)?'(?:'+r+')':r;
 const numSort=(a,b)=>(+a-+b)||a.localeCompare(b);
 const uniq=a=>[...new Set(a)];
 const parts=w=>{const p=w.split('-');return{iss:p[1],issue:p[2],local:p.slice(3).join('-')}};
+// A list as regexes <pre><list><suf> of at most MAX_RX characters: the sorted items are cut into consecutive runs,
+// each as long as fits (a single item too long for MAX_RX gets its own regex).
+const cutRx=(pre,suf,items)=>{const rx=l=>pre+wrap(re(l))+suf;
+ const one=rx(items);if(one.length<=MAX_RX)return [one];
+ const ids=uniq(items).sort(),out=[];let a=0;
+ while(a<ids.length){let b=a+1;while(b<ids.length&&rx(ids.slice(a,b+1)).length<=MAX_RX)b++;out.push(rx(ids.slice(a,b)));a=b}
+ return out};
+// Exact WSIs of one issuer (local parts after 0-<issuer>-)
+const exactRx=(iss,locals)=>cutRx('^0-'+iss+'-','$',locals);
 const ranges=list=>{ // "0, 1, 2, 3, 7" -> "0-3, 7" (only for plain numbers without leading zeros)
  const plain=list.filter(x=>/^(0|[1-9]\d*)$/.test(x)).map(Number).sort((a,b)=>a-b),other=list.filter(x=>!/^(0|[1-9]\d*)$/.test(x));
  const out=[];for(let i=0;i<plain.length;){let j=i;while(j+1<plain.length&&plain[j+1]===plain[j]+1)j++;out.push(j>i?plain[i]+'–'+plain[j]:''+plain[i]);i=j+1}
@@ -148,10 +158,10 @@ for(const t of Object.keys(byT).sort()){
   if(others.length)problems.push(`code ${own} (${t}): no own station, used by ${uniq(others.map(o=>o[1])).join(', ')}: no catch-all`);
   else{ownPats.push('^'+pre+'.*$');isoOnly.push({t,own,node:node[1]})}
  }else if(!others.length){
-  // one regex per issue number; above MAX_ISSUES one combined regex
+  // one regex per issue number; above MAX_ISSUES combined regexes
   const issues=uniq(mine.map(w=>parts(w).issue)).sort(numSort);
   if(issues.length<=MAX_ISSUES)for(const i of issues)ownPats.push('^'+pre+escRx(i)+'-.*$');
-  else ownPats.push('^'+pre+wrap(re(issues))+'-.*$');
+  else ownPats.push(...cutRx('^'+pre,'-.*$',issues));
   if(issues.length>1)issueInfo.push({t,own,node:node[1],issues,combined:issues.length>MAX_ISSUES,count:mine.length,pats:ownPats.slice()});
  }else{
   // shared code: one catch-all per issue number + first 2 chars of local id (WMO block), only where no other territory uses it
@@ -184,11 +194,21 @@ const q=s=>"'"+s.replace(/'/g,"''")+"'";
 const readRefCsv=file=>{if(!fs.existsSync(D+file)){console.error(file+' not found');process.exit(1)}
  return strip(fs.readFileSync(D+file,'utf8')).split(/\r?\n/).slice(1).map((l,i)=>({line:i+2,f:csvSplit(l).map(x=>x.trim())})).filter(r=>r.f.some(Boolean))};
 const fail=msg=>{console.error(msg);process.exit(1)};
-// Issuer rules used to build the issuer file (oscar_export/wigos.py ISSUER_RULES), only to explain them in the report:
-// [{issuer, rule (description), regex}]
-const ISSUER_RULES=(process.argv[4]?JSON.parse(process.argv[4]):[]).map(r=>({...r,rx:new RegExp(r.regex)}));
-const ruleOf=st=>{for(const r of ISSUER_RULES)if(r.issuer===st.issuer&&r.rx.test(st.wsi))return {rule:r,where:'primary'};
- for(const w of st.secondary)for(const r of ISSUER_RULES)if(r.issuer===st.issuer&&r.rx.test(w))return {rule:r,where:'secondary',wsi:w};
+// Issuer rules used to build the issuer file (oscar_export/wigos.py ISSUER_RULES):
+// [{issuer, rule (description), regex, list?, list_source?, list_updated?, list_centre_id?, accept?}]
+// regex null: the rule is a list, the file "list" in the reference folder (answer of the OceanOPS API: wigosIds). The
+// issuer's node accepts exactly the WSIs of its list, with no catch-all. "accept": an extra accept pattern of the node.
+const issuerLists={};   // issuer -> {rule, wsis}
+const ISSUER_RULES=(process.argv[4]?JSON.parse(process.argv[4]):[]).map(r=>{
+ if(r.regex!==null){const rx=new RegExp(r.regex);return {...r,test:w=>rx.test(w)}}
+ if(!r.list)return {...r,test:()=>false};
+ if(!fs.existsSync(D+r.list))fail(r.list+' not found');
+ const wsis=uniq(JSON.parse(fs.readFileSync(D+r.list,'utf8')).wigosIds||[]);
+ if(!wsis.length)fail(r.list+': no WSI in "wigosIds"');
+ const set=new Set(wsis);issuerLists[r.issuer]={rule:r,wsis};return {...r,test:w=>set.has(w)}});
+const issuerAccept={};for(const r of ISSUER_RULES)if(r.accept)(issuerAccept[r.issuer]??=[]).push(r.accept);
+const ruleOf=st=>{for(const r of ISSUER_RULES)if(r.issuer===st.issuer&&r.test(st.wsi))return {rule:r,where:'primary'};
+ for(const w of st.secondary)for(const r of ISSUER_RULES)if(r.issuer===st.issuer&&r.test(w))return {rule:r,where:'secondary',wsi:w};
  return null};
 // Issuer -> centre-id (issuer_mapping: issuer,wis2_node_wigos,node_source,alternate)
 const issuerRows=readRefCsv(ISSUER_MAPPING_FILE);
@@ -212,14 +232,20 @@ for(const st of issuerStations){const id=issuerNode.get(st.issuer);
  if(!id){issuerNoNode.push(st);continue}
  const e=issuerOut[id]??={issuer:st.issuer,stations:[],wsi:[]};e.stations.push(st);
  e.wsi.push(...[st.wsi,...st.secondary].filter(w=>VALID_WSI.test(w)))}
-for(const e of Object.values(issuerOut)){
- const wsis=uniq(e.wsi),pats=[];
- // a non-country issuer prefix (0-NNNNN-<issue>-) that no territory station uses gets a catch-all
- for(const pi of uniq(wsis.map(w=>{const x=parts(w);return x.iss+'-'+x.issue})).sort()){const [iss,issue]=pi.split('-');
+// An issuer with a list or an extra accept pattern has a node even with no station in the harvest
+for(const i of uniq([...Object.keys(issuerLists),...Object.keys(issuerAccept)])){const id=issuerNode.get(i);
+ if(id)issuerOut[id]??={issuer:i,stations:[],wsi:[]}}
+const listNoNode=Object.keys(issuerLists).filter(i=>!issuerNode.get(i));
+for(const e of Object.values(issuerOut)){const list=issuerLists[e.issuer];
+ if(list)e.wsi.push(...list.wsis.filter(w=>VALID_WSI.test(w)));
+ const wsis=uniq(e.wsi),pats=[...(issuerAccept[e.issuer]||[])];
+ // without a list, a non-country issuer prefix (0-NNNNN-<issue>-) that no territory station uses gets a catch-all
+ let rxs=pats.map(p=>new RegExp(p));const left=w=>!rxs.some(r=>r.test(w));
+ if(!list)for(const pi of uniq(wsis.filter(left).map(w=>{const x=parts(w);return x.iss+'-'+x.issue})).sort()){const [iss,issue]=pi.split('-');
   if(iss.length>3&&![...territoryWsi].some(w=>w.startsWith('0-'+pi+'-')))pats.push('^0-'+escRx(iss)+'-'+escRx(issue)+'-.*$')}
- const rx=pats.map(p=>new RegExp(p));
- const byIss={};for(const w of wsis.filter(w=>!rx.some(r=>r.test(w)))){const iss=parts(w).iss;(byIss[iss]??=[]).push(w.slice(('0-'+iss+'-').length))}
- for(const iss of Object.keys(byIss).sort(numSort))pats.push('^0-'+iss+'-'+wrap(re(byIss[iss]))+'$');
+ rxs=pats.map(p=>new RegExp(p));
+ const byIss={};for(const w of wsis.filter(left)){const iss=parts(w).iss;(byIss[iss]??=[]).push(w.slice(('0-'+iss+'-').length))}
+ for(const iss of Object.keys(byIss).sort(numSort))pats.push(...exactRx(iss,byIss[iss]));
  e.all=wsis;e.patterns=pats}
 
 // All nodes: centre-id -> {territory (null for an issuer node), accept, reject, own (WSIs it must accept)}
@@ -227,7 +253,7 @@ const all={};
 for(const k of Object.keys(out)){const e=out[k];
  const pats=uniq(e.patterns);
  const byIss={};for(const w of e.wsi){const iss=parts(w).iss;(byIss[iss]??=[]).push(w.slice(('0-'+iss+'-').length))}
- for(const iss of Object.keys(byIss).sort(numSort))pats.push('^0-'+iss+'-'+wrap(re(byIss[iss]))+'$');
+ for(const iss of Object.keys(byIss).sort(numSort))pats.push(...exactRx(iss,byIss[iss]));
  all[k]={kind:'territory',territory:e.iso3.join(' / ').toLowerCase(),accept:pats,own:e.all}}
 for(const [k,e] of Object.entries(issuerOut))all[k]={kind:'issuer',issuer:e.issuer,territory:null,accept:e.patterns,own:e.all};
 // Owner of each known WSI: issuer node first, then territory node
@@ -264,8 +290,8 @@ for(const [k,n] of Object.entries(all)){const exact={};
   if(o){if(!n.reject.includes(o.pat)){n.reject.push(o.pat);n.rejectOwner.push(owner)}continue}
   const iss=parts(w).iss;(exact[iss]??=[]).push([w,owner])}
  for(const iss of Object.keys(exact).sort(numSort)){const ws=exact[iss];
-  n.reject.push('^0-'+iss+'-'+wrap(re(ws.map(([w])=>w.slice(('0-'+iss+'-').length))))+'$');
-  n.rejectOwner.push(uniq(ws.map(x=>x[1])).join(', '))}}
+  for(const r of exactRx(iss,ws.map(([w])=>w.slice(('0-'+iss+'-').length)))){
+   const rr=new RegExp(r);n.reject.push(r);n.rejectOwner.push(uniq(ws.filter(([w])=>rr.test(w)).map(x=>x[1])).join(', '))}}}
 for(const n of Object.values(all))n.rejectRx=n.reject.map(p=>new RegExp(p));
 const accepts=(n,w)=>n.acceptRx.some(r=>r.test(w))&&!n.rejectRx.some(r=>r.test(w));
 
@@ -319,7 +345,7 @@ p('# WSI harvest report');
 p('');
 p('Run '+runStamp+'.');
 p('');
-p(`> Inputs: \`${EXPORT_FILE}\` (modified ${fileDate(R,EXPORT_FILE)}), \`${ISSUER_EXPORT_FILE}\`, \`${NODES_FILE}\` (modified ${fileDate(D,NODES_FILE)}), \`${ISSUER_MAPPING_FILE}\`, \`${OVERRIDES_FILE}\` (${overrides.length} line${overrides.length===1?'':'s'}), \`${ISO_NAME}\` (downloaded ${isoData.generated.slice(0,10)}). Output: \`${YML_FILE}\`. Setting: MAX_ISSUES=${MAX_ISSUES}.`);
+p(`> Inputs: \`${EXPORT_FILE}\` (modified ${fileDate(R,EXPORT_FILE)}), \`${ISSUER_EXPORT_FILE}\`, \`${NODES_FILE}\` (modified ${fileDate(D,NODES_FILE)}), \`${ISSUER_MAPPING_FILE}\`, \`${OVERRIDES_FILE}\` (${overrides.length} line${overrides.length===1?'':'s'}), \`${ISO_NAME}\` (downloaded ${isoData.generated.slice(0,10)}). Output: \`${YML_FILE}\`. Settings: MAX_ISSUES=${MAX_ISSUES}, MAX_RX=${MAX_RX}.`);
 
 h('## Summary');
 table(['Item','Value'],[
@@ -384,9 +410,9 @@ h('### One centre-id for several territories');
 table(['Centre-id','Territories'],sharedIds.map(([k,v])=>[code(k),v.join(', ')]));
 
 h('## 4. Country codes with several issue numbers');
-p(`Each issue number gets its own regex (\`^0-NNN-<issue>-.*$\`). Above ${MAX_ISSUES} issue numbers, one combined regex is used.`);p('');
+p(`Each issue number gets its own regex (\`^0-NNN-<issue>-.*$\`). Above ${MAX_ISSUES} issue numbers, the issue numbers are combined, in regexes of at most ${MAX_RX} characters.`);p('');
 table(['Territory','Node','Code','Stations','Issue numbers','Count','Regex'],issueInfo.sort((a,b)=>b.issues.length-a.issues.length||a.t.localeCompare(b.t)).map(x=>
- [x.t,code(x.node),x.own,x.count,ranges(x.issues),x.issues.length,x.combined?'1 combined (see YAML)':x.pats.length+' separate']));
+ [x.t,code(x.node),x.own,x.count,ranges(x.issues),x.issues.length,x.combined?x.pats.length+' combined (see YAML)':x.pats.length+' separate']));
 h('### Same local ID repeated under many issue numbers');
 p('A WIGOS issue number normally identifies a numbering scheme, not a station. Here the issue number varies while the local ID stays the same.');p('');
 table(['Territory','Code','Local ID','Issue numbers'],repLocal.sort((a,b)=>b.n-a.n).map(x=>[x.t,x.iss,code(x.local),x.n]));
@@ -432,18 +458,28 @@ table(['Check','Result'],[
  ['Country codes guessed from data (name not found in '+ISO_NAME+')',problems.filter(x=>x.includes('guessed')).length]]);
 h('## 10. Issuer nodes');
 p(`Stations with a WSI of a listed issuer, as primary or as secondary WSI, belong to the issuer's node and not to their territory: they are in \`${ISSUER_EXPORT_FILE}\`, not in \`${EXPORT_FILE}\`. All their WSIs, primary and secondary, are in that node. Rules: \`docs/wsi_node_allocation.md\`.`);p('');
-table(['Issuer','Centre-id','Stations','WSIs (primary and secondary)','Patterns'],Object.entries(issuerOut).map(([k,e])=>[e.issuer,code(k),e.stations.length,e.all.length,e.patterns.map(code).join(', ')]));
+const patCell=(i,ps)=>issuerLists[i]?`${ps.length} patterns, see the YAML`:ps.map(code).join(', ');
+table(['Issuer','Centre-id','Stations','WSIs (primary and secondary, and its list)','Patterns'],Object.entries(issuerOut).map(([k,e])=>[e.issuer,code(k),e.stations.length,e.all.length,patCell(e.issuer,e.patterns)]));
+for(const [i,l] of Object.entries(issuerLists)){const r=l.rule,id=issuerNode.get(i),primaries=new Set(issuerStations.map(st=>st.wsi)),inHarvest=l.wsis.filter(w=>primaries.has(w)).length;
+ h(`### List of issuer ${i}`);
+ table(['Item','Value'],[['Rule',r.rule],['File',code(r.list)],['Taken from',r.list_source||''],['Updated (API)',r.list_updated||''],
+  ['WSIs in the list',l.wsis.length],['Of which primary WSIs of harvested stations',inHarvest],
+  ['Centre-id given by the API',r.list_centre_id?code(r.list_centre_id):''],
+  ['Centre-id used (from '+ISSUER_MAPPING_FILE+')',id?code(id):'**none: not in the YAML**']]);
+ if(r.list_centre_id&&id&&r.list_centre_id!==id){p('');p(`**The API gives the centre-id ${code(r.list_centre_id)}, ${ISSUER_MAPPING_FILE} gives ${code(id)}.**`)}}
 {const label=st=>{const m=ruleOf(st);return m?`${m.where}: ${m.rule.rule}`:'(rule not given)'};
  h('### Stations per rule');
  p('The first rule matched, on the primary WSI first, then on the secondary WSIs.');p('');
  const cnt={};for(const st of issuerStations){const k=st.issuer+'|'+label(st);cnt[k]=(cnt[k]||0)+1}
  table(['Issuer','Rule','Stations'],Object.entries(cnt).map(([k,n])=>[...k.split('|'),n]));
- h('### Stations not attached by the first rule on their primary WSI');
- const first=ISSUER_RULES[0];
- table(['Primary WSI','Issuer','Rule','Secondary WSIs'],issuerStations.filter(st=>!(first&&ruleOf(st)?.rule===first&&ruleOf(st).where==='primary'))
+ h('### Stations not attached by the first rule of their issuer on their primary WSI');
+ const firstOf=i=>ISSUER_RULES.find(r=>r.issuer===i);
+ table(['Primary WSI','Issuer','Rule','Secondary WSIs'],issuerStations.filter(st=>{const m=ruleOf(st);return !(m&&m.rule===firstOf(st.issuer)&&m.where==='primary')})
   .map(st=>{const m=ruleOf(st);return [code(st.wsi),st.issuer,m?(m.where==='secondary'?`secondary ${code(m.wsi)}: `:'primary: ')+m.rule.rule:'(rule not given)',st.secondary.map(code).join(', ')]}))}
 if(issuerNoNode.length){h('### Issuers without centre-id');p(`Not in \`${ISSUER_MAPPING_FILE}\`, or with an empty centre-id. Their stations are **not in the YAML**.`);p('');
  table(['Issuer','Stations'],Object.entries(issuerNoNode.reduce((m,st)=>(m[st.issuer]=(m[st.issuer]||0)+1,m),{})))}
+if(listNoNode.length){h('### Issuer lists without centre-id');p(`Not in \`${ISSUER_MAPPING_FILE}\`: the WSIs of these lists are **not in the YAML**.`);p('');
+ table(['Issuer','WSIs in the list'],listNoNode.map(i=>[i,issuerLists[i].wsis.length]))}
 if(issuerInvalid.length){h('### Invalid WSIs in the issuer file');p('Left out of the YAML.');p('');table(['Line','WSI','Issuer'],issuerInvalid.map(x=>[x.line,code(x.w),x.issuer]))}
 
 h('## 11. Overrides');

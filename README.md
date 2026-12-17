@@ -118,8 +118,10 @@ next harvest are not affected.
 - **WNM**: published on MQTT if `MQTT_PUBLISH` is on, printed in the log, and
   written as `results/wnm_latest.json` in `WSI_MAPPING_DIR`. A failed publication is logged
   (3 attempts) and the run goes on.
-- **WIGOS files**: `wsi_territory.csv` and `wsi_issuer.csv` are written from
-  the same records as the zip (WSI, territory, secondary WSIs); then
+- **WIGOS files**: the Scripps list is fetched from the OceanOPS API (the
+  saved copy is used if the API fails); `wsi_territory.csv` and
+  `wsi_issuer.csv` are written from the same records as the zip (WSI,
+  territory, secondary WSIs); then
   `gen_wigos_yml.js` makes the YAML and the body of the report,
   `verify_wigos_yml.js` checks the YAML independently (Node.js, in the image),
   and `report.py` adds the Sources and Changes sections and a line to
@@ -139,7 +141,7 @@ next harvest are not affected.
 | `oscar_export/archive.py` | zip + manifest, territory and secondary WSIs of each record |
 | `oscar_export/wnm.py` | WNM |
 | `oscar_export/publish.py` | MQTT publication |
-| `oscar_export/wigos.py` | folder layout, issuer rule, `wsi_territory.csv` and `wsi_issuer.csv`, runs the two Node.js scripts |
+| `oscar_export/wigos.py` | folder layout, issuer rules, Scripps list from the OceanOPS API, `wsi_territory.csv` and `wsi_issuer.csv`, runs the two Node.js scripts |
 | `oscar_export/report.py` | Sources and Changes sections of the report, `runs.csv` |
 | `oscar_export/github.py` | commit to GitHub; which files, and which old ones to delete |
 | `oscar_export/forgejo.py` | commit to Codeberg (Forgejo / Gitea) |
@@ -186,10 +188,15 @@ The git history of this folder is the history of the runs.
 
 How each station gets its centre-id, and which rules are choices rather than
 data: [`docs/wsi_node_allocation.md`](docs/wsi_node_allocation.md). In short,
-as soon as one WSI of a station, primary or secondary, is of issuer 20008 or
-of the form `0-<country code>-0-<3 letters>`, the station is a **GAW
-station**, allocated to `int-wmo-gaw-wigos`
-([definition](docs/wsi_node_allocation.md#definition-of-a-gaw-station)).
+as soon as one WSI of a station, primary or secondary, matches an issuer rule,
+the station goes to the issuer's node, not to its territory's:
+
+- in the Scripps list (OceanOPS API): `us-ucsd-scripps-ldl`
+  ([rules](docs/wsi_node_allocation.md#scripps-and-oceanops-stations));
+- other WSIs of issuers 22000 to 22009: `org-oceanops-wigos`;
+- issuer 20008 or `0-<country code>-0-<3 letters>`, a **GAW station**:
+  `int-wmo-gaw-wigos`
+  ([definition](docs/wsi_node_allocation.md#definition-of-a-gaw-station)).
 
 ## Files
 
@@ -198,14 +205,15 @@ station**, allocated to `int-wmo-gaw-wigos`
 | **`reference/`** | maintained by people, read by every run |
 | [`Countries_WIGOS_Nodes.csv`](#reference) | centre-id of each territory |
 | [`Territory_Name_Mapping.csv`](#reference) | territory names that differ between sources |
-| [`Issuer_Name_Mapping.csv`](#reference) | centre-id of each issuer (`gaw`) |
+| [`Issuer_Name_Mapping.csv`](#reference) | centre-id of each issuer (`scripps`, `oceanops`, `gaw`) |
+| [`Scripps_WSIs.json`](#reference) | the Scripps stations: last good answer of the OceanOPS API |
 | [`WSI_Node_Overrides.csv`](#reference) | manual allocations, win over everything |
 | [`iso_codes.json`](#reference) | ISO 3166-1 codes |
 | [`wigos_config.json`](#reference) | file names |
 | **`results/`** | rewritten by every run |
 | [`wnm_latest.json`](#wnm_latestjson) | where to download the newest zip |
 | [`wsi_territory.csv`](#wsi_territorycsv-and-wsi_issuercsv) | stations attached to a territory, with their secondary WSIs |
-| [`wsi_issuer.csv`](#wsi_territorycsv-and-wsi_issuercsv) | stations attached to an issuer (GAW), with their secondary WSIs |
+| [`wsi_issuer.csv`](#wsi_territorycsv-and-wsi_issuercsv) | stations attached to an issuer (Scripps, OceanOPS, GAW), with their secondary WSIs |
 | [`wigos_nodes_wsi.yml`](#wigos_nodes_wsiyml) | for each WIGOS node, the regexes of the WSIs it accepts and rejects |
 | [`wsi_harvest_report.md`](#wsi_harvest_reportmd) | report of the latest run: sources, changes, data issues |
 | [`runs.csv`](#runscsv) | one line per run, with the key counts |
@@ -223,10 +231,11 @@ comma is in double quotes.
 |---|---|
 | `Countries_WIGOS_Nodes.csv` | `territory,wis2_node_wigos,node_source,alternate`: the centre-id of each territory (empty: no node) and where it comes from |
 | `Territory_Name_Mapping.csv` | `export_name,node_name`: territory names that differ between the sources. With ISO codes in `wsi_territory.csv`, only still needed for node names not found in `iso_codes.json` (`Curaçao and Sint Maarten`, `Naoero`, `Netherlands (Kingdom of the)`) |
-| `Issuer_Name_Mapping.csv` | `issuer,wis2_node_wigos,node_source,alternate`: the centre-id of each issuer (`gaw,int-wmo-gaw-wigos`). Which WSIs make a station a GAW station (issuer 20008, `0-<country code>-0-<3 letters>`) is set in the code |
+| `Issuer_Name_Mapping.csv` | `issuer,wis2_node_wigos,node_source,alternate`: the centre-id of each issuer (`scripps,us-ucsd-scripps-ldl`, `oceanops,org-oceanops-wigos`, `gaw,int-wmo-gaw-wigos`). Which WSIs belong to an issuer is set in the code |
+| `Scripps_WSIs.json` | not edited by hand: the answer of the OceanOPS API `https://www.ocean-ops.org/api/data/wigos/scripps/wigos-ids` (`centreId`, `updatedAt`, `count`, `wigosIds`), fetched at every run and saved when the list changes; used as it is when the API fails |
 | `WSI_Node_Overrides.csv` | `wsi_pattern,wis2_node_wigos,reason,source,date`: forces a WSI or a pattern of WSIs to a centre-id; see [the rules](docs/wsi_node_allocation.md#overrides) |
 | `iso_codes.json` | ISO 3166-1 list (numeric, alpha-2, alpha-3, names), made by `gen_iso_codes.js` |
-| `wigos_config.json` | file names: `export`, `issuer_export`, `nodes`, `name_mapping`, `issuer_mapping`, `overrides`, `iso_codes`, `result`, `report`, `verify` |
+| `wigos_config.json` | file names: `export`, `issuer_export`, `nodes`, `name_mapping`, `issuer_mapping`, `overrides`, `iso_codes`, `scripps_list`, `result`, `report`, `verify`. A key missing from an older file is added with its built-in value |
 
 ## `results/`
 
@@ -272,14 +281,14 @@ wigos_id_tx,issuer,secondary_1,secondary_2
   code) or its issuer, then its secondary WSIs, as many columns as the station
   with the most secondary WSIs needs. Sorted by territory or issuer, then WSI.
 - Each station is in exactly one of the two files: in `wsi_issuer.csv` when its
-  primary WSI or one of its secondary WSIs matches a GAW rule (issuer 20008, or
+  primary WSI or one of its secondary WSIs matches an issuer rule (in the
+  Scripps list; issuer 22000 to 22009; issuer 20008, or
   `0-<country code>-0-<3 letters>`), otherwise in `wsi_territory.csv`. See
   [the rules](docs/wsi_node_allocation.md).
 - The territory is the station's current `wmdr:territoryName` in OSCAR (the
   one with no end date, else the one that started last).
 - Every live (not deleted) station is kept, except:
   - primary WSIs not starting with `0-`
-  - issuers `2200x` (`0-22000-…`, …)
   - in `wsi_territory.csv`: stations with no territory, or territory
     `inapplicable`
 
@@ -311,7 +320,7 @@ int-wmo-gaw-wigos:
   territories lists them all (`'cuw / sxm'`); `null` for an issuer node.
 - `accept`, for a territory node:
   - `^0-<ISO numeric code>-<issue>-.*$`: catch-all for the territory's own
-    country code, one per issue number (one combined regex above 20 issue
+    country code, one per issue number (combined regexes above 20 issue
     numbers). A territory with no station under its own code still gets
     `^0-<code>-.*$`, so future stations match. So does a node whose
     territory has no station left (all of them attached to an issuer).
@@ -319,14 +328,18 @@ int-wmo-gaw-wigos:
     narrowed to the WMO blocks (first 2 characters of the local id) that only
     this territory uses.
   - Every other WSI of the territory (`0-20000-0-…`, `0-20001-…`, another
-    country's code…) is listed exactly, in one compact regex per issuer.
+    country's code…) is listed exactly, in compact regexes, one per issuer (cut at 256 characters).
 - `accept`, for an issuer node: a catch-all for the issuer's own prefix
   (`^0-20008-0-.*$`), and the other WSIs of its stations (primary and
-  secondary) listed exactly.
+  secondary) listed exactly. `us-ucsd-scripps-ldl` has no catch-all: exactly
+  the WSIs of the Scripps list. `org-oceanops-wigos`: `^0-2200[0-9]-.*$`.
 - `accept` also holds the lines of `WSI_Node_Overrides.csv` for that node.
 - `reject`, only when needed: WSIs that the node's `accept` patterns match but
   that belong to another node (issuer or override), in one regex per prefix
-  (`^0-840-0-(?:ACG|AFO|…)$`).
+  (`^0-840-0-(?:ACG|AFO|…)$`); `org-oceanops-wigos` rejects the Scripps list.
+- No regex is longer than 256 characters: a longer list (WSIs, or issue
+  numbers of a combined catch-all) is cut into consecutive runs, one regex per
+  run. Override lines are used as they are.
 - Checked at every run: each WSI is accepted by its own node and no other.
 - Territories with no node centre-id in `Countries_WIGOS_Nodes.csv` are not in
   the YAML; their stations match no node. They are listed in section 3 of
@@ -352,7 +365,7 @@ a comparison shows what changed between two days.
 | 7 | input file format |
 | 8 | territory names that differ between the input files |
 | 9 | checks (WSI matched by the wrong node, etc.) |
-| 10 | issuer nodes: stations, patterns, station count per rule, and every station not attached by issuer 20008 on its primary WSI, with its rule |
+| 10 | issuer nodes: stations, patterns, the Scripps list (where it was taken from, its size, the API's centre-id), station count per rule, and every station not attached by the first rule of its issuer on its primary WSI, with its rule |
 | 11 | overrides: each line, the WSIs it matches and those it moved |
 | 12 | rejects: each rejected pattern and the node it belongs to |
 
