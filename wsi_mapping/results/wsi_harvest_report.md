@@ -1,8 +1,8 @@
 # WSI harvest report
 
-Run 2026-12-17 01:10:12 UTC.
+Run 2026-12-17 14:58:20 UTC.
 
-> Inputs: `wsi_territory.csv` (modified 2026-12-17 01:10 UTC), `wsi_issuer.csv`, `Countries_WIGOS_Nodes.csv` (modified 2026-12-14 18:38 UTC), `Issuer_Name_Mapping.csv`, `WSI_Node_Overrides.csv` (3 lines), `iso_codes.json` (downloaded 2026-12-13). Output: `wigos_nodes_wsi.yml`. Setting: MAX_ISSUES=20.
+> Inputs: `wsi_territory.csv` (modified 2026-12-17 14:58 UTC), `wsi_issuer.csv`, `Countries_WIGOS_Nodes.csv` (modified 2026-12-14 18:38 UTC), `Issuer_Name_Mapping.csv`, `WSI_Node_Overrides.csv` (3 lines), `iso_codes.json` (downloaded 2026-12-13). Output: `wigos_nodes_wsi.yml`. Settings: MAX_ISSUES=20, MAX_RX=256.
 
 Report of the latest run only. Earlier reports: git history of this file. One line per run: `runs.csv`.
 
@@ -10,49 +10,117 @@ Report of the latest run only. Earlier reports: git history of this file. One li
 
 | Source | Protocol | Endpoint | Format | Harvest (UTC) | Records | Deleted | Complete | Output |
 |---|---|---|---|---|---|---|---|---|
-| OSCAR/Surface (WMO) (prod)<br>`oscar-surface` | OAI-PMH 2.0, ListRecords | `https://oscar.wmo.int/oai/provider` | WMDR 2017 (metadataPrefix=wmdr) | 2026-12-17 01:00 → 2026-12-17 01:10 | 62,512 | 322 | yes (62,834 / 62,834) | `oscar-surface-wmdr-20261217T010000Z.zip` |
+| OSCAR/Surface (WMO) (prod)<br>`oscar-surface` | OAI-PMH 2.0, ListRecords | `https://oscar.wmo.int/oai/provider` | WMDR 2017 (metadataPrefix=wmdr) | 2026-12-17 14:48 → 2026-12-17 14:58 | 62,527 | 322 | yes (62,849 / 62,849) | `oscar-surface-wmdr-20261217T144801Z.zip` |
 
 ## Changes since the previous run
 
-Previous run: 2026-12-16 01:10 UTC (`oscar-surface-wmdr-20261216T010000Z.zip`).
+Previous run: 2026-12-17 01:10 UTC (`oscar-surface-wmdr-20261217T010000Z.zip`).
 
 | Item | Previous | This run | Change |
 |---|---|---|---|
-| WSIs kept | 28628 | 28643 | +15 |
-| WSIs left out | 33869 | 33869 |  |
+| WSIs kept | 28643 | 62526 | +33883 |
+| WSIs left out | 33869 | 1 | -33868 |
 | Territories | 219 | 219 |  |
 | Nodes in the YAML | 204 | 204 |  |
 | Territories without node | 16 | 16 |  |
 | Invalid WSIs | 0 | 0 |  |
 | WSIs matched by another node | 0 | 0 |  |
 
-### WSIs added (15)
+### WSIs added (33883)
 
-- `0-120-4-45089430` (CMR)
-- `0-688-1-42035` (SRB)
-- `0-688-1-44010` (SRB)
-- `0-688-1-44030` (SRB)
-- `0-688-1-44035` (SRB)
-- `0-688-1-44036` (SRB)
-- `0-688-1-47120` (SRB)
-- `0-688-1-47265` (SRB)
-- `0-688-1-47285` (SRB)
-- `0-688-1-47590` (SRB)
-- `0-688-1-47825` (SRB)
-- `0-688-1-47911` (SRB)
-- `0-688-1-47990` (SRB)
-- `0-688-1-99301` (SRB)
-- `0-688-1-99302` (SRB)
+- `0-22000-0-1101570` (oceanops)
+- `0-22000-0-1101571` (oceanops)
+- `0-22000-0-1101574` (oceanops)
+- `0-22000-0-1101577` (oceanops)
+- `0-22000-0-1101578` (oceanops)
+- `0-22000-0-1101579` (oceanops)
+- `0-22000-0-1101580` (oceanops)
+- `0-22000-0-1101581` (oceanops)
+- `0-22000-0-1101583` (oceanops)
+- `0-22000-0-1101584` (oceanops)
+- `0-22000-0-1101585` (oceanops)
+- `0-22000-0-1101587` (oceanops)
+- `0-22000-0-1101588` (oceanops)
+- `0-22000-0-1101589` (oceanops)
+- `0-22000-0-1101590` (oceanops)
+- `0-22000-0-1101593` (oceanops)
+- `0-22000-0-1301622` (oceanops)
+- `0-22000-0-1301623` (oceanops)
+- `0-22000-0-1301626` (oceanops)
+- `0-22000-0-1301629` (oceanops)
+- `0-22000-0-1301685` (scripps)
+- `0-22000-0-1301690` (scripps)
+- `0-22000-0-1301700` (scripps)
+- `0-22000-0-1301701` (scripps)
+- `0-22000-0-1301703` (scripps)
+- `0-22000-0-1301704` (scripps)
+- `0-22000-0-1301705` (scripps)
+- `0-22000-0-1301706` (scripps)
+- `0-22000-0-1301708` (scripps)
+- `0-22000-0-1301709` (scripps)
+- `0-22000-0-1301710` (scripps)
+- `0-22000-0-1301711` (scripps)
+- `0-22000-0-1301712` (scripps)
+- `0-22000-0-1301713` (scripps)
+- `0-22000-0-1301714` (scripps)
+- `0-22000-0-1301715` (scripps)
+- `0-22000-0-1301717` (scripps)
+- `0-22000-0-1301718` (scripps)
+- `0-22000-0-1301719` (scripps)
+- `0-22000-0-1301720` (scripps)
+- `0-22000-0-1301721` (scripps)
+- `0-22000-0-1301722` (scripps)
+- `0-22000-0-1301723` (scripps)
+- `0-22000-0-1301724` (scripps)
+- `0-22000-0-1301725` (scripps)
+- `0-22000-0-1301726` (scripps)
+- `0-22000-0-1301731` (scripps)
+- `0-22000-0-1301733` (scripps)
+- `0-22000-0-1301735` (scripps)
+- `0-22000-0-1301736` (scripps)
+- … 33833 more
+
+### Nodes with changed patterns (29)
+
+- `ar-smn-wigos`
+- `at-geosphere-wigos`
+- `au-bom-wigos`
+- `br-inmet-wigos`
+- `ca-eccc-msc-wigos`
+- `cn-cma-wigos`
+- `de-dwd-wigos`
+- `dz-meteoalgerie-wigos`
+- `es-aemet-wigos`
+- `fi-fmi-wigos`
+- `fr-meteofrance-wigos`
+- `id-bmkg-wigos`
+- `in-imd-wigos`
+- `it-meteoam-wigos`
+- `jm-msj-wigos`
+- `jp-jma-wigos`
+- `kz-kazhydromet-wigos`
+- `mx-smn-wigos`
+- `no-met-wigos`
+- `nz-metservice-wigos`
+- `pl-imgw-wigos`
+- `ro-meteoromania-wigos`
+- `ru-roshydromet-wigos`
+- `se-smhi-wigos`
+- `tr-mgm-wigos`
+- `ua-hmc-wigos`
+- `uk-metoffice-wigos`
+- `us-noaa-nws-wigos`
+- `za-weathersa-wigos`
 
 ## Summary
 
 | Item | Value |
 |---|---|
-| Valid WSIs in export | 27547 |
+| Valid WSIs in export | 27558 |
 | Invalid WSIs | 0 |
 | Territories in export | 219 |
 | Nodes written to YAML | 204 |
-| Stations attached to an issuer | 1096 |
+| Stations attached to an issuer | 34968 |
 | Issuer nodes written to YAML | 1 |
 | Overrides | 3 |
 | Rejects written to YAML | 21 |
@@ -466,11 +534,11 @@ Kept in the YAML with the catch-all of their own country code, so that their fut
 
 ## 4. Country codes with several issue numbers
 
-Each issue number gets its own regex (`^0-NNN-<issue>-.*$`). Above 20 issue numbers, one combined regex is used.
+Each issue number gets its own regex (`^0-NNN-<issue>-.*$`). Above 20 issue numbers, the issue numbers are combined, in regexes of at most 256 characters.
 
 | Territory | Node | Code | Stations | Issue numbers | Count | Regex |
 |---|---|---|---|---|---|---|
-| JAM | `jm-msj-wigos` | 388 | 834 | 0–2, 6–15, 17–40, 42–101, 103–113, 115–126, 128–165, 167–207, 209–234, 236–241, 243–327, 329–372, 374–405, 407–471, 473–487, 489–511, 513–522, 524–565, 567–652, 654–768, 770–774, 776–777, 779–842, 844–854, 16366–16367 | 832 | 1 combined (see YAML) |
+| JAM | `jm-msj-wigos` | 388 | 834 | 0–2, 6–15, 17–40, 42–101, 103–113, 115–126, 128–165, 167–207, 209–234, 236–241, 243–327, 329–372, 374–405, 407–471, 473–487, 489–511, 513–522, 524–565, 567–652, 654–768, 770–774, 776–777, 779–842, 844–854, 16366–16367 | 832 | 2 combined (see YAML) |
 | CAN | `ca-eccc-msc-wigos` | 124 | 1169 | 0, 99, 600, 10001, 10010, 12001, 15003, 15005–15007, 15009, 17501, 20000, 21001, 25001, 27501, 34000–34001, 42001–42002 | 20 | 20 separate |
 | ITA | `it-meteoam-wigos` | 380 | 25 | 5–12, 300, 310, 340, 405, 1001 | 13 | 13 separate |
 | PRT | `pt-ipma-wigos` | 620 | 54 | 1003, 2001, 2101, 2401, 3001, 3020, 3401, 3704, 4101 | 9 | 9 separate |
@@ -722,9 +790,22 @@ Mapped by hand in `Territory_Name_Mapping.csv`. A renamed territory in a new exp
 
 Stations with a WSI of a listed issuer, as primary or as secondary WSI, belong to the issuer's node and not to their territory: they are in `wsi_issuer.csv`, not in `wsi_territory.csv`. All their WSIs, primary and secondary, are in that node. Rules: `docs/wsi_node_allocation.md`.
 
-| Issuer | Centre-id | Stations | WSIs (primary and secondary) | Patterns |
+| Issuer | Centre-id | Stations | WSIs (primary and secondary, and its list) | Patterns |
 |---|---|---|---|---|
 | gaw | `int-wmo-gaw-wigos` | 1096 | 1107 | `^0-20008-0-.*$`, `^0-32-0-(?:0087939AUTO\|87939)$`, `^0-70-0-Rat$`, `^0-196-0-LIM$`, `^0-246-0-PUI$`, `^0-250-0-(?:OPE\|SAC)$`, `^0-276-0-HEL$`, `^0-300-0-AKY$`, `^0-348-4-(?:16307\|46316)$`, `^0-372-0-(?:CRP\|VTI)$`, `^0-380-0-M(?:DN\|RG)$`, `^0-410-(?:0-ULD\|47-115)$`, `^0-417-0-CPA$`, `^0-528-0-LUT$`, `^0-554-0-(?:8966[58]\|MGK\|SOO)$`, `^0-586-0-GLT$`, `^0-604-1-(?:16483404\|84618)$`, `^0-616-0-KAS$`, `^0-756-0-BIA$`, `^0-840-0-(?:A(?:CG\|FO)\|B(?:GI\|NE)\|C(?:A[OR]\|MA\|RV)\|DND\|FWI\|GAP\|[HO]IL\|LEW\|M(?:SH\|VY)\|NHA\|PSM\|S(?:C[AT]\|TR)\|T(?:GC\|MD)\|WGC)$`, `^0-20000-0-11343$`, `^0-276-1-TOB$`, `^0-360-3-LLD$`, `^0-578-20008-TRL$` |
+
+### List of issuer scripps
+
+| Item | Value |
+|---|---|
+| Rule | in the OceanOPS list of Scripps stations |
+| File | `Scripps_WSIs.json` |
+| Taken from | OceanOPS API https://www.ocean-ops.org/api/data/wigos/scripps/wigos-ids |
+| Updated (API) | 2026-12-17T14:58:18Z |
+| WSIs in the list | 8316 |
+| Of which primary WSIs of harvested stations | 5546 |
+| Centre-id given by the API | `us-ucsd-scripps-ldl` |
+| Centre-id used (from Issuer_Name_Mapping.csv) | **none: not in the YAML** |
 
 ### Stations per rule
 
@@ -735,8 +816,10 @@ The first rule matched, on the primary WSI first, then on the secondary WSIs.
 | gaw | primary: 0-<country code>-0-<3 letters> | 43 |
 | gaw | secondary: issuer 20008 | 7 |
 | gaw | primary: issuer 20008 | 1046 |
+| oceanops | primary: issuer 22000 to 22009 | 28326 |
+| scripps | primary: in the OceanOPS list of Scripps stations | 5546 |
 
-### Stations not attached by the first rule on their primary WSI
+### Stations not attached by the first rule of their issuer on their primary WSI
 
 | Primary WSI | Issuer | Rule | Secondary WSIs |
 |---|---|---|---|
@@ -790,6 +873,23 @@ The first rule matched, on the primary WSI first, then on the secondary WSIs.
 | `0-840-0-TGC` | gaw | primary: 0-<country code>-0-<3 letters> |  |
 | `0-840-0-TMD` | gaw | primary: 0-<country code>-0-<3 letters> |  |
 | `0-840-0-WGC` | gaw | primary: 0-<country code>-0-<3 letters> |  |
+
+### Issuers without centre-id
+
+Not in `Issuer_Name_Mapping.csv`, or with an empty centre-id. Their stations are **not in the YAML**.
+
+| Issuer | Stations |
+|---|---|
+| oceanops | 28326 |
+| scripps | 5546 |
+
+### Issuer lists without centre-id
+
+Not in `Issuer_Name_Mapping.csv`: the WSIs of these lists are **not in the YAML**.
+
+| Issuer | WSIs in the list |
+|---|---|
+| scripps | 8316 |
 
 ## 11. Overrides
 

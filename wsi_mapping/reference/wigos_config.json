@@ -8,5 +8,6 @@
  "iso_codes": "iso_codes.json",
  "result": "wigos_nodes_wsi.yml",
  "report": "wsi_harvest_report.md",
- "verify": "verify_results.csv"
+ "verify": "verify_results.csv",
+ "scripps_list": "Scripps_WSIs.json"
 }
