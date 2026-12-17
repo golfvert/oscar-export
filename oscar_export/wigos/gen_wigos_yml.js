@@ -464,9 +464,10 @@ for(const [i,l] of Object.entries(issuerLists)){const r=l.rule,id=issuerNode.get
  h(`### List of issuer ${i}`);
  table(['Item','Value'],[['Rule',r.rule],['File',code(r.list)],['Taken from',r.list_source||''],['Updated (API)',r.list_updated||''],
   ['WSIs in the list',l.wsis.length],['Of which primary WSIs of harvested stations',inHarvest],
-  ['Centre-id given by the API',r.list_centre_id?code(r.list_centre_id):''],
+  ['Centre-id given by the API (WIS2)',r.list_centre_id?code(r.list_centre_id):''],
   ['Centre-id used (from '+ISSUER_MAPPING_FILE+')',id?code(id):'**none: not in the YAML**']]);
- if(r.list_centre_id&&id&&r.list_centre_id!==id){p('');p(`**The API gives the centre-id ${code(r.list_centre_id)}, ${ISSUER_MAPPING_FILE} gives ${code(id)}.**`)}}
+ // the WIGOS node of a WIS2 centre-id is that centre-id followed by -wigos
+ if(r.list_centre_id&&id&&r.list_centre_id+'-wigos'!==id){p('');p(`**The API gives the centre-id ${code(r.list_centre_id)}, so the node should be ${code(r.list_centre_id+'-wigos')}, but ${ISSUER_MAPPING_FILE} gives ${code(id)}.**`)}}
 {const label=st=>{const m=ruleOf(st);return m?`${m.where}: ${m.rule.rule}`:'(rule not given)'};
  h('### Stations per rule');
  p('The first rule matched, on the primary WSI first, then on the secondary WSIs.');p('');

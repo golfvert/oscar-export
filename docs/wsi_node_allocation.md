@@ -37,7 +37,7 @@ For each station, the first rule that applies wins:
 2. **Issuer**: one WSI of the station, primary first, then secondary,
    matches an issuer rule. The rules are tried in this order, the first one
    matched wins:
-   1. the WSI is in the Scripps list: `us-ucsd-scripps-ldl`;
+   1. the WSI is in the Scripps list: `us-ucsd-scripps-ldl-wigos`;
    2. the WSI has an issuer 22000 to 22009: `org-oceanops-wigos`;
    3. a GAW rule: `int-wmo-gaw-wigos`.
 
@@ -56,7 +56,7 @@ drifters, floats, ships…) are shared between two issuer nodes. This is a
 **choice**, built into the code (`ISSUER_RULES`, `ISSUER_LISTS` and
 `ISSUER_ACCEPT` in `oscar_export/wigos.py`).
 
-> - **`scripps`, centre-id `us-ucsd-scripps-ldl`** (Scripps Institution of
+> - **`scripps`, centre-id `us-ucsd-scripps-ldl-wigos`** (Scripps Institution of
 >   Oceanography): exactly the WSIs of the Scripps list, nothing else.
 > - **`oceanops`, centre-id `org-oceanops-wigos`** (OceanOPS): every other WSI
 >   of the issuers 22000 to 22009.
@@ -78,16 +78,18 @@ of issuer 22000.
   the centre-id changed. If the API fails or its answer is bad, the run uses
   that saved copy, and says so in the report. A new mapping folder starts from
   the copy built into oscar-export.
-- The list is used as it is: its WSIs are accepted by `us-ucsd-scripps-ldl`
+- The list is used as it is: its WSIs are accepted by `us-ucsd-scripps-ldl-wigos`
   whether OSCAR/Surface has the station or not (2,770 of the 8,316 were not
   in the harvest).
-- The node's centre-id is the one of `reference/Issuer_Name_Mapping.csv`.
-  Section "10. Issuer nodes" of the report shows the API's `centreId` next to
-  it, and flags a difference.
+- The node's centre-id is the one of `reference/Issuer_Name_Mapping.csv`,
+  `us-ucsd-scripps-ldl-wigos`: the API's `centreId` is the WIS2 centre-id, and
+  the WIGOS node is that centre-id followed by `-wigos`. Section "10. Issuer
+  nodes" of the report shows both, and flags a centre-id that is not the API's
+  `centreId` followed by `-wigos`.
 
 In `wigos_nodes_wsi.yml`:
 
-- `us-ucsd-scripps-ldl` has no catch-all: its `accept` patterns are the exact
+- `us-ucsd-scripps-ldl-wigos` has no catch-all: its `accept` patterns are the exact
   list. A new Scripps station goes to `org-oceanops-wigos` until the API
   lists it.
 - `org-oceanops-wigos` accepts `^0-2200[0-9]-.*$`, so its new stations are
@@ -96,7 +98,7 @@ In `wigos_nodes_wsi.yml`:
   characters each, like every long regex (see
   [Accept and reject](#accept-and-reject)).
 
-On the harvest of 16 December 2026: 5,546 stations go to `us-ucsd-scripps-ldl`
+On the harvest of 16 December 2026: 5,546 stations go to `us-ucsd-scripps-ldl-wigos`
 and 28,322 to `org-oceanops-wigos`. No station with a 2200x WSI has a
 secondary WSI, no station of another issuer has a 2200x secondary WSI, and no
 2200x WSI matches a GAW rule.
@@ -158,7 +160,7 @@ Details:
 ```
 issuer,wis2_node_wigos,node_source,alternate
 gaw,int-wmo-gaw-wigos,,
-scripps,us-ucsd-scripps-ldl,OceanOPS API,
+scripps,us-ucsd-scripps-ldl-wigos,OceanOPS API,
 oceanops,org-oceanops-wigos,,
 ```
 
@@ -337,7 +339,7 @@ exact list of WSIs, or a combined list of issue numbers) is cut: the items are
 sorted and cut into consecutive runs, each as long as fits, one regex per run.
 On the harvest of 16 December 2026 this gives 807 regexes instead of 652; the
 longest lists are the Scripps list (42 regexes, in `accept` of
-`us-ucsd-scripps-ldl` and `reject` of `org-oceanops-wigos`) and the stations of
+`us-ucsd-scripps-ldl-wigos` and `reject` of `org-oceanops-wigos`) and the stations of
 issuer 20000 of Russia (18 regexes). The lines of
 `reference/WSI_Node_Overrides.csv` are used as they are.
 

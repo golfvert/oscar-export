@@ -194,7 +194,7 @@ def test_build_wigos_scripps_and_oceanops(tmp_path):
     issuer = (folder / 'results' / 'wsi_issuer.csv').read_text()
     assert f'{ids[0]},scripps' in issuer and '0-22000-0-77,oceanops' in issuer
     nodes = _yaml(folder / 'results' / 'wigos_nodes_wsi.yml')
-    scripps, ocean = nodes['us-ucsd-scripps-ldl'], nodes['org-oceanops-wigos']
+    scripps, ocean = nodes['us-ucsd-scripps-ldl-wigos'], nodes['org-oceanops-wigos']
     assert scripps['territory'] == ocean['territory'] == 'null'
     assert ocean['accept'] == ['^0-2200[0-9]-.*$']
     assert ocean['reject'] == scripps['accept'] and len(scripps['accept']) > 1

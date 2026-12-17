@@ -191,7 +191,7 @@ data: [`docs/wsi_node_allocation.md`](docs/wsi_node_allocation.md). In short,
 as soon as one WSI of a station, primary or secondary, matches an issuer rule,
 the station goes to the issuer's node, not to its territory's:
 
-- in the Scripps list (OceanOPS API): `us-ucsd-scripps-ldl`
+- in the Scripps list (OceanOPS API): `us-ucsd-scripps-ldl-wigos`
   ([rules](docs/wsi_node_allocation.md#scripps-and-oceanops-stations));
 - other WSIs of issuers 22000 to 22009: `org-oceanops-wigos`;
 - issuer 20008 or `0-<country code>-0-<3 letters>`, a **GAW station**:
@@ -231,7 +231,7 @@ comma is in double quotes.
 |---|---|
 | `Countries_WIGOS_Nodes.csv` | `territory,wis2_node_wigos,node_source,alternate`: the centre-id of each territory (empty: no node) and where it comes from |
 | `Territory_Name_Mapping.csv` | `export_name,node_name`: territory names that differ between the sources. With ISO codes in `wsi_territory.csv`, only still needed for node names not found in `iso_codes.json` (`Curaçao and Sint Maarten`, `Naoero`, `Netherlands (Kingdom of the)`) |
-| `Issuer_Name_Mapping.csv` | `issuer,wis2_node_wigos,node_source,alternate`: the centre-id of each issuer (`scripps,us-ucsd-scripps-ldl`, `oceanops,org-oceanops-wigos`, `gaw,int-wmo-gaw-wigos`). Which WSIs belong to an issuer is set in the code |
+| `Issuer_Name_Mapping.csv` | `issuer,wis2_node_wigos,node_source,alternate`: the centre-id of each issuer (`scripps,us-ucsd-scripps-ldl-wigos`, `oceanops,org-oceanops-wigos`, `gaw,int-wmo-gaw-wigos`). Which WSIs belong to an issuer is set in the code |
 | `Scripps_WSIs.json` | not edited by hand: the answer of the OceanOPS API `https://www.ocean-ops.org/api/data/wigos/scripps/wigos-ids` (`centreId`, `updatedAt`, `count`, `wigosIds`), fetched at every run and saved when the list changes; used as it is when the API fails |
 | `WSI_Node_Overrides.csv` | `wsi_pattern,wis2_node_wigos,reason,source,date`: forces a WSI or a pattern of WSIs to a centre-id; see [the rules](docs/wsi_node_allocation.md#overrides) |
 | `iso_codes.json` | ISO 3166-1 list (numeric, alpha-2, alpha-3, names), made by `gen_iso_codes.js` |
@@ -331,7 +331,7 @@ int-wmo-gaw-wigos:
     country's code…) is listed exactly, in compact regexes, one per issuer (cut at 256 characters).
 - `accept`, for an issuer node: a catch-all for the issuer's own prefix
   (`^0-20008-0-.*$`), and the other WSIs of its stations (primary and
-  secondary) listed exactly. `us-ucsd-scripps-ldl` has no catch-all: exactly
+  secondary) listed exactly. `us-ucsd-scripps-ldl-wigos` has no catch-all: exactly
   the WSIs of the Scripps list. `org-oceanops-wigos`: `^0-2200[0-9]-.*$`.
 - `accept` also holds the lines of `WSI_Node_Overrides.csv` for that node.
 - `reject`, only when needed: WSIs that the node's `accept` patterns match but
