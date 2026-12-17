@@ -5,3 +5,4 @@ run_utc,sources,outputs,records,deleted,complete,wsis_kept,wsis_left_out,territo
 2026-12-16 01:10,oscar-surface,oscar-surface-wmdr-20261216T010000Z.zip,62497,322,yes,28628,33869,219,204,16,0,0,0,passed
 2026-12-17 01:10,oscar-surface,oscar-surface-wmdr-20261217T010000Z.zip,62512,322,yes,28643,33869,219,204,16,0,0,0,passed
 2026-12-17 14:58,oscar-surface,oscar-surface-wmdr-20261217T144801Z.zip,62527,322,yes,62526,1,219,204,16,0,0,0,passed
+2026-12-17 15:31,oscar-surface,oscar-surface-wmdr-20261217T152201Z.zip,62527,322,yes,62526,1,219,206,16,0,0,0,passed
