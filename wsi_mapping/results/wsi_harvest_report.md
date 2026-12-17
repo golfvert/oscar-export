@@ -1,8 +1,8 @@
 # WSI harvest report
 
-Run 2026-12-16 14:52:16 UTC.
+Run 2026-12-17 01:10:12 UTC.
 
-> Inputs: `wsi_territory.csv` (modified 2026-12-16 14:52 UTC), `wsi_issuer.csv`, `Countries_WIGOS_Nodes.csv` (modified 2026-12-14 18:21 UTC), `Issuer_Name_Mapping.csv`, `WSI_Node_Overrides.csv` (3 lines), `iso_codes.json` (downloaded 2026-12-13). Output: `wigos_nodes_wsi.yml`. Setting: MAX_ISSUES=20.
+> Inputs: `wsi_territory.csv` (modified 2026-12-17 01:10 UTC), `wsi_issuer.csv`, `Countries_WIGOS_Nodes.csv` (modified 2026-12-14 18:38 UTC), `Issuer_Name_Mapping.csv`, `WSI_Node_Overrides.csv` (3 lines), `iso_codes.json` (downloaded 2026-12-13). Output: `wigos_nodes_wsi.yml`. Setting: MAX_ISSUES=20.
 
 Report of the latest run only. Earlier reports: git history of this file. One line per run: `runs.csv`.
 
@@ -10,23 +10,23 @@ Report of the latest run only. Earlier reports: git history of this file. One li
 
 | Source | Protocol | Endpoint | Format | Harvest (UTC) | Records | Deleted | Complete | Output |
 |---|---|---|---|---|---|---|---|---|
-| OSCAR/Surface (WMO) (prod)<br>`oscar-surface` | OAI-PMH 2.0, ListRecords | `https://oscar.wmo.int/oai/provider` | WMDR 2017 (metadataPrefix=wmdr) | 2026-12-16 14:42 → 2026-12-16 14:52 | 62,512 | 322 | yes (62,834 / 62,834) | `oscar-surface-wmdr-20261216T144247Z.zip` |
+| OSCAR/Surface (WMO) (prod)<br>`oscar-surface` | OAI-PMH 2.0, ListRecords | `https://oscar.wmo.int/oai/provider` | WMDR 2017 (metadataPrefix=wmdr) | 2026-12-17 01:00 → 2026-12-17 01:10 | 62,512 | 322 | yes (62,834 / 62,834) | `oscar-surface-wmdr-20261217T010000Z.zip` |
 
 ## Changes since the previous run
 
-Previous run: 2026-12-15 11:03 UTC (`oscar-surface-wmdr-20261215T105347Z.zip`).
+Previous run: 2026-12-16 01:10 UTC (`oscar-surface-wmdr-20261216T010000Z.zip`).
 
 | Item | Previous | This run | Change |
 |---|---|---|---|
-| WSIs kept | 28624 | 28643 | +19 |
-| WSIs left out | 33844 | 33869 | +25 |
+| WSIs kept | 28628 | 28643 | +15 |
+| WSIs left out | 33869 | 33869 |  |
 | Territories | 219 | 219 |  |
 | Nodes in the YAML | 204 | 204 |  |
 | Territories without node | 16 | 16 |  |
 | Invalid WSIs | 0 | 0 |  |
 | WSIs matched by another node | 0 | 0 |  |
 
-### WSIs added (19)
+### WSIs added (15)
 
 - `0-120-4-45089430` (CMR)
 - `0-688-1-42035` (SRB)
@@ -43,10 +43,6 @@ Previous run: 2026-12-15 11:03 UTC (`oscar-surface-wmdr-20261215T105347Z.zip`).
 - `0-688-1-47990` (SRB)
 - `0-688-1-99301` (SRB)
 - `0-688-1-99302` (SRB)
-- `0-703-1-44057` (SVK)
-- `0-728-0-062957` (SSD)
-- `0-728-0-62956` (SSD)
-- `0-894-2-LSLU004` (ZMB)
 
 ## Summary
 
