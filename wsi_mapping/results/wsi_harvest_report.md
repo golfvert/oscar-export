@@ -1,8 +1,8 @@
 # WSI harvest report
 
-Run 2026-12-17 15:31:49 UTC.
+Run 2026-12-18 01:10:12 UTC.
 
-> Inputs: `wsi_territory.csv` (modified 2026-12-17 15:31 UTC), `wsi_issuer.csv`, `Countries_WIGOS_Nodes.csv` (modified 2026-12-14 18:38 UTC), `Issuer_Name_Mapping.csv`, `WSI_Node_Overrides.csv` (3 lines), `iso_codes.json` (downloaded 2026-12-13). Output: `wigos_nodes_wsi.yml`. Settings: MAX_ISSUES=20, MAX_RX=256.
+> Inputs: `wsi_territory.csv` (modified 2026-12-18 01:10 UTC), `wsi_issuer.csv`, `Countries_WIGOS_Nodes.csv` (modified 2026-12-14 18:38 UTC), `Issuer_Name_Mapping.csv`, `WSI_Node_Overrides.csv` (3 lines), `iso_codes.json` (downloaded 2026-12-13). Output: `wigos_nodes_wsi.yml`. Settings: MAX_ISSUES=20, MAX_RX=256.
 
 Report of the latest run only. Earlier reports: git history of this file. One line per run: `runs.csv`.
 
@@ -10,26 +10,23 @@ Report of the latest run only. Earlier reports: git history of this file. One li
 
 | Source | Protocol | Endpoint | Format | Harvest (UTC) | Records | Deleted | Complete | Output |
 |---|---|---|---|---|---|---|---|---|
-| OSCAR/Surface (WMO) (prod)<br>`oscar-surface` | OAI-PMH 2.0, ListRecords | `https://oscar.wmo.int/oai/provider` | WMDR 2017 (metadataPrefix=wmdr) | 2026-12-17 15:22 → 2026-12-17 15:31 | 62,527 | 322 | yes (62,849 / 62,849) | `oscar-surface-wmdr-20261217T152201Z.zip` |
+| OSCAR/Surface (WMO) (prod)<br>`oscar-surface` | OAI-PMH 2.0, ListRecords | `https://oscar.wmo.int/oai/provider` | WMDR 2017 (metadataPrefix=wmdr) | 2026-12-18 01:00 → 2026-12-18 01:10 | 62,527 | 322 | yes (62,849 / 62,849) | `oscar-surface-wmdr-20261218T010000Z.zip` |
 
 ## Changes since the previous run
 
-Previous run: 2026-12-17 14:58 UTC (`oscar-surface-wmdr-20261217T144801Z.zip`).
+Previous run: 2026-12-17 15:31 UTC (`oscar-surface-wmdr-20261217T152201Z.zip`).
 
 | Item | Previous | This run | Change |
 |---|---|---|---|
 | WSIs kept | 62526 | 62526 |  |
 | WSIs left out | 1 | 1 |  |
 | Territories | 219 | 219 |  |
-| Nodes in the YAML | 204 | 206 | +2 |
+| Nodes in the YAML | 206 | 206 |  |
 | Territories without node | 16 | 16 |  |
 | Invalid WSIs | 0 | 0 |  |
 | WSIs matched by another node | 0 | 0 |  |
 
-### Nodes added (2)
-
-- `org-oceanops-wigos`
-- `us-ucsd-scripps-ldl-wigos`
+No WSI, territory, issuer or node change.
 
 ## Summary
 
@@ -722,7 +719,7 @@ Stations with a WSI of a listed issuer, as primary or as secondary WSI, belong t
 | Rule | in the OceanOPS list of Scripps stations |
 | File | `Scripps_WSIs.json` |
 | Taken from | OceanOPS API https://www.ocean-ops.org/api/data/wigos/scripps/wigos-ids |
-| Updated (API) | 2026-12-17T15:31:44Z |
+| Updated (API) | 2026-12-18T01:10:06Z |
 | WSIs in the list | 8316 |
 | Of which primary WSIs of harvested stations | 5546 |
 | Centre-id given by the API | `us-ucsd-scripps-ldl` |
