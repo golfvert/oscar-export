@@ -1,8 +1,8 @@
 # WSI harvest report
 
-Run 2026-12-18 01:10:12 UTC.
+Run 2026-12-19 01:10:05 UTC.
 
-> Inputs: `wsi_territory.csv` (modified 2026-12-18 01:10 UTC), `wsi_issuer.csv`, `Countries_WIGOS_Nodes.csv` (modified 2026-12-14 18:38 UTC), `Issuer_Name_Mapping.csv`, `WSI_Node_Overrides.csv` (3 lines), `iso_codes.json` (downloaded 2026-12-13). Output: `wigos_nodes_wsi.yml`. Settings: MAX_ISSUES=20, MAX_RX=256.
+> Inputs: `wsi_territory.csv` (modified 2026-12-19 01:10 UTC), `wsi_issuer.csv`, `Countries_WIGOS_Nodes.csv` (modified 2026-12-14 18:38 UTC), `Issuer_Name_Mapping.csv`, `WSI_Node_Overrides.csv` (3 lines), `iso_codes.json` (downloaded 2026-12-13). Output: `wigos_nodes_wsi.yml`. Settings: MAX_ISSUES=20, MAX_RX=256.
 
 Report of the latest run only. Earlier reports: git history of this file. One line per run: `runs.csv`.
 
@@ -10,15 +10,15 @@ Report of the latest run only. Earlier reports: git history of this file. One li
 
 | Source | Protocol | Endpoint | Format | Harvest (UTC) | Records | Deleted | Complete | Output |
 |---|---|---|---|---|---|---|---|---|
-| OSCAR/Surface (WMO) (prod)<br>`oscar-surface` | OAI-PMH 2.0, ListRecords | `https://oscar.wmo.int/oai/provider` | WMDR 2017 (metadataPrefix=wmdr) | 2026-12-18 01:00 → 2026-12-18 01:10 | 62,527 | 322 | yes (62,849 / 62,849) | `oscar-surface-wmdr-20261218T010000Z.zip` |
+| OSCAR/Surface (WMO) (prod)<br>`oscar-surface` | OAI-PMH 2.0, ListRecords | `https://oscar.wmo.int/oai/provider` | WMDR 2017 (metadataPrefix=wmdr) | 2026-12-19 01:00 → 2026-12-19 01:09 | 62,536 | 322 | yes (62,858 / 62,858) | `oscar-surface-wmdr-20261219T010000Z.zip` |
 
 ## Changes since the previous run
 
-Previous run: 2026-12-17 15:31 UTC (`oscar-surface-wmdr-20261217T152201Z.zip`).
+Previous run: 2026-12-18 01:10 UTC (`oscar-surface-wmdr-20261218T010000Z.zip`).
 
 | Item | Previous | This run | Change |
 |---|---|---|---|
-| WSIs kept | 62526 | 62526 |  |
+| WSIs kept | 62526 | 62535 | +9 |
 | WSIs left out | 1 | 1 |  |
 | Territories | 219 | 219 |  |
 | Nodes in the YAML | 206 | 206 |  |
@@ -26,17 +26,27 @@ Previous run: 2026-12-17 15:31 UTC (`oscar-surface-wmdr-20261217T152201Z.zip`).
 | Invalid WSIs | 0 | 0 |  |
 | WSIs matched by another node | 0 | 0 |  |
 
-No WSI, territory, issuer or node change.
+### WSIs added (9)
+
+- `0-22000-0-1101586` (oceanops)
+- `0-36-9-94149` (AUS)
+- `0-688-1-45837` (SRB)
+- `0-688-1-45838` (SRB)
+- `0-688-1-45842` (SRB)
+- `0-688-1-47112` (SRB)
+- `0-688-1-47548` (SRB)
+- `0-688-1-47880` (SRB)
+- `0-894-2-COMU001` (ZMB)
 
 ## Summary
 
 | Item | Value |
 |---|---|
-| Valid WSIs in export | 27558 |
+| Valid WSIs in export | 27566 |
 | Invalid WSIs | 0 |
 | Territories in export | 219 |
 | Nodes written to YAML | 206 |
-| Stations attached to an issuer | 34968 |
+| Stations attached to an issuer | 34969 |
 | Issuer nodes written to YAML | 3 |
 | Overrides | 3 |
 | Rejects written to YAML | 63 |
@@ -465,7 +475,7 @@ Each issue number gets its own regex (`^0-NNN-<issue>-.*$`). Above 20 issue numb
 | FJI | `fj-met-wigos` | 242 | 312 | 0, 3, 100–102 | 5 | 5 separate |
 | HUN | `hu-met-wigos` | 348 | 292 | 1–4, 1001 | 5 | 5 separate |
 | MLI | `ml-malimeteo-wigos` | 466 | 62 | 2, 4, 6–7, 16001 | 5 | 5 separate |
-| AUS | `au-bom-wigos` | 36 | 125 | 9, 20, 30, 40 | 4 | 4 separate |
+| AUS | `au-bom-wigos` | 36 | 126 | 9, 20, 30, 40 | 4 | 4 separate |
 | AUT | `at-geosphere-wigos` | 40 | 15 | 0–3 | 4 | 4 separate |
 | BFA | `bf-anam-wigos` | 854 | 395 | 0–1, 4, 20000 | 4 | 4 separate |
 | CHE | `ch-meteoswiss-wigos` | 756 | 13 | 0–2, 4 | 4 | 4 separate |
@@ -533,7 +543,7 @@ Each issue number gets its own regex (`^0-NNN-<issue>-.*$`). Above 20 issue numb
 | TUR | `tr-mgm-wigos` | 792 | 156 | 0, 20000 | 2 | 2 separate |
 | UGA | `ug-unma-wigos` | 800 | 24 | 0, 500 | 2 | 2 separate |
 | ZAF | `za-weathersa-wigos` | 710 | 1615 | 0–1 | 2 | 2 separate |
-| ZMB | `zm-zmd-wigos` | 894 | 117 | 1–2 | 2 | 2 separate |
+| ZMB | `zm-zmd-wigos` | 894 | 118 | 1–2 | 2 | 2 separate |
 
 ### Same local ID repeated under many issue numbers
 
@@ -709,7 +719,7 @@ Stations with a WSI of a listed issuer, as primary or as secondary WSI, belong t
 | Issuer | Centre-id | Stations | WSIs (primary and secondary, and its list) | Patterns |
 |---|---|---|---|---|
 | gaw | `int-wmo-gaw-wigos` | 1096 | 1107 | `^0-20008-0-.*$`, `^0-32-0-(?:0087939AUTO\|87939)$`, `^0-70-0-Rat$`, `^0-196-0-LIM$`, `^0-246-0-PUI$`, `^0-250-0-(?:OPE\|SAC)$`, `^0-276-0-HEL$`, `^0-300-0-AKY$`, `^0-348-4-(?:16307\|46316)$`, `^0-372-0-(?:CRP\|VTI)$`, `^0-380-0-M(?:DN\|RG)$`, `^0-410-(?:0-ULD\|47-115)$`, `^0-417-0-CPA$`, `^0-528-0-LUT$`, `^0-554-0-(?:8966[58]\|MGK\|SOO)$`, `^0-586-0-GLT$`, `^0-604-1-(?:16483404\|84618)$`, `^0-616-0-KAS$`, `^0-756-0-BIA$`, `^0-840-0-(?:A(?:CG\|FO)\|B(?:GI\|NE)\|C(?:A[OR]\|MA\|RV)\|DND\|FWI\|GAP\|[HO]IL\|LEW\|M(?:SH\|VY)\|NHA\|PSM\|S(?:C[AT]\|TR)\|T(?:GC\|MD)\|WGC)$`, `^0-20000-0-11343$`, `^0-276-1-TOB$`, `^0-360-3-LLD$`, `^0-578-20008-TRL$` |
-| oceanops | `org-oceanops-wigos` | 28326 | 28326 | `^0-2200[0-9]-.*$` |
+| oceanops | `org-oceanops-wigos` | 28327 | 28327 | `^0-2200[0-9]-.*$` |
 | scripps | `us-ucsd-scripps-ldl-wigos` | 5546 | 8316 | 42 patterns, see the YAML |
 
 ### List of issuer scripps
@@ -719,7 +729,7 @@ Stations with a WSI of a listed issuer, as primary or as secondary WSI, belong t
 | Rule | in the OceanOPS list of Scripps stations |
 | File | `Scripps_WSIs.json` |
 | Taken from | OceanOPS API https://www.ocean-ops.org/api/data/wigos/scripps/wigos-ids |
-| Updated (API) | 2026-12-18T01:10:06Z |
+| Updated (API) | 2026-12-19T01:09:59Z |
 | WSIs in the list | 8316 |
 | Of which primary WSIs of harvested stations | 5546 |
 | Centre-id given by the API | `us-ucsd-scripps-ldl` |
@@ -736,7 +746,7 @@ The first rule matched, on the primary WSI first, then on the secondary WSIs.
 | gaw | primary: 0-<country code>-0-<3 letters> | 43 |
 | gaw | secondary: issuer 20008 | 7 |
 | gaw | primary: issuer 20008 | 1046 |
-| oceanops | primary: issuer 22000 to 22009 | 28326 |
+| oceanops | primary: issuer 22000 to 22009 | 28327 |
 | scripps | primary: in the OceanOPS list of Scripps stations | 5546 |
 
 ### Stations not attached by the first rule of their issuer on their primary WSI
