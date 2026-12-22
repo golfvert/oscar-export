@@ -9,7 +9,8 @@ RUN apk add --no-cache ca-certificates tini tzdata nodejs
 WORKDIR /app
 COPY pyproject.toml ./
 COPY oscar_export ./oscar_export
-# git is only needed to fetch pyoscar (pinned commit) at build time
+# git is only needed to fetch pyoscar at build time (pinned in pyproject.toml
+# to the 0.10.0 release commit 85504f8)
 RUN apk add --no-cache --virtual .build-deps git \
  && pip install --no-cache-dir . \
  && apk del .build-deps \

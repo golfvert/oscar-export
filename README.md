@@ -108,8 +108,9 @@ next harvest are not affected.
 ## How it works
 
 - **Harvest**: full OAI-PMH harvest via pyoscar's `OSCARClient`, with its
-  harvest loop replaced (see `pyoscar-harvest-bugs.md` for why). Deleted
-  records are skipped.
+  harvest loop replaced. pyoscar 0.10.0 fixes the pairing and termination
+  bugs in `pyoscar-harvest-bugs.md`, but its loop still has no timeout,
+  retry or OAI error check. Deleted records are skipped.
 - **Zip**: written directly in `DATA_DIR` as `<name>.zip.part`, renamed when
   complete, so a partial file is never published. It also holds a
   `manifest.json` (identifier and datestamp of every file, harvest counts).

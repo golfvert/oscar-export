@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Harvest all OSCAR/Surface WMDR records into a zip and announce it with a WIS2 Notification Message"
 requires-python = ">=3.12"
 dependencies = [
-    "pyoscar @ git+https://github.com/wmo-cop/pyoscar.git@ea120724f32daed9b4a9283ce126ab2ab8062b31",
+    "pyoscar @ git+https://github.com/wmo-cop/pyoscar.git@85504f806d146816bc34910fb9cdc852bd37022b",
     "paho-mqtt>=2.1",
     "lxml",
     "requests",

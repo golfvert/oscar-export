@@ -1,11 +1,11 @@
 """Full OAI-PMH harvest of OSCAR/Surface built on pyoscar's OSCARClient.
 
-pyoscar's own ``OSCARClient.harvest_records`` pairs identifiers and metadata
-with ``zip(findall(identifier), findall(record))``. OSCAR's OAI feed contains
-deleted records (header only, no metadata), so on any page mixing deleted and
-live records that pairing shifts and records get saved under the wrong WIGOS
-identifier. It also has no timeout or retry, which matters for a harvest of
-~200 pages of ~20 MB each. ``HarvestClient`` overrides just that method.
+Before 0.10.0, pyoscar's own ``OSCARClient.harvest_records`` paired
+identifiers with the wrong records when a page held deleted records, and it
+never stopped at the last page. 0.10.0 fixes both (see
+``pyoscar-harvest-bugs.md``). It still has no timeout or retry, and it does
+not detect OAI ``<error>`` responses. Those matter for a harvest of ~200 pages
+of ~20 MB each, so ``HarvestClient`` still overrides just that method.
 """
 
 from dataclasses import dataclass, field
