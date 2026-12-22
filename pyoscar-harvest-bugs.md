@@ -3,6 +3,8 @@
 **Affects:** `pyoscar/__init__.py`, `OSCARClient.harvest_records()` (and therefore `pyoscar harvest`)
 **Checked against:** `main` @ `ea120724f32daed9b4a9283ce126ab2ab8062b31` (2026-03-12), live `https://oscar.wmo.int/oai/provider` on 2026-12-11
 
+**Status (2026-12-22):** pyoscar 0.10.0 fixes items 1 and 2 and the `from=` parameter (section 3) ([#18](https://github.com/wmo-cop/pyoscar/pull/18)). The missing timeout and retry, the undetected OAI `<error>` responses and the DEBUG logging are still open: [wmo-cop/pyoscar#20](https://github.com/wmo-cop/pyoscar/issues/20).
+
 The two main problems:
 
 1. **Records are saved under the wrong WIGOS identifier.** Deleted records shift the identifier/record pairing.
