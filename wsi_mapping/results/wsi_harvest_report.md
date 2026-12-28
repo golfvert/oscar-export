@@ -1,8 +1,8 @@
 # WSI harvest report
 
-Run 2026-12-27 01:09:55 UTC.
+Run 2026-12-28 01:10:11 UTC.
 
-> Inputs: `wsi_territory.csv` (modified 2026-12-27 01:09 UTC), `wsi_issuer.csv`, `Countries_WIGOS_Nodes.csv` (modified 2026-12-14 18:38 UTC), `Issuer_Name_Mapping.csv`, `WSI_Node_Overrides.csv` (3 lines), `iso_codes.json` (downloaded 2026-12-13). Output: `wigos_nodes_wsi.yml`. Settings: MAX_ISSUES=20, MAX_RX=256.
+> Inputs: `wsi_territory.csv` (modified 2026-12-28 01:10 UTC), `wsi_issuer.csv`, `Countries_WIGOS_Nodes.csv` (modified 2026-12-14 18:38 UTC), `Issuer_Name_Mapping.csv`, `WSI_Node_Overrides.csv` (3 lines), `iso_codes.json` (downloaded 2026-12-13). Output: `wigos_nodes_wsi.yml`. Settings: MAX_ISSUES=20, MAX_RX=256.
 
 Report of the latest run only. Earlier reports: git history of this file. One line per run: `runs.csv`.
 
@@ -10,11 +10,11 @@ Report of the latest run only. Earlier reports: git history of this file. One li
 
 | Source | Protocol | Endpoint | Format | Harvest (UTC) | Records | Deleted | Complete | Output |
 |---|---|---|---|---|---|---|---|---|
-| OSCAR/Surface (WMO) (prod)<br>`oscar-surface` | OAI-PMH 2.0, ListRecords | `https://oscar.wmo.int/oai/provider` | WMDR 2017 (metadataPrefix=wmdr) | 2026-12-27 01:00 → 2026-12-27 01:09 | 62,605 | 323 | yes (62,928 / 62,928) | `oscar-surface-wmdr-20261227T010000Z.zip` |
+| OSCAR/Surface (WMO) (prod)<br>`oscar-surface` | OAI-PMH 2.0, ListRecords | `https://oscar.wmo.int/oai/provider` | WMDR 2017 (metadataPrefix=wmdr) | 2026-12-28 01:00 → 2026-12-28 01:10 | 62,605 | 323 | yes (62,928 / 62,928) | `oscar-surface-wmdr-20261228T010000Z.zip` |
 
 ## Changes since the previous run
 
-Previous run: 2026-12-26 01:10 UTC (`oscar-surface-wmdr-20261226T010000Z.zip`).
+Previous run: 2026-12-27 01:10 UTC (`oscar-surface-wmdr-20261227T010000Z.zip`).
 
 | Item | Previous | This run | Change |
 |---|---|---|---|
@@ -719,7 +719,7 @@ Stations with a WSI of a listed issuer, as primary or as secondary WSI, belong t
 | Rule | in the OceanOPS list of Scripps stations |
 | File | `Scripps_WSIs.json` |
 | Taken from | OceanOPS API https://www.ocean-ops.org/api/data/wigos/scripps/wigos-ids |
-| Updated (API) | 2026-12-27T01:09:49Z |
+| Updated (API) | 2026-12-28T01:10:05Z |
 | WSIs in the list | 8316 |
 | Of which primary WSIs of harvested stations | 5546 |
 | Centre-id given by the API (WIS2) | `us-ucsd-scripps-ldl` |
