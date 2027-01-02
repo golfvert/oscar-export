@@ -1,27 +1,27 @@
 {
-  "id": "e86b6713-6645-4b32-aefa-8f6ac1638fa2",
+  "id": "3c1db5df-20a8-4876-bd54-77c9efb7d79a",
   "conformsTo": [
     "http://wis.wmo.int/spec/wnm/1/conf/core"
   ],
   "type": "Feature",
   "geometry": null,
   "properties": {
-    "data_id": "eu-teganet-oscar/metadata/oscar-surface-wmdr-20270101T010000Z.zip",
+    "data_id": "eu-teganet-oscar/metadata/oscar-surface-wmdr-20270102T010000Z.zip",
     "metadata_id": "urn:wmo:md:eu-teganet-oscar:oscar-surface-wmdr",
-    "pubtime": "2027-01-01T01:10:13Z",
-    "datetime": "2027-01-01T01:00:00Z",
+    "pubtime": "2027-01-02T01:09:55Z",
+    "datetime": "2027-01-02T01:00:00Z",
     "integrity": {
       "method": "sha512",
-      "value": "zgTQboU7jxxN4OB6bpO8SMiAB63Bngus3c9J01doWsP9dwTFuaF+953uxdw9qNFAJaVU2724xBmHupXBW1Vz8w=="
+      "value": "82K8LVZPsUd/EKUlT1MOx2r5Eq+087Uhs2LSYApYAK8UAzwJ2S8N2z5pVZFy7qtEmj6GU/Nvv9ddI2tG0GcM1A=="
     },
     "cache": false
   },
   "links": [
     {
-      "href": "https://scgc.teganet.eu/log/oscar-surface-wmdr-20270101T010000Z.zip",
+      "href": "https://scgc.teganet.eu/log/oscar-surface-wmdr-20270102T010000Z.zip",
       "rel": "canonical",
       "type": "application/zip",
-      "length": 226261740
+      "length": 226337938
     }
   ]
 }
